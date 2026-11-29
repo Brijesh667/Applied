@@ -76,12 +76,12 @@ try {
   await page.goto(BASE + "/register", { waitUntil: "networkidle" });
   await page.waitForTimeout(400);
   check("Signup page renders", (await page.getByRole("heading", { name: "Create your account" }).count()) === 1);
-  check("Signup page has a route back to landing", (await page.getByRole("link", { name: /Back to landing/ }).count()) === 1);
+  check("Signup page has a Back route", (await page.getByRole("link", { name: /^←?\s*Back$/ }).count()) === 1);
   await page.getByRole("button", { name: "Create account" }).click();
   check("Signup validation rejects an empty form", (await page.locator("#register-name-error").count()) === 1);
-  await page.getByRole("link", { name: /Back to landing/ }).click();
+  await page.getByRole("link", { name: /^←?\s*Back$/ }).click();
   await page.waitForURL(BASE + "/", { timeout: 10000 });
-  check("Back to landing route works", page.url() === BASE + "/");
+  check("Back route works", page.url() === BASE + "/");
   await page.goto(BASE + "/register", { waitUntil: "networkidle" });
   await page.waitForTimeout(300);
   await page.getByRole("link", { name: "Sign in", exact: true }).click();
@@ -89,7 +89,7 @@ try {
 
   // Login page
   check("Sign-in page opens", page.url().endsWith("/login"));
-  check("Sign-in page has a route back to landing", (await page.getByRole("link", { name: /Back to landing/ }).count()) === 1);
+  check("Sign-in page has a Back route", (await page.getByRole("link", { name: /^←?\s*Back$/ }).count()) === 1);
   await page.locator("#login-email").fill(EMAIL);
   await page.locator("#login-password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();

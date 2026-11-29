@@ -193,7 +193,6 @@ export function RegisterForm({
           id="register-name"
           label="Full name"
           error={errors.name}
-          counter={{ current: name.length, max: LIMITS.name }}
           required
         >
           <Input

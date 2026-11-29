@@ -261,7 +261,7 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 - No promo card, decorative icon or SVG lives in the sidebar. The active route is a violet gradient block; inactive routes are quiet text.
 
 ## Authentication pages (`/login`, `/register`)
-- Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back to landing** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.
+- Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.
 - Headings use Fraunces (`Welcome back` / `Create your account`) over Schibsted body copy.
 - Forms reuse the same `LoginForm` / `RegisterForm` validation as the dialog. Email/password placeholders are explicit; password has a text Show/Hide control; no fake social login, reset-password or remember-me controls are shown because those flows are not built.
 - The page always renders the dark violet stage (`data-theme="dark"`) regardless of the stored app theme. `/signin` and `/signup` redirect to the canonical pages.

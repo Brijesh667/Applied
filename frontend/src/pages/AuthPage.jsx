@@ -87,7 +87,7 @@ export default function AuthPage({ mode = "login" }) {
               className="inline-flex items-center gap-2 rounded-[6px] text-[13px] font-medium text-ink-soft transition-colors hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
             >
               <span aria-hidden="true">←</span>
-              Back to landing
+              Back
             </Link>
             <Link
               to="/"
