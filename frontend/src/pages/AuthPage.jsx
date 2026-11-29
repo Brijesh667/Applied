@@ -99,7 +99,7 @@ export default function AuthPage({ mode = "login" }) {
           </div>
 
           <div className="flex flex-1 items-start pt-14 pb-10 sm:pt-20 lg:pt-24">
-            <div className="page-enter mx-auto w-full max-w-[440px] lg:mx-0">
+            <div className="page-enter mx-auto w-full max-w-[440px]">
               <h1 className="font-display text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-[46px]">
                 {isLogin ? "Welcome back" : "Create your account"}
               </h1>
