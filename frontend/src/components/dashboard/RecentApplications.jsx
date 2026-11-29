@@ -3,8 +3,8 @@
  * Shows the latest 5 applications on the Dashboard:
  * - Header: "Recent applications" with "View all" link -> /applications
  * - Each row links to /applications/:id with hover state
- * - Left: Company name (bold, truncate) + role (muted, truncate) on two lines
- * - Right: StatusBadge (shared fixed width 92px)
+ * - Left: company name and role in one line
+ * - Right: plain coloured status text (no chip)
  * - Empty state: "Start your first application." + "Add application" button
  */
 import React from "react";
@@ -13,9 +13,9 @@ import { useQuery } from "@tanstack/react-query";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
 import { useCardFx } from "../../hooks/useCardFx.js";
-import { StatusBadge } from "../ui/StatusBadge.jsx";
+import { STATUS_LABELS } from "../../lib/constants.js";
 import { Skeleton } from "../ui/Skeleton.jsx";
-import { ShimmerButton } from "../../registry/buttons/shimmer-button.jsx";
+import { Button } from "../ui/Button.jsx";
 import { cn } from "../../lib/cn.js";
 
 export function RecentApplications({ className = "" }) {
@@ -33,7 +33,7 @@ export function RecentApplications({ className = "" }) {
       ref={cardRef}
       {...handlers}
       className={cn(
-        "card-fx card-fx-tilt rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none flex flex-col",
+        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none flex flex-col",
         className
       )}
       role="region"
@@ -63,7 +63,7 @@ export function RecentApplications({ className = "" }) {
                 <Skeleton className="h-4 w-36" />
                 <Skeleton className="h-3.5 w-24" />
               </div>
-              <Skeleton className="h-7 w-[92px] rounded-full shrink-0" />
+              <Skeleton className="h-4 w-16 shrink-0" />
             </div>
           ))}
         </div>
@@ -87,9 +87,7 @@ export function RecentApplications({ className = "" }) {
             to="/applications/new"
             className="inline-flex"
           >
-            <ShimmerButton className="shadow-lg h-9 px-4 text-sm font-medium">
-              <span className="text-sm font-medium text-white">Add application</span>
-            </ShimmerButton>
+            <Button size="sm">Add application</Button>
           </Link>
         </div>
       ) : (
@@ -101,14 +99,27 @@ export function RecentApplications({ className = "" }) {
                 className="flex items-center justify-between gap-4 py-3 px-2 -mx-2 rounded-[8px] hover:bg-sunken/40 transition-colors group focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
               >
                 <div className="min-w-0 flex-1">
-                  <span className="font-bold text-[14px] sm:text-[15px] leading-[18px] sm:leading-[20px] text-ink truncate block group-hover:underline">
+                  <span className="truncate text-[14px] font-semibold text-ink group-hover:underline">
                     {app.companyName}
                   </span>
-                  <span className="text-[12px] sm:text-[13px] leading-[16px] sm:leading-[18px] text-ink-soft truncate block mt-0.5">
-                    {app.role}
+                  <span className="truncate text-[13px] text-ink-soft">
+                    {" "}— {app.role}
                   </span>
                 </div>
-                <StatusBadge status={app.status} className="shrink-0" />
+                <span
+                  className={cn(
+                    "shrink-0 text-[12px] font-medium",
+                    app.status === "offer"
+                      ? "text-status-offer-fg"
+                      : app.status === "rejected"
+                      ? "text-status-rejected-fg"
+                      : app.status === "in-process"
+                      ? "text-status-in-process-fg"
+                      : "text-status-applied-fg"
+                  )}
+                >
+                  {STATUS_LABELS[app.status] || app.status}
+                </span>
               </Link>
             </li>
           ))}

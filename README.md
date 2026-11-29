@@ -1,78 +1,58 @@
 # Applied
 
-> A calm, disciplined job and internship application tracker designed specifically for students and early-career job seekers.
+> A calm job and internship tracker for students and early-career applicants.
 
-[![CI / Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
+[![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)]()
-[![WCAG 2.1 AA](https://img.shields.io/badge/a11y-WCAG%202.1%20AA%20Compliant-success.svg)]()
+[![Accessibility](https://img.shields.io/badge/axe-0%20violations-success.svg)]()
+
+Applied replaces the spreadsheet, the notes app, and the half-dozen job boards you keep open with one quiet place: every application, every reply, and the next 14 days of deadlines on a single ruler.
+
+![Landing page](docs/screenshots/landing-desktop.png)
 
 ---
 
-## The Pitch
+## What it does
 
-Job hunting as a student is noisy and stressful. Tracking dozens of internship postings across LinkedIn, Internshala, Unstop, and college placement cells quickly deteriorates into disorganized spreadsheets, forgotten online assessments, and missed interview deadlines.
+| | |
+|---|---|
+| **Deadline ruler** | A 14-day strip on the dashboard. Every day shows how many deadlines sit on it; selecting a day lists the company, role, reply type and due state. Arrow keys move between days. |
+| **Applications log** | Search, filter by deadline, status, platform and replies, sort, and mark a reply done without opening the application. |
+| **Reply timelines** | Assessments, assignments, interviews, offers and rejections with received dates, deadlines, notes and completion state. Status derives itself from the latest reply. |
+| **Needs attention** | Overdue and this-week deadlines in one plain-text list, with optimistic mark-as-done and rollback on failure. |
+| **Job search** | Upload a resume, pick it, and search six job boards at once. Results are deduplicated and ranked against the resume's skills, with a local scorer as a no-AI fallback. |
+| **One-click tracking** | Apply on the source site, confirm "Did you apply?", and the listing becomes a tracked application with pay and link filled in. |
+| **Resumes** | PDF/DOCX upload, text extraction, AI-parsed skills and target roles, manual edits, default resume and signed downloads. |
+| **Dedicated auth pages** | Full sign-in and sign-up pages with a back route to the landing page, plus the legacy `?auth=login` dialog for session-expiry prompts. |
+| **Sessions, not tokens** | `HttpOnly` session cookies in MongoDB. No JWT in `localStorage`. |
 
-Generic job trackers are often bloated SaaS clones built around complex Kanban boards, aggressive sales pipelines, or demoralizing statistics.
+### Screens
 
-**Applied** is built differently:
-- **Calm by design**: Flat, clear paper-and-ink aesthetics with zero aggressive colors, zero eye-straining card lifts, and zero unnecessary visual clutter.
-- **Time-focused**: The signature **Deadline Ruler** visualizes your next 14 days chronologically, so you never miss a coding test or interview preparation window.
-- **Disciplined logging**: Tracks responses through every stage (assessment, assignment, interview, offer, rejection) with dates, notes, and completion checks.
-- **Student-first**: Tailored for Indian students and internships with native ₹ (INR) support, college platforms, and zero demoralizing "ghosted" percentages.
+| Dashboard | Applications |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard-desktop.png) | ![Applications](docs/screenshots/applications-desktop.png) |
 
----
+| Application detail | Landing |
+|---|---|
+| ![Application detail](docs/screenshots/application-detail.png) | ![Landing page](docs/screenshots/landing-desktop.png) |
 
-## Visual Tour
+| Mobile dashboard | Sign in |
+|---|---|
+| ![Mobile dashboard](docs/screenshots/dashboard-mobile.png) | ![Sign-in page](docs/screenshots/login.png) |
 
-### Public Landing Page with Deadline Ruler Preview (Light Mode)
-![Landing Page Light Mode](docs/screenshots/landing-desktop-light.png)
-
-### Public Landing Page (Dark Mode)
-![Landing Page Dark Mode](docs/screenshots/landing-desktop-dark.png)
-
-### Desktop Dashboard with Interactive Deadline Ruler
-![Dashboard Light Mode](docs/screenshots/dashboard-desktop-light-ruler.png)
-
-### Desktop Dashboard (Dark Mode)
-![Dashboard Dark Mode](docs/screenshots/dashboard-desktop-dark.png)
-
-### Application Detail with Multi-Stage Reply Timeline
-![Application Detail](docs/screenshots/detail-desktop-light-pending.png)
-
-### Mobile Experience (Dark Mode)
-<img src="docs/screenshots/dashboard-mobile-dark-list.png" width="375" alt="Mobile Dashboard" />
+| Create account | Sign in on mobile |
+|---|---|
+| ![Create-account page](docs/screenshots/register.png) | ![Mobile sign-in](docs/screenshots/login-mobile.png) |
 
 ---
 
-## Key Features
+## Stack
 
-- **Public Marketing Landing Page**: A calm, left-aligned introduction to Applied with an interactive preview of the signature Deadline Ruler and 3-step static workflow slices.
-- **URL-Driven Auth Modal**: Clean native `<dialog>` authentication with desktop focus trap and mobile bottom-sheet styling, triggered via `/?auth=login` and `/?auth=register`.
-- **Chronological Deadline Ruler**: An interactive 14-day timeline displaying upcoming assessments and interviews in non-overlapping collision-free lanes.
-- **Application Directory**: Full-text company search, platform filters, status segmentation, and reply tracking with URL-synchronized state and pagination.
-- **Multi-Stage Reply Timeline**: Add and manage updates for assessments, take-home projects, and interviews with deadlines, notes, and one-click completion toggles.
-- **Automatic Status Derivation**: Automatically updates status to "In process" when reply dates or deadlines exist, or "Rejected" / "Offer" based on your latest reply.
-- **Strict WCAG 2.1 AA Accessibility**: Full keyboard navigation, semantic headings and landmark regions, screen reader announcements, zero Axe-core violations, and `prefers-reduced-motion` support.
-- **Offline & Reconnection Resilience**: Global network awareness with offline state notifications and auto-recovery.
-- **Centralized Brand System**: Rebrand the entire application in a single file (`frontend/src/lib/brand.js`) or via `VITE_APP_NAME` in `.env`.
+**Frontend** — React 18, Vite 6, Tailwind CSS v4 with semantic token variables, TanStack Query v5, React Router v7, Motion, Lucide, Sonner, self-hosted Schibsted Grotesk, with Fraunces on the landing display.
 
----
+**Backend** — Node.js (ES modules), Express 5, MongoDB + Mongoose, `express-session` + `connect-mongo`, Zod, bcrypt, Helmet, rate limiters, Multer, Cloudinary, `pdf-parse`, `mammoth`, Anthropic Claude / Google Gemini, and six job APIs.
 
-## Tech Stack
-
-### Frontend
-- **Framework**: React 18 with Vite
-- **Styling**: Tailwind CSS v4 with custom semantic CSS variable design tokens
-- **Data Fetching & Caching**: TanStack React Query v5
-- **Icons**: Lucide React
-- **Typography**: Variable `Schibsted Grotesk` (self-hosted)
-
-### Backend
-- **Runtime**: Node.js & Express
-- **Database**: MongoDB & Mongoose
-- **Authentication**: Session-based auth (`express-session` with MongoDB session store and secure `HttpOnly` cookies)
-- **Validation**: Zod schema validation on requests and queries
-- **Security**: Helmet, Express rate limiters, bcrypt password hashing
+**Design** — violet-night tokens, a fixed text-only dashboard sidebar, plain-text KPI/status labels, a CSS status donut, Fraunces display headings on the landing, reduced-motion support. The full system lives in [`frontend/DESIGN.md`](frontend/DESIGN.md).
 
 ---
 
@@ -80,90 +60,147 @@ Generic job trackers are often bloated SaaS clones built around complex Kanban b
 
 ```mermaid
 flowchart LR
-    Browser["Client Browser (React 18 + Vite)"]
-    Vercel["Reverse Proxy / Vite Proxy (/api)"]
-    Backend["Express API Server (Port 5000)"]
-    Mongo[("MongoDB Atlas Database")]
+    Browser["React 18 + Vite<br/>session cookie"]
+    Proxy["Vite proxy / Vercel rewrite<br/>(/api/*)"]
+    API["Express 5<br/>REST + sessions"]
+    DB[("MongoDB Atlas")]
+    Cloud["Cloudinary<br/>resume files"]
+    AI["Claude / Gemini"]
+    Jobs["Adzuna · JSearch · Jooble<br/>Careerjet · Himalayas · RemoteOK"]
 
-    Browser -->|"HTTP / Session Cookie"| Vercel
-    Vercel -->|"Proxied Requests"| Backend
-    Backend -->|"Mongoose ODM"| Mongo
+    Browser --> Proxy --> API
+    API --> DB
+    API --> Cloud
+    API --> AI
+    API --> Jobs
 ```
+
+- Session auth: `POST /api/auth/login` writes an `HttpOnly` `sid` cookie; every request resolves `req.session.userId`.
+- Validation: Zod schemas per route, MongoDB indexes for list and stats queries.
+- Stats: one `$facet` aggregation returns KPIs, status counts, reply types, platforms, pending deadlines and the ruler window.
+- Jobs: query builder → parallel provider fetch → normalize → dedupe → AI or local score → cache (TTL).
+- Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
-## Quick Start
+## Run it locally
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/Brijesh667/Applied.git
-cd Applied
-```
+### 1. Backend
 
-### 2. Configure Backend
 ```bash
 cd backend
 npm install
+cp .env.example .env     # then fill the values
+npm run dev              # http://localhost:5000
 ```
 
-Create a `backend/.env` file:
+Minimum `.env`:
+
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/applied
-SESSION_SECRET=your_super_secret_session_key_minimum_32_characters
-CLIENT_URL=http://localhost:5173
 NODE_ENV=development
+MONGO_URI=mongodb://localhost:27017/applied
+SESSION_SECRET=<at-least-32-random-characters>
+CLIENT_URL=http://localhost:5173
 ```
 
-*(Optional)* Seed demo data:
+Seed a demo account with realistic applications and replies:
+
 ```bash
-SEED_EMAIL=you@example.com SEED_PASSWORD=<your-password> npm run seed
+SEED_EMAIL=demo@example.com SEED_PASSWORD='<choose-a-demo-password>' SEED_NAME='Demo User' npm run seed
 ```
 
-Start the backend:
-```bash
-npm run dev
-```
+### 2. Frontend
 
-### 3. Configure Frontend
-In a new terminal:
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev              # http://localhost:5173
 ```
 
-Open `http://localhost:5173` in your browser.
+Vite proxies `/api` to `http://127.0.0.1:5000`. For a separate API host, set `VITE_API_URL` in `frontend/.env`.
+
+### 3. Optional services
+
+Cloudinary is needed for resume upload/download. An Anthropic or Google key enables AI parsing and ranking; without one, resume parsing reports `ai_unavailable` and job ranking falls back to the local scorer. Job board keys are optional individually — providers without keys are skipped.
 
 ---
 
-## Design Decisions
+## Quality checks
 
-| Decision | Why We Made It |
+```bash
+cd frontend && npm run lint && npm run build
+cd backend  && npm run lint && npm test && npm run jobs:test
+```
+
+End-to-end pre-deploy checks (with both dev servers running):
+
+```bash
+cd backend  && npm run check:indexes && TEST_PASSWORD='<qa-password>' npm run predeploy
+cd frontend && TEST_PASSWORD='<qa-password>' npm run predeploy:ui
+```
+
+`predeploy` exercises auth, application/reply CRUD, stats, PDF upload + AI parsing, reparse, signed download, job search, tracking and deletes. `predeploy:ui` logs in with the QA account, creates an application through the form, verifies the ruler/donut/attention actions, theme toggle and route transition, then cleans up.
+
+- Frontend lint: 0 errors, 0 warnings.
+- Production build: succeeds; the landing route is lazy-loaded and no longer ships the WebGL hero effect.
+- Accessibility: axe-core reports **0 WCAG 2.0/2.1 A and AA violations** on the landing page (light and dark, 1440 and 390 wide), dashboard (light and dark), applications, application detail, jobs and resumes.
+- All interaction and scroll motion respects `prefers-reduced-motion`.
+
+---
+
+## Project layout
+
+```text
+Applied/
+├── backend/
+│   ├── scripts/            # seed, smoke, index checks, job self-test
+│   └── src/
+│       ├── config/ controllers/ middleware/ models/ routes/ services/ validators/
+│       └── server.js
+├── frontend/
+│   ├── src/
+│   │   ├── api/            # fetch client, endpoints, query keys
+│   │   ├── components/     # applications, auth, dashboard, jobs, landing, layout, resumes, ui
+│   │   ├── context/ hooks/ lib/ pages/ styles/
+│   │   └── registry/       # optional StashUI/Aceternity motion pieces
+│   └── DESIGN.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DEMO.md
+│   └── screenshots/
+└── README.md
+```
+
+---
+
+## Design decisions
+
+| Decision | Why |
 |---|---|
-| **No "Reply Rate" Metric** | For students applying to competitive internships, a low reply rate percentage (e.g. 4%) is demoralizing and unhelpful. Applied focuses on what is actionable: what needs to be prepared today. |
-| **Deadline Ruler over Kanban** | Kanban boards work for teams moving cards horizontally across stages, but job hunting is fundamentally constrained by deadlines (assessment due dates, interview schedules). The ruler gives immediate temporal clarity. |
-| **Flat Surfaces with Status Edge** | Rather than heavy drop shadows and decorative 3D gradients, Applied uses subtle, paper-like flat surfaces with a clean 4px left border edge indicating application status. |
-| **Indian Rupee (₹) Default** | Designed specifically with Indian students and internships in mind, featuring standard Indian number grouping (`₹1,50,000 / month`) alongside common platform presets (LinkedIn, Internshala, Unstop). |
-| **Session Cookies over JWT in localStorage** | `HttpOnly` session cookies protect user authentication against XSS token theft, provide straightforward expiration handling, and eliminate client-side token refresh complexity. |
-| **Session Hint for Returning Users** | A non-sensitive boolean flag (`session-hint = "1"`) prevents flashes of the public landing page on page load without storing user details or tokens. |
-| **URL-Driven Auth Modal** | Native `<dialog>` controlled via `?auth=login` and `?auth=register` keeps authentication lightweight and seamlessly integrated with deep-linking and browser navigation. |
+| **Deadline ruler instead of a Kanban board** | Job hunting is constrained by dates, not by columns. A 14-day strip answers "what is due next" in one glance. |
+| **No reply-rate percentage** | A low percentage demoralises and is not actionable. Applied shows what needs preparing instead. |
+| **Flat surfaces, one accent** | Cards are paper with a 1px rule. Blue means primary action, focus, or time pressure — nothing else. |
+| **Text-only status chips** | Status never relies on colour alone; every chip carries a label. |
+| **Session cookies over JWTs** | `HttpOnly` cookies remove client-side token storage and refresh logic. |
+| **Sidebar owns the shell** | Add application, theme switch and the user profile live in the desktop rail, so they are available on every page. The main area stays focused on the current screen. |
+| **Dedicated auth pages with a dialog fallback** | `/login` and `/register` are full pages with a back route. The URL-driven dialog remains for session-expiry and legacy `?auth=login` links. |
+| **INR by default** | Indian student internships, `Intl.NumberFormat("en-IN")`, ₹ grouping. |
+
+The public landing is composed from StashUI's `resizable-navbar`, `container-scroll-animation`, `bento-grid`, `stats-section`, `faq-search` and `footer-bento`; the dashboard and app actions render through the StashUI button primitive. The dashboard deliberately uses no decorative icons and no pill chips: numbers, text and colour rules carry the hierarchy. The dashboard ruler pattern was informed by StashUI's `mini-calendar` interaction (day strip + agenda), then rebuilt with native `Date` and the project's tokens so it adds no dependency.
 
 ---
 
 ## Deployment
 
-For production deployment guides, environment variable references, reverse-proxy setup, and post-deploy checklists, see [docs/DEPLOY.md](docs/DEPLOY.md).
+- Frontend: Vercel. `frontend/vercel.json` rewrites `/api/*` to the backend and all other paths to `index.html`.
+- Backend: a persistent Node host (Render, Railway, Fly.io, VPS). It cannot run as a Vercel serverless function because of sessions, in-memory search tracking and uploads.
+- Set `COOKIE_SAMESITE=none` and `TRUST_PROXY=1` when frontend and backend are on different domains.
 
----
-
-## Verification & Quality Assurance
-
-- **Linting**: Run `npm run lint` inside `frontend/` (0 errors, 0 warnings).
-- **Production Build**: Verified with `npm run build` ($< 100\text{ kB}$ gzip initial landing footprint, CSS $< 10\text{ kB}$ gzip).
+See [`docs/DEPLOY.md`](docs/DEPLOY.md) for the environment checklist.
 
 ---
 
 ## License
 
-MIT License. Built with discipline.
+MIT. Built with discipline.

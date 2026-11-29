@@ -72,7 +72,7 @@ export function AuthProvider({ children }) {
         localStorage.removeItem("session-hint");
       } catch {}
       toast.error("Your session expired. Log in again.");
-      navigate("/?auth=login", {
+      navigate("/login", {
         state: { from: locationRef.current },
         replace: true,
       });

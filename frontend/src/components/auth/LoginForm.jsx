@@ -4,6 +4,7 @@
  * password toggle, and switch-to-register callback.
  */
 import React, { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { Field } from "../ui/Field.jsx";
 import { Input } from "../ui/Input.jsx";
@@ -17,6 +18,7 @@ export function LoginForm({
   initialEmail = "",
   onSuccess,
   onSwitchToRegister,
+  switchHref = "",
   onSubmittingChange,
 }) {
   const { login } = useAuth();
@@ -151,13 +153,13 @@ export function LoginForm({
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <Field id="login-email" label="Email" error={errors.email} required>
+        <Field id="login-email" label="Email address" error={errors.email} required>
           <Input
             ref={emailRef}
             type="email"
             name="email"
             autoComplete="email"
-            autoFocus
+            placeholder="Enter your email address"
             value={email}
             onChange={handleChangeEmail}
             onBlur={() => handleBlur("email")}
@@ -175,6 +177,7 @@ export function LoginForm({
             ref={passwordRef}
             name="password"
             autoComplete="current-password"
+            placeholder="Enter your password"
             value={password}
             onChange={handleChangePassword}
             onBlur={() => handleBlur("password")}
@@ -189,20 +192,29 @@ export function LoginForm({
             className="w-full"
             loading={isSubmitting}
           >
-            Log in
+            Sign in
           </Button>
         </div>
       </form>
 
-      <div className="mt-6 text-center text-[14px] leading-[20px] text-ink-soft">
-        New here?{" "}
-        <button
-          type="button"
-          onClick={onSwitchToRegister}
-          className="font-medium text-ink underline hover:text-ink-soft transition-colors cursor-pointer"
-        >
-          Create an account
-        </button>
+      <div className="relative z-10 mt-6 text-center text-[14px] leading-[20px] text-ink-soft">
+        New to Applied?{" "}
+        {switchHref ? (
+          <Link
+            to={switchHref}
+            className="relative z-10 font-medium text-primary underline underline-offset-2 hover:text-primary/80 transition-colors pointer-events-auto"
+          >
+            Create account
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onSwitchToRegister}
+            className="font-medium text-primary underline underline-offset-2 hover:text-primary/80 transition-colors cursor-pointer"
+          >
+            Create account
+          </button>
+        )}
       </div>
     </div>
   );

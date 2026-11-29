@@ -92,13 +92,6 @@ export default function ApplicationForm() {
     }
   }, [isEdit, application]);
 
-  // Autofocus Company name on create
-  useEffect(() => {
-    if (!isEdit) {
-      companyRef.current?.focus();
-    }
-  }, [isEdit]);
-
   // Resumes list for resume selection
   const { data: resumesData, isError: isResumesError } = useResumes();
   const resumesList = resumesData?.resumes || [];

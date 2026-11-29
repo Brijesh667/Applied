@@ -6,7 +6,15 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 export const getStats = asyncHandler(async (req, res) => {
   const userObjectId = new mongoose.Types.ObjectId(req.session.userId);
   const now = new Date();
-  const sevenDaysLater = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+  // Deadline ruler window: today (local midnight) through the next 14 days.
+  const rulerStart = new Date(now);
+  rulerStart.setHours(0, 0, 0, 0);
+  const rulerEnd = new Date(rulerStart.getTime() + 14 * 24 * 60 * 60 * 1000);
+  // "This week" covers today plus the next 7 calendar days, matching the
+  // client's daysUntil() grouping and avoiding a time-of-day split where a
+  // deadline due today is counted as missed after its clock time passes.
+  const dueSoonEnd = new Date(rulerStart.getTime() + 8 * 24 * 60 * 60 * 1000);
 
   const [statsResult] = await Application.aggregate([
     {
@@ -137,10 +145,10 @@ export const getStats = asyncHandler(async (req, res) => {
 
   for (const item of pendingReplies) {
     const deadlineDate = new Date(item.deadline);
-    if (deadlineDate < now) {
+    if (deadlineDate < rulerStart) {
       overdue++;
       attentionItems.push(item);
-    } else if (deadlineDate <= sevenDaysLater) {
+    } else if (deadlineDate < dueSoonEnd) {
       dueSoon++;
       attentionItems.push(item);
     }
@@ -155,6 +163,22 @@ export const getStats = asyncHandler(async (req, res) => {
     type: item.type,
     deadline: item.deadline,
   }));
+
+  // The signature 14-day ruler. Kept separate from "attention" so the range
+  // (and the payload) stays predictable for the dashboard.
+  const next14 = pendingReplies
+    .filter((item) => {
+      const deadlineDate = new Date(item.deadline);
+      return deadlineDate >= rulerStart && deadlineDate < rulerEnd;
+    })
+    .map((item) => ({
+      applicationId: String(item.applicationId),
+      replyId: String(item.replyId),
+      companyName: item.companyName,
+      role: item.role,
+      type: item.type,
+      deadline: item.deadline,
+    }));
 
   // Format platforms and sort by total desc, then platform asc
   const formattedPlatforms = (statsResult?.platforms || []).map((p) => {
@@ -190,6 +214,7 @@ export const getStats = asyncHandler(async (req, res) => {
       pending: pendingReplies.length,
       overdue,
       dueSoon,
+      next14,
     },
     byPlatform: formattedPlatforms,
     attention,

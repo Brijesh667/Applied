@@ -1,11 +1,11 @@
 /**
- * IconButton component
- * Square 40px (44px on touch) accessible button with required aria-label.
- * Animated on hover (background shift to sunken, icon scale 1.08) and press (scale down, click ripple).
+ * IconButton
+ * Square icon action rendered by the StashUI button primitive.
+ * A visible aria-label is required.
  */
 import React, { forwardRef } from "react";
 import { cn } from "../../lib/cn.js";
-import { useInteractiveButton } from "../../hooks/useInteractiveButton.js";
+import { Button } from "./stash-button.jsx";
 
 export const IconButton = forwardRef(function IconButton(
   {
@@ -15,10 +15,6 @@ export const IconButton = forwardRef(function IconButton(
     className = "",
     type = "button",
     disabled = false,
-    onPointerDown,
-    onKeyDown,
-    onKeyUp,
-    onBlur,
     ...props
   },
   ref
@@ -27,43 +23,25 @@ export const IconButton = forwardRef(function IconButton(
     console.warn("IconButton: 'aria-label' is required for accessibility.");
   }
 
-  const { rippleRef, isPressed, handlers } = useInteractiveButton({
-    disabled,
-    isPrimary: false,
-    onPointerDown,
-    onKeyDown,
-    onKeyUp,
-    onBlur,
-  });
-
-  const baseStyles =
-    "icon-btn btn-interactive relative inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-[8px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 select-none focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--outline-focus)] focus-visible:outline-offset-2";
-
-  const variants = {
-    ghost: "btn-ghost bg-transparent text-ink",
-    secondary: "btn-lift btn-secondary bg-surface text-ink border border-rule",
-  };
-
   return (
-    <button
+    <Button
       ref={ref}
       type={type}
       aria-label={ariaLabel}
       disabled={disabled}
+      variant={variant === "secondary" ? "outline" : "ghost"}
+      size="icon"
       className={cn(
-        baseStyles,
-        variants[variant] || variants.ghost,
-        isPressed && "is-pressed",
+        "size-10 min-h-10 min-w-10 rounded-[8px]",
+        variant === "secondary" && "bg-surface",
         className
       )}
-      {...handlers}
       {...props}
     >
-      <span ref={rippleRef} className="btn-ripple-container" aria-hidden="true" />
-      <span className="relative z-[2] inline-flex items-center justify-center text-[13px] font-medium">
+      <span className="inline-flex items-center justify-center text-[13px] font-medium">
         {children}
       </span>
-    </button>
+    </Button>
   );
 });
 

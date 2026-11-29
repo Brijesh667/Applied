@@ -1,38 +1,48 @@
 /**
- * Dashboard page
- * Main command center for Applied:
- * - H1 "Dashboard" (no subtitle)
- * - 5-metric KPI strip (Applied, Got a reply, Missed, This week, Offers)
- * - Row 2 (about 2/3 and 1/3 desktop):
- *   - Left: Needs attention (grouped into Missed and This week)
- *   - Right: Status (stacked bar + legend) and Replies (neutral bars)
- * - Row 3 (about 1/3 and 2/3 desktop):
- *   - Left: Where you applied (PlatformTable)
- *   - Right: Recent applications (latest 5 applications)
- * - Invariant: ALWAYS render the full layout skeleton, even when total === 0.
+ * Dashboard
+ * Violet command center:
+ * - Greeting
+ * - 5 KPI cards (no icons)
+ * - Deadline ruler (2/3) + status donut & reply bars (1/3)
+ * - Needs attention (2/3) + recent applications (1/3)
  */
 import React from "react";
 import { useStats } from "../hooks/useStats.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import { PageContainer } from "../components/layout/PageContainer.jsx";
-import { PageHeader } from "../components/layout/PageHeader.jsx";
 import { ErrorState } from "../components/ui/ErrorState.jsx";
 import { DashboardSkeleton } from "../components/dashboard/DashboardSkeleton.jsx";
 import { OverviewStrip } from "../components/dashboard/OverviewStrip.jsx";
+import { DeadlineRuler } from "../components/dashboard/DeadlineRuler.jsx";
 import { NeedsAttention } from "../components/dashboard/NeedsAttention.jsx";
 import { StatusBreakdown } from "../components/dashboard/StatusBreakdown.jsx";
 import { RepliesByType } from "../components/dashboard/RepliesByType.jsx";
-import { PlatformTable } from "../components/dashboard/PlatformTable.jsx";
 import { RecentApplications } from "../components/dashboard/RecentApplications.jsx";
+
+function greetingForHour(hour) {
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
 
 export default function Dashboard() {
   usePageTitle("Dashboard");
+  const { user } = useAuth();
   const { data: stats, isLoading, isError, error, refetch } = useStats();
+  const firstName = user?.name?.split(" ")[0] || "there";
+  const greeting = greetingForHour(new Date().getHours());
 
   return (
     <PageContainer>
-      {/* PageHeader with h1 only (subtitle removed) */}
-      <PageHeader title="Dashboard" />
+      <div className="mb-8">
+        <h1 className="text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-ink md:text-[36px]">
+          {greeting}, {firstName}
+        </h1>
+        <p className="mt-2 text-[15px] leading-[1.5] text-ink-soft">
+          Here is what needs your attention today.
+        </p>
+      </div>
 
       {isLoading ? (
         <DashboardSkeleton />
@@ -45,23 +55,15 @@ export default function Dashboard() {
           />
         </div>
       ) : (
-        <div className="space-y-8">
-          {/* Row 1: KPI strip, 5 boxes */}
+        <div className="space-y-6">
           <OverviewStrip stats={stats} />
 
-          {/* Row 2: 2/3 Left (Needs attention) + 1/3 Right (Status & Replies) */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            {/* Left: Needs attention (2/3) */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <div className="lg:col-span-2 min-w-0">
-              <NeedsAttention
-                attention={stats?.attention}
-                attentionTotal={stats?.attentionTotal}
-                deadlines={stats?.deadlines}
-              />
+              <DeadlineRuler deadlines={stats?.deadlines?.next14 || []} />
             </div>
 
-            {/* Right: Status & Replies (1/3) */}
-            <div className="space-y-8 min-w-0">
+            <div className="space-y-6 min-w-0">
               <StatusBreakdown
                 byStatus={stats?.byStatus}
                 total={stats?.total ?? 0}
@@ -70,18 +72,15 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Row 3: 1/3 Left (Where you applied) + 2/3 Right (Recent applications) */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            {/* Left: Where you applied (1/3) */}
-            <div className="lg:col-span-1 min-w-0">
-              <PlatformTable
-                platforms={stats?.byPlatform}
-                totalApplications={stats?.total ?? 0}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <div className="lg:col-span-2 min-w-0">
+              <NeedsAttention
+                attention={stats?.attention}
+                attentionTotal={stats?.attentionTotal}
+                deadlines={stats?.deadlines}
               />
             </div>
-
-            {/* Right: Recent applications (2/3) */}
-            <div className="lg:col-span-2 min-w-0">
+            <div className="min-w-0">
               <RecentApplications />
             </div>
           </div>

@@ -12,18 +12,16 @@ export function ThemeProvider({ children }) {
     } catch {
       // ignore
     }
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-    return "light";
+    // The product opens on the violet stage. Users can still switch to the
+    // light orchid theme from the header.
+    return "dark";
   });
 
   const [hasManualPreference, setHasManualPreference] = useState(() => {
     try {
-      const stored = localStorage.getItem("applied-theme");
-      return stored === "light" || stored === "dark";
+      // The OS preference no longer decides the initial theme; the product
+      // opens on the violet stage until the user picks a side.
+      return true;
     } catch {
       return false;
     }

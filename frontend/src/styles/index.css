@@ -1,10 +1,14 @@
 @import "tailwindcss";
 @import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/fraunces";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
 
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);
@@ -91,120 +95,156 @@ html {
   scrollbar-color: var(--color-rule) transparent;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 :root {
   color-scheme: light;
-  --color-paper: #F4F7FB;
-  --color-surface: #FFFFFF;
-  --color-sunken: #E9EEF6;
-  --color-rule: #D5DEEB;
-  --color-ink: #0F1B2D;
-  --color-ink-soft: #52627A;
-  --color-placeholder: #5B6B84;
-  --color-primary: #1D4ED8;
-  --color-primary-hover: #1E40AF;
+  /* Orchid: light companion to the violet stage. The app opens dark by default. */
+  --color-paper: #EDE7F8;
+  --color-surface: #F6F1FF;
+  --color-sunken: #E1D8F2;
+  --color-rule: #CDBFE6;
+  --color-ink: #1E1233;
+  --color-ink-soft: #5B4A78;
+  --color-placeholder: #7B6A99;
+  --color-primary: #6D28D9;
+  --color-primary-hover: #5B21B6;
   --color-on-primary: #FFFFFF;
-  --color-primary-soft: #E3ECFD;
-  --color-primary-tint: #9DB8F2;
-  --color-danger: #BC3626;
-  --color-danger-bg: #FCE8E5;
-  --color-danger-tint: #EFA79D;
-  --color-danger-hover: #A62B1D;
+  --color-primary-soft: #E6DDFB;
+  --color-primary-tint: #B79BEA;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FBE4E4;
+  --color-danger-tint: #E9A0A0;
+  --color-danger-hover: #991B1B;
 
-  --color-status-applied-fg: #405270;
-  --color-status-applied-bg: #E4E9F2;
-  --color-status-in-process-fg: #5B3FC4;
-  --color-status-in-process-bg: #ECE8FB;
-  --color-status-offer-fg: #166B3C;
-  --color-status-offer-bg: #DAF1E3;
-  --color-status-rejected-fg: #9B2F44;
-  --color-status-rejected-bg: #F8DEE3;
+  --color-status-applied-fg: #5B4A78;
+  --color-status-applied-bg: #E6DDFB;
+  --color-status-in-process-fg: #1D4ED8;
+  --color-status-in-process-bg: #DCE7FB;
+  --color-status-offer-fg: #166534;
+  --color-status-offer-bg: #DCFCE7;
+  --color-status-rejected-fg: #991B1B;
+  --color-status-rejected-bg: #FEE2E2;
 
   --outline-focus: var(--color-primary);
 
-  /* Interaction & motion tokens */
   --topbar-h: 56px;
-  --glow-rgb: 29 78 216;
+  --glow-rgb: 109 40 217;
   --glow-alpha-page: 0.08;
   --glow-alpha-card: 0.10;
-  --hero-glow-alpha: 0.10;
-  --shadow-lift: 0 10px 24px rgb(15 27 45 / 0.10);
+  --hero-glow-alpha: 0.14;
+  --shadow-lift: 0 10px 24px rgb(30 18 51 / 0.12);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 90ms;
   --dur-hover: 180ms;
   --dur-ripple: 520ms;
 
-  /* Auth dialog tokens */
-  --backdrop: rgb(0 0 0 / 0.06);
+  --backdrop: rgb(0 0 0 / 0.10);
   --backdrop-auth: var(--backdrop);
-  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.35);
-  --auth-bg: #0F1B2D;
-  --auth-field: #18283F;
-  --auth-border: #2A3A58;
-  --auth-border-hover: #3F5E96;
-  --auth-ink: #E6EDF7;
-  --auth-ink-soft: #9FB0C8;
-  --auth-primary: #5B9CFF;
-  --auth-primary-hover: #7BB0FF;
-  --auth-on-primary: #08111F;
-  --auth-glow: 91 156 255;
+  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.4);
+  --auth-bg: #120C20;
+  --auth-field: #1B132C;
+  --auth-border: #34254F;
+  --auth-border-hover: #4B3570;
+  --auth-ink: #F4F0FA;
+  --auth-ink-soft: #A99BC4;
+  --auth-primary: #7C3AED;
+  --auth-primary-hover: #8B5CF6;
+  --auth-on-primary: #FFFFFF;
+  --auth-glow: 139 92 246;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-sunken);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sunken);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-primary);
+  --chart-1: #6D28D9;
+  --chart-2: #1D4ED8;
+  --chart-3: #166534;
+  --chart-4: #991B1B;
+  --chart-5: #5B4A78;
+  --radius: 0.75rem;
+  --sidebar: var(--color-sunken);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-on-primary);
+  --sidebar-accent: var(--color-primary-soft);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-primary);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #0B1220;
-  --color-surface: #111A2E;
-  --color-sunken: #0A101C;
-  --color-rule: #24324D;
-  --color-ink: #E6EDF7;
-  --color-ink-soft: #9FB0C8;
-  --color-placeholder: #8496B0;
-  --color-primary: #5B9CFF;
-  --color-primary-hover: #7BB0FF;
-  --color-on-primary: #08111F;
-  --color-primary-soft: #172A4D;
-  --color-primary-tint: #2F4F8F;
-  --color-danger: #FF7A6B;
-  --color-danger-bg: #3A1C22;
-  --color-danger-tint: #7A3039;
-  --color-danger-hover: #FF6352;
+  --color-paper: #0B0716;
+  --color-surface: #151022;
+  --color-sunken: #0F0A1C;
+  --color-rule: #2A2140;
+  --color-ink: #F4F0FA;
+  --color-ink-soft: #A99BC4;
+  --color-placeholder: #8577A3;
+  --color-primary: #7C3AED;
+  --color-primary-hover: #8B5CF6;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #241637;
+  --color-primary-tint: #4C2F7A;
+  --color-danger: #F87171;
+  --color-danger-bg: #3A1520;
+  --color-danger-tint: #7A2E3D;
+  --color-danger-hover: #FCA5A5;
 
-  --color-status-applied-fg: #A9B8D0;
-  --color-status-applied-bg: #1D2940;
-  --color-status-in-process-fg: #B9A9FF;
-  --color-status-in-process-bg: #251F4D;
-  --color-status-offer-fg: #7DDBA3;
-  --color-status-offer-bg: #12301F;
-  --color-status-rejected-fg: #F2A0B0;
-  --color-status-rejected-bg: #3A1B25;
+  --color-status-applied-fg: #C4B5FD;
+  --color-status-applied-bg: #2A1F45;
+  --color-status-in-process-fg: #93C5FD;
+  --color-status-in-process-bg: #182B4D;
+  --color-status-offer-fg: #6EE7B7;
+  --color-status-offer-bg: #123A2B;
+  --color-status-rejected-fg: #FCA5A5;
+  --color-status-rejected-bg: #3A1B22;
 
   --outline-focus: var(--color-primary);
 
-  /* Interaction & motion tokens */
   --topbar-h: 56px;
-  --glow-rgb: 91 156 255;
+  --glow-rgb: 139 92 246;
   --glow-alpha-page: 0.14;
   --glow-alpha-card: 0.15;
-  --hero-glow-alpha: 0.14;
-  --shadow-lift: 0 10px 24px rgb(0 0 0 / 0.45);
+  --hero-glow-alpha: 0.20;
+  --shadow-lift: 0 10px 24px rgb(0 0 0 / 0.5);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 90ms;
   --dur-hover: 180ms;
   --dur-ripple: 520ms;
 
-  /* Auth dialog tokens */
-  --backdrop: rgb(0 0 0 / 0.12);
+  --backdrop: rgb(0 0 0 / 0.22);
   --backdrop-auth: var(--backdrop);
-  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.35);
-  --auth-bg: #050A14;
-  --auth-field: #0D1626;
-  --auth-border: #2A3A58;
-  --auth-border-hover: #3F5E96;
-  --auth-ink: #E6EDF7;
-  --auth-ink-soft: #9FB0C8;
-  --auth-primary: #5B9CFF;
-  --auth-primary-hover: #7BB0FF;
-  --auth-on-primary: #08111F;
-  --auth-glow: 91 156 255;
+  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.55);
+  --auth-bg: #120C20;
+  --auth-field: #1B132C;
+  --auth-border: #34254F;
+  --auth-border-hover: #4B3570;
+  --auth-ink: #F4F0FA;
+  --auth-ink-soft: #A99BC4;
+  --auth-primary: #7C3AED;
+  --auth-primary-hover: #8B5CF6;
+  --auth-on-primary: #FFFFFF;
+  --auth-glow: 139 92 246;
 }
 
 @media (min-width: 768px) {
@@ -246,6 +286,26 @@ body {
   outline-offset: 2px;
 }
 
+/* Page transition: a new route slides in from the right and fades. */
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: page-slide-in 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.page-viewport {
+  overflow-x: clip;
+}
+
 /* Route transition progress line along header top edge */
 @keyframes route-progress {
   0% {
@@ -279,13 +339,13 @@ body {
   z-index: 50;
 }
 
-/* Subtle ambient radial glow behind the public landing hero */
-.hero-radial-glow {
-  background-image: radial-gradient(
-    ellipse 75% 65% at 50% 30%,
-    rgb(var(--glow-rgb) / var(--hero-glow-alpha, 0.10)),
-    transparent 70%
-  );
+/* Hide scrollbars on horizontal chip and day strips */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Global reduced-motion support */
@@ -297,6 +357,12 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .page-enter {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   .app-card,
@@ -566,68 +632,274 @@ body {
 }
 
 /* ==========================================================================
-   Landing Page Typography Hierarchy & Spacing System
+   Public landing stage
+   The marketing page is always dark, independent of the signed-in app theme.
+   Its tokens live on the wrapper so every catalogue component inside inherits
+   the same espresso / amber stage.
    ========================================================================== */
-.landing-h1 {
-  font-size: 36px;
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+.landing-shell {
+  color-scheme: dark;
+  --color-paper: #090612;
+  --color-surface: #120B21;
+  --color-sunken: #0B0716;
+  --color-rule: #2A1D45;
+  --color-ink: #F6F1FF;
+  --color-ink-soft: #B8A8D9;
+  --color-placeholder: #8E7CB2;
+  --color-primary: #9B6CFF;
+  --color-primary-hover: #B894FF;
+  --color-on-primary: #160A2C;
+  --color-primary-soft: #24143F;
+  --color-primary-tint: #54318A;
+  --color-danger: #FB7185;
+  --color-danger-bg: #3D1525;
+  --color-danger-tint: #83324D;
+  --color-danger-hover: #FDA4AF;
+
+  --glow-rgb: 155 108 255;
+  --glow-alpha-page: 0.22;
+  --glow-alpha-card: 0.14;
+  --shadow-lift: 0 30px 80px rgb(0 0 0 / 0.6);
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: #9B6CFF;
+  --primary-foreground: #160A2C;
+  --secondary: var(--color-sunken);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sunken);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-primary);
+  --radius: 0.875rem;
+  --sidebar: var(--color-sunken);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-on-primary);
+  --sidebar-accent: var(--color-primary-soft);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-primary);
+
+  background-color: var(--color-paper);
   color: var(--color-ink);
 }
-@media (min-width: 768px) {
-  .landing-h1 {
-    font-size: 56px;
-  }
+
+html:has(.landing-shell) {
+  color-scheme: dark;
+  background-color: #090612;
+  scrollbar-color: #2A1D45 transparent;
 }
 
-.landing-h2 {
-  font-size: 28px;
-  line-height: 1.15;
-  font-weight: 700;
-  text-align: center;
+html:has(.landing-shell) body {
+  background-color: #090612;
+}
+
+.landing-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6.6vw, 5.6rem);
+  line-height: 0.94;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   color: var(--color-ink);
-  margin-bottom: 32px;
-}
-@media (min-width: 768px) {
-  .landing-h2 {
-    font-size: 36px;
-    margin-bottom: 48px;
-  }
+  text-wrap: balance;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
 }
 
-.landing-h3 {
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 700;
+.landing-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  line-height: 1.0;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
-}
-@media (min-width: 768px) {
-  .landing-h3 {
-    font-size: 28px;
-  }
+  text-wrap: balance;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
 }
 
-.landing-body {
-  font-size: 16px;
-  line-height: 1.6;
+.landing-lede {
+  font-size: 1.0625rem;
+  line-height: 1.65;
   color: var(--color-ink-soft);
+  text-wrap: pretty;
 }
 @media (min-width: 768px) {
-  .landing-body {
-    font-size: 18px;
+  .landing-lede {
+    font-size: 1.1875rem;
   }
 }
 
-.landing-section {
-  padding-top: 64px;
-  padding-bottom: 64px;
+.landing-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(var(--glow-rgb) / 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(var(--glow-rgb) / 0.07) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 0%,
+    #000 0%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 0%,
+    #000 0%,
+    transparent 78%
+  );
 }
-@media (min-width: 768px) {
-  .landing-section {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
+
+.landing-glow {
+  background: radial-gradient(
+    ellipse 55% 55% at 50% 0%,
+    rgb(var(--glow-rgb) / 0.32),
+    transparent 72%
+  );
+}
+
+.landing-accent {
+  background-image: linear-gradient(
+    180deg,
+    #f3e8ff 0%,
+    #d8b4fe 34%,
+    #a855f7 68%,
+    #7c3aed 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Two soft violet ribbons behind the hero. Pure CSS, no SVG. */
+.landing-wave {
+  position: absolute;
+  z-index: 0;
+  width: 86rem;
+  height: 50rem;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(26px);
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+
+.landing-wave::before,
+.landing-wave::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgb(216 180 254 / 0.32);
+  box-shadow:
+    0 0 70px 8px rgb(139 92 246 / 0.22),
+    inset 0 0 60px rgb(139 92 246 / 0.12);
+}
+.landing-wave::before {
+  inset: 15%;
+}
+.landing-wave::after {
+  inset: 27%;
+  border-color: rgb(196 181 253 / 0.18);
+}
+.landing-wave-left {
+  top: 18rem;
+  left: -48rem;
+  background: conic-gradient(
+    from 110deg at 58% 50%,
+    transparent 0deg,
+    rgb(139 92 246 / 0.46) 70deg,
+    rgb(192 132 252 / 0.3) 120deg,
+    transparent 190deg
+  );
+  transform: rotate(-14deg);
+}
+.landing-wave-right {
+  top: 26rem;
+  right: -48rem;
+  background: conic-gradient(
+    from 240deg at 42% 50%,
+    transparent 0deg,
+    rgb(139 92 246 / 0.42) 70deg,
+    rgb(192 132 252 / 0.26) 120deg,
+    transparent 190deg
+  );
+  transform: rotate(12deg);
+}
+
+.landing-shot {
+  background-color: #0B0716;
+}
+
+
+
+/* Dedicated auth page */
+.auth-page {
+  background-color: #0b0716;
+}
+
+.auth-form-panel {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 12% 0%,
+      rgb(var(--glow-rgb) / 0.14),
+      transparent 72%
+    ),
+    #0b0716;
+}
+
+.auth-panel {
+  background:
+    radial-gradient(
+      ellipse 65% 60% at 8% 8%,
+      rgb(139 92 246 / 0.85),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 62% 58% at 94% 78%,
+      rgb(219 39 119 / 0.72),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 48% 45% at 92% 6%,
+      rgb(245 158 11 / 0.42),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 45% 50% at 25% 92%,
+      rgb(16 185 129 / 0.2),
+      transparent 60%
+    ),
+    #120b22;
+}
+
+.auth-dots {
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 15px 15px;
+  opacity: 0.3;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    #000 0%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    #000 0%,
+    transparent 82%
+  );
 }
 
 /* Auth dialog see-through backdrop & open animation */
@@ -688,11 +960,11 @@ body {
   --color-primary-hover: var(--auth-primary-hover);
   --color-on-primary: var(--auth-on-primary);
 
-  /* Danger tokens inside auth dialog that pass AA on dark background */
-  --color-danger: #FF7A6B;
-  --color-danger-bg: #3A1C22;
-  --color-danger-tint: #7A3039;
-  --color-danger-hover: #FF6352;
+  /* Danger tokens inside auth dialog that pass AA on the espresso surface */
+  --color-danger: #E9856F;
+  --color-danger-bg: #3A211C;
+  --color-danger-tint: #7C4033;
+  --color-danger-hover: #F09B86;
 }
 
 /* Hover glow: fine pointer & hover capable */
@@ -757,5 +1029,48 @@ body {
   }
 }
 
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
 
-
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

@@ -4,6 +4,7 @@
  * with "Log in instead" switch action, and field focus management.
  */
 import React, { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { Field } from "../ui/Field.jsx";
 import { Input } from "../ui/Input.jsx";
@@ -17,6 +18,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function RegisterForm({
   onSuccess,
   onSwitchToLogin,
+  switchHref = "",
   onSubmittingChange,
 }) {
   const { register } = useAuth();
@@ -189,7 +191,7 @@ export function RegisterForm({
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <Field
           id="register-name"
-          label="Name"
+          label="Full name"
           error={errors.name}
           counter={{ current: name.length, max: LIMITS.name }}
           required
@@ -199,7 +201,7 @@ export function RegisterForm({
             type="text"
             name="name"
             autoComplete="name"
-            autoFocus
+            placeholder="Your name"
             value={name}
             onChange={handleChangeName}
             onBlur={() => handleBlur("name")}
@@ -207,12 +209,13 @@ export function RegisterForm({
           />
         </Field>
 
-        <Field id="register-email" label="Email" error={errors.email} required>
+        <Field id="register-email" label="Email address" error={errors.email} required>
           <Input
             ref={emailRef}
             type="email"
             name="email"
             autoComplete="email"
+            placeholder="Enter your email address"
             value={email}
             onChange={handleChangeEmail}
             onBlur={() => handleBlur("email")}
@@ -231,6 +234,7 @@ export function RegisterForm({
             ref={passwordRef}
             name="password"
             autoComplete="new-password"
+            placeholder="Enter your password"
             value={password}
             onChange={handleChangePassword}
             onBlur={() => handleBlur("password")}
@@ -250,15 +254,24 @@ export function RegisterForm({
         </div>
       </form>
 
-      <div className="mt-6 text-center text-[14px] leading-[20px] text-ink-soft">
+      <div className="relative z-10 mt-6 text-center text-[14px] leading-[20px] text-ink-soft">
         Already have an account?{" "}
-        <button
-          type="button"
-          onClick={() => onSwitchToLogin?.()}
-          className="font-medium text-ink underline hover:text-ink-soft transition-colors cursor-pointer"
-        >
-          Log in
-        </button>
+        {switchHref ? (
+          <Link
+            to={switchHref}
+            className="relative z-10 font-medium text-primary underline underline-offset-2 hover:text-primary/80 transition-colors pointer-events-auto"
+          >
+            Sign in
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onSwitchToLogin?.()}
+            className="font-medium text-primary underline underline-offset-2 hover:text-primary/80 transition-colors cursor-pointer"
+          >
+            Sign in
+          </button>
+        )}
       </div>
     </div>
   );

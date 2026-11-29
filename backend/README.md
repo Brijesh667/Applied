@@ -42,28 +42,23 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 *(Variables can also be set in `backend/.env` as `SEED_EMAIL` and `SEED_PASSWORD`)*
 
 ### 5. Running Tests
-- **Job Search & Ranking Offline Tests**:
+- **Core unit tests** — 8 tests covering status derivation, deduplication and local ranking:
+  ```bash
+  npm test
+  ```
+- **Job search & ranking offline tests** — 26 fixture tests, no network or API keys:
   ```bash
   npm run jobs:test
   ```
-  Runs 26 offline unit & fixture tests for normalizers, dedupers, query builder, profile hashing, local scoring heuristics, and AI output normalization with no network or API keys required.
-- **End-to-End Smoke Tests**:
+- **Pre-deploy end-to-end check** — requires the API to be running:
   ```bash
-  npm run smoke
+  TEST_PASSWORD="<qa-password>" npm run predeploy
   ```
-  To conserve daily AI provider quotas (e.g. Gemini free-tier daily cap), run with `SMOKE_SKIP_AI=1`:
+  Creates a dedicated QA account, then exercises auth, applications, replies, stats, PDF upload + AI parsing, reparse, signed download, job search, tracking, deletes, validation, CORS and logout. It cleans up its applications and resumes before and after. Set `API_URL` to target another host, and `TEST_EMAIL` / `TEST_PASSWORD` to use a different QA account. It consumes one resume parse and one job search.
+- **Database indexes**:
   ```bash
-  SMOKE_SKIP_AI=1 npm run smoke
+  npm run check:indexes
   ```
-  To conserve external job search provider calls (e.g. Adzuna free test quota of 25 calls or JSearch limits), run with `SMOKE_SKIP_JOBS=1`:
-  ```bash
-  SMOKE_SKIP_JOBS=1 npm run smoke
-  ```
-  Both flags can be combined when validating core CRUD, auth, and tracking functionality:
-  ```bash
-  SMOKE_SKIP_AI=1 SMOKE_SKIP_JOBS=1 npm run smoke
-  ```
-  When `SMOKE_SKIP_AI=1` is set, tests that make live AI calls are reported as `[SKIP] - SKIPPED: SMOKE_SKIP_AI`. When `SMOKE_SKIP_JOBS=1` is set, tests that trigger live external job searches are reported as `[SKIP] - SKIPPED: SMOKE_SKIP_JOBS=1`. All other suites execute completely.
 
 ---
 

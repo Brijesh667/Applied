@@ -1,93 +1,90 @@
 /**
- * Button component
- * Accessible, token-styled button supporting primary, secondary, ghost, and danger variants.
- * Animated on hover (lift, shadow underlay, background shift, icon motion) and press (scale down, click ripple).
+ * Button
+ * Compatibility wrapper around the StashUI/shadcn button so every action in
+ * the product is rendered by the catalogue primitive. The app's historical
+ * variant and size names are mapped onto the StashUI API.
  */
-import React from "react";
-import { cn } from "../../lib/cn.js";
+import * as React from "react";
+import { Button as StashButton } from "./stash-button.jsx";
 import { Spinner } from "./Spinner.jsx";
-import { useInteractiveButton } from "../../hooks/useInteractiveButton.js";
+import { cn } from "../../lib/cn.js";
 
-export function Button({
-  children,
-  variant = "primary",
-  size = "md",
-  loading = false,
-  showLabelOnLoading = false,
-  disabled = false,
-  className = "",
-  type = "button",
-  onPointerDown,
-  onKeyDown,
-  onKeyUp,
-  onBlur,
-  ...props
-}) {
-  const isPrimary = variant === "primary";
+const VARIANT_MAP = {
+  primary: "default",
+  secondary: "outline",
+  ghost: "ghost",
+  danger: "default",
+  dangerOutline: "destructive",
+};
 
-  const { rippleRef, isPressed, handlers } = useInteractiveButton({
-    disabled,
-    loading,
-    isPrimary,
-    onPointerDown,
-    onKeyDown,
-    onKeyUp,
-    onBlur,
-  });
+const SIZE_MAP = {
+  sm: "sm",
+  md: "default",
+  lg: "lg",
+};
 
-  const baseStyles =
-    "btn-interactive select-none relative inline-flex items-center justify-center font-medium rounded-[8px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--outline-focus)] focus-visible:outline-offset-2";
+const SIZE_CLASSES = {
+  sm: "h-8 px-3 text-[14px]",
+  md: "h-10 px-4 text-[16px]",
+  lg: "h-12 px-6 text-[16px] font-bold",
+};
 
-  const variants = {
-    primary: "btn-lift btn-primary bg-primary text-on-primary",
-    secondary: "btn-lift btn-secondary bg-surface text-ink border border-rule",
-    ghost: "btn-ghost bg-transparent text-ink",
-    danger: "btn-lift btn-danger bg-danger text-paper",
-  };
-
-  const sizes = {
-    sm: "h-8 px-3 text-[14px] leading-[20px] gap-1.5",
-    md: "h-10 px-4 text-[16px] leading-[24px] gap-2",
-    lg: "h-12 px-6 text-[16px] leading-[24px] gap-2.5 font-bold",
-  };
+export const Button = React.forwardRef(function Button(
+  {
+    children,
+    variant = "primary",
+    size = "md",
+    loading = false,
+    showLabelOnLoading = false,
+    disabled = false,
+    className = "",
+    type = "button",
+    ...props
+  },
+  ref
+) {
+  const mappedVariant = VARIANT_MAP[variant] || "default";
+  const isDanger = variant === "danger";
 
   return (
-    <button
+    <StashButton
+      ref={ref}
       type={type}
+      variant={mappedVariant}
+      size={SIZE_MAP[size] || "default"}
       disabled={disabled || loading}
       data-loading={loading ? "true" : undefined}
       className={cn(
-        baseStyles,
-        variants[variant] || variants.primary,
-        sizes[size] || sizes.md,
-        isPressed && "is-pressed",
+        "relative select-none",
+        SIZE_CLASSES[size] || SIZE_CLASSES.md,
+        variant === "secondary" && "bg-surface",
+        isDanger &&
+          "border-transparent bg-destructive text-on-primary hover:bg-destructive/90",
         className
       )}
-      {...handlers}
       {...props}
     >
-      {/* Click ripple layer */}
-      <span ref={rippleRef} className="btn-ripple-container" aria-hidden="true" />
-
       {loading ? (
         showLabelOnLoading ? (
-          <span className="relative z-[2] inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-2">
             <Spinner size={size === "sm" ? "sm" : "md"} />
             <span>{children}</span>
           </span>
         ) : (
           <>
             <span className="invisible">{children}</span>
-            <span className="absolute inset-0 flex items-center justify-center z-[2]">
+            <span className="absolute inset-0 flex items-center justify-center">
               <Spinner size={size === "sm" ? "sm" : "md"} />
             </span>
           </>
         )
       ) : (
-        <span className="relative z-[2] inline-flex items-center">{children}</span>
+        children
       )}
-    </button>
+    </StashButton>
   );
-}
+});
+
+Button.displayName = "Button";
 
 export default Button;

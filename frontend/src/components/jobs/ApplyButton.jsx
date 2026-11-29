@@ -1,11 +1,11 @@
 import React from "react";
 import { ExternalLink } from "lucide-react";
-import { Button as MovingBorderButton } from "../../registry/aceternity-ui/moving-border.jsx";
 import { cn } from "../../lib/cn.js";
 
 /**
  * ApplyButton component
- * Opens the external job posting in a new tab with security attributes and animated moving border.
+ * Opens the external job posting in a new tab with security attributes.
+ * Primary blue action, matching every other primary control in the app.
  * Strictly validates http:// or https:// prefix; if invalid, renders nothing.
  */
 export function ApplyButton({
@@ -45,25 +45,21 @@ export function ApplyButton({
   };
 
   return (
-    <MovingBorderButton
-      as="a"
+    <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
       aria-label={accessibleLabel}
-      duration={3000}
-      borderRadius="0.5rem"
-      containerClassName={cn(
-        "h-8 w-24 select-none cursor-pointer inline-flex",
-        size === "md" && "h-10 w-28",
+      className={cn(
+        "btn-interactive btn-lift inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[8px] bg-primary px-3 text-[14px] font-medium text-on-primary transition-colors hover:bg-[var(--color-primary-hover)] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 select-none",
+        size === "md" ? "h-10 px-4" : "h-8",
         className
       )}
-      className="bg-slate-900 text-white dark:bg-zinc-900 border-slate-700/80 text-[14px] font-medium gap-1.5 px-3 py-1 hover:text-white"
     >
       <span>Apply</span>
       <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
-    </MovingBorderButton>
+    </a>
   );
 }
 

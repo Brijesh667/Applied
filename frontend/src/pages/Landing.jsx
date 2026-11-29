@@ -1,36 +1,34 @@
 /**
- * Landing Page component
- * Public front door for Applied (Landing v3):
- * - Sticky navbar with anchor links to #solution, #how, #faq
- * - Hero: 3 KPIs + Needs Attention preview
- * - Problem and solution: 3 alternating rows
- * - How it works: 3 steps with connector line
- * - FAQ: 4 items accessible accordion
- * - Final CTA
- * - Footer
- * - Integrated URL-driven AuthDialog modal
+ * Landing page (Landing v5)
+ * Public front door for Applied, rebuilt on the StashUI catalogue:
+ * - resizable-navbar: full-width bar that contracts into a floating capsule
+ * - container-scroll-animation: hero with a real dashboard capture
+ * - bento-grid: four product surfaces
+ * - stats-section: the reasoning behind the tracker
+ * - faq-search: searchable questions with topic filters
+ * - footer-bento: closing call to action, links and licence
+ * The marketing page is always dark; the signed-in app keeps its own theme.
  */
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { APP_NAME, TAGLINE } from "../lib/brand.js";
 import { Logo } from "../components/ui/Logo.jsx";
 import { Spinner } from "../components/ui/Spinner.jsx";
+import { FaqsSection } from "../components/ui/faq-search.jsx";
 import { LandingNavbar } from "../components/landing/LandingNavbar.jsx";
 import { LandingHero } from "../components/landing/LandingHero.jsx";
-import { LandingProblemSolution } from "../components/landing/LandingProblemSolution.jsx";
-import { LandingHowItWorks } from "../components/landing/LandingHowItWorks.jsx";
-import { LandingFAQ } from "../components/landing/LandingFAQ.jsx";
-import { LandingClosing } from "../components/landing/LandingClosing.jsx";
+import { LandingFeatures } from "../components/landing/LandingFeatures.jsx";
+import { LandingWhy } from "../components/landing/LandingWhy.jsx";
 import { LandingFooter } from "../components/landing/LandingFooter.jsx";
 import { AuthDialog } from "../components/auth/AuthDialog.jsx";
 
 export default function Landing() {
-  usePageTitle(`${APP_NAME} - ${TAGLINE}`);
+  usePageTitle("Every application. Every deadline. One place");
   usePageMeta({
-    description: "Know where you applied and what is due next. Track job and internship applications, replies and deadlines.",
+    description:
+      "Track job and internship applications, replies and deadlines in one list, with a 14-day deadline ruler and a dashboard that shows what needs attention.",
   });
 
   const { user, isLoading, isError } = useAuth();
@@ -49,30 +47,33 @@ export default function Landing() {
   }, [user, navigate]);
 
   const handleOpenAuth = () => {
-    navigate("/?auth=login", {
-      state: { ...location.state, authOpenedInApp: true },
-    });
+    navigate("/login", { state: location.state });
   };
 
   const handleOpenRegister = () => {
-    navigate("/?auth=register", {
-      state: { ...location.state, authOpenedInApp: true },
-    });
+    navigate("/register", { state: location.state });
   };
 
-  // If user has a session hint and auth status is pending, show splash screen
-  // If request fails (server down/offline), fallback directly to landing page
+  // If user has a session hint and auth status is pending, show splash screen.
+  // If the request fails (server down/offline), fall back to the landing page.
   if (hasSessionHint && isLoading && !isError) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 p-6 select-none">
-        <Logo size="lg" />
+      <div
+        data-theme="dark"
+        className="landing-shell flex min-h-dvh flex-col items-center justify-center gap-4 bg-paper p-6 select-none"
+      >
+        <Logo size="lg" className="text-ink" />
         <Spinner size="md" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col text-ink antialiased">
+    <div
+      id="top"
+      data-theme="dark"
+      className="landing-shell flex min-h-dvh flex-col bg-paper text-ink antialiased"
+    >
       {/* Skip to content link */}
       <a
         href="#main"
@@ -82,35 +83,28 @@ export default function Landing() {
             el.focus();
           }
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-on-primary focus:font-medium focus:text-[14px] focus:rounded-[8px] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary select-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-primary focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:select-none"
       >
         Skip to content
       </a>
 
-      {/* Sticky Navbar */}
-      <LandingNavbar onOpenAuth={handleOpenAuth} onOpenRegister={handleOpenRegister} />
+      <LandingNavbar
+        onOpenAuth={handleOpenAuth}
+        onOpenRegister={handleOpenRegister}
+      />
 
-      {/* Main Content */}
-      <main
-        id="main"
-        tabIndex={-1}
-        className="flex-1 focus:outline-none w-full"
-      >
+      <main id="main" tabIndex={-1} className="w-full flex-1 focus:outline-none">
         <LandingHero onOpenRegister={handleOpenRegister} />
-
-        <LandingProblemSolution />
-
-        <LandingHowItWorks />
-
-        <LandingFAQ />
-
-        <LandingClosing onOpenRegister={handleOpenRegister} />
+        <LandingFeatures />
+        <LandingWhy />
+        <FaqsSection />
       </main>
 
-      {/* Footer */}
-      <LandingFooter />
+      <LandingFooter
+        onOpenAuth={handleOpenAuth}
+        onOpenRegister={handleOpenRegister}
+      />
 
-      {/* Modal / Bottom-Sheet Auth Dialog */}
       <AuthDialog />
     </div>
   );

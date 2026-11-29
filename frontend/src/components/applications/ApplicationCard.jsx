@@ -1,9 +1,8 @@
 /**
  * ApplicationCard component
- * Flat card with stretched-link pattern, facts meta row,
- * single-row skills pills, and reply status / deadline chip in footer.
+ * Flat card with a stretched-link pattern, facts meta row, one row of skills,
+ * and a single-row reply/deadline footer with an inline action.
  * Equal-height flex layout with mt-auto footer.
- * Inline "Mark as done" action for cards with nextDeadline.
  * 3D tilt and cursor glow interactions.
  */
 import React, { useState } from "react";
@@ -277,54 +276,49 @@ export function ApplicationCard({ application }) {
         </div>
       </div>
 
-      {/* 5. Footer: 1px top rule, mt-auto, fixed min height 76px (fits 2-row pending-deadline state), z-10 for interactive action */}
-      <div className="relative z-10 border-t border-rule mt-auto pt-3 min-h-[76px] flex flex-col justify-center min-w-0">
+      {/* 5. Footer: single compact row. Every state fills the row: the reply
+          pair on the left and one clear action on the right. */}
+      <div className="relative z-10 border-t border-rule mt-auto pt-3 flex flex-wrap items-center gap-x-2 gap-y-2 min-w-0">
         {!hasReplies ? (
-          <div className="flex items-center min-w-0">
+          <>
             <span className="inline-flex items-center text-[12px] leading-[16px] text-ink-soft">
               No reply yet
             </span>
-          </div>
+            <Link
+              to={`/applications/${_id}/replies`}
+              className="ml-auto inline-flex items-center text-[12px] leading-[16px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-[4px]"
+            >
+              Add reply
+            </Link>
+          </>
         ) : nextDeadline ? (
-          /* Pending deadline state: 2 rows */
-          <div className="flex flex-col gap-2 w-full min-w-0">
-            {/* Row 1: ReplyTypeBadge on left, DueChip on right (drops to next line if too narrow) */}
-            <div className="flex flex-wrap items-center justify-between gap-2 w-full min-w-0">
-              <ReplyTypeBadge
-                type={(pendingReply || latestReply)?.type}
-                className="shrink-0 min-w-[104px]"
-              />
-              <DueChip
-                deadline={nextDeadline}
-                className="shrink-0 min-w-[140px]"
-              />
-            </div>
-
-            {/* Row 2: Mark as done button, right-aligned (full width on card widths under 260px) */}
+          <>
+            <ReplyTypeBadge
+              type={(pendingReply || latestReply)?.type}
+              className="min-w-[84px]"
+            />
+            <DueChip deadline={nextDeadline} className="min-w-[104px]" />
             {replyIdToMark && (
-              <div className="flex items-center justify-end w-full">
-                <button
-                  type="button"
-                  onClick={handleMarkAsDone}
-                  disabled={markAsDoneMutation.isPending}
-                  aria-label={`Mark reply for ${companyName} as done`}
-                  className={cn(
-                    "inline-flex items-center justify-center h-7 px-2.5 rounded-[8px] text-[12px] font-medium transition-colors cursor-pointer border border-rule bg-surface hover:bg-sunken text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0 app-card-mark-done-btn",
-                    markAsDoneMutation.isPending && "opacity-60"
-                  )}
-                >
-                  Mark as done
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleMarkAsDone}
+                disabled={markAsDoneMutation.isPending}
+                aria-label={`Mark as done for ${companyName}`}
+                className={cn(
+                  "ml-auto inline-flex items-center justify-center h-7 px-2.5 rounded-[8px] text-[12px] font-medium transition-colors cursor-pointer border border-rule bg-surface hover:bg-sunken text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0 app-card-mark-done-btn",
+                  markAsDoneMutation.isPending && "opacity-60"
+                )}
+              >
+                Done
+              </button>
             )}
-          </div>
+          </>
         ) : (
-          /* Has reply but no pending deadline: ReplyTypeBadge + "Received {date}" in one row, no button */
-          <div className="flex items-center gap-2 min-w-0">
+          <>
             {latestReply && (
               <ReplyTypeBadge
                 type={latestReply.type}
-                className="shrink-0 min-w-[104px]"
+                className="min-w-[92px]"
               />
             )}
             {latestReply?.receivedDate && (
@@ -337,7 +331,13 @@ export function ApplicationCard({ application }) {
                 {replies.length} replies
               </span>
             )}
-          </div>
+            <Link
+              to={`/applications/${_id}/replies`}
+              className="ml-auto inline-flex items-center text-[12px] leading-[16px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-[4px]"
+            >
+              Open
+            </Link>
+          </>
         )}
       </div>
     </article>

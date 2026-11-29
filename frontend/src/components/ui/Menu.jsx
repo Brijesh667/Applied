@@ -176,13 +176,17 @@ export function MenuContent({
   children,
   className = "",
   align = "right",
+  side = "bottom",
 }) {
   const { isOpen, contentRef } = useContext(MenuContext);
 
   if (!isOpen) return null;
 
-  const alignStyles =
-    align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left";
+  const alignStyles = align === "right" ? "right-0" : "left-0";
+  const sideStyles =
+    side === "top"
+      ? "bottom-full mb-2 origin-bottom"
+      : "top-full mt-2 origin-top";
 
   return (
     <div
@@ -190,7 +194,8 @@ export function MenuContent({
       role="menu"
       tabIndex={-1}
       className={cn(
-        "absolute top-full mt-2 z-50 min-w-[220px] rounded-[12px] bg-surface border border-rule p-1.5 shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] transition-all duration-120 motion-reduce:transition-none focus:outline-none",
+        "absolute z-50 min-w-[220px] rounded-[12px] bg-surface border border-rule p-1.5 shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] transition-all duration-120 motion-reduce:transition-none focus:outline-none",
+        sideStyles,
         alignStyles,
         className
       )}

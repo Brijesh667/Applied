@@ -19,6 +19,10 @@ export function RouteEffects() {
       isFirstRender.current = false;
     }
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (hash) {
       const targetId = hash.replace(/^#/, "");
       let attempts = 0;
@@ -27,7 +31,10 @@ export function RouteEffects() {
       const tryScrollToHash = () => {
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          targetEl.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start",
+          });
           if (!targetEl.hasAttribute("tabIndex")) {
             targetEl.setAttribute("tabIndex", "-1");
           }
@@ -42,7 +49,11 @@ export function RouteEffects() {
     } else {
       // Scroll to top only on PUSH / REPLACE navigation (not on POP / Back button)
       if (navType !== "POP") {
-        window.scrollTo(0, 0);
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
       }
 
       // Focus main landmark with preventScroll: true for all navigation types

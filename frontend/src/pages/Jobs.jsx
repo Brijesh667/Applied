@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { AlertCircle, ArrowRight } from "lucide-react";
+import { AlertCircle, ArrowRight, FileSearch } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { usePageTitle } from "../hooks/usePageTitle.js";
@@ -20,8 +20,6 @@ import {
 } from "../lib/jobFilters.js";
 import { JOB_PAGE_SIZE } from "../lib/constants.js";
 import { Button } from "../components/ui/Button.jsx";
-import { Button as MovingBorderButton } from "../registry/aceternity-ui/moving-border.jsx";
-import ButtonHoverOutline from "../registry/ui-layouts/btn-hover-outline.jsx";
 import { Select } from "../components/ui/Select.jsx";
 import { EmptyState } from "../components/ui/EmptyState.jsx";
 import { ErrorState } from "../components/ui/ErrorState.jsx";
@@ -466,22 +464,47 @@ export default function Jobs() {
 
       {/* Pre-condition: No resumes exist */}
       {!isResumesLoading && !isResumesError && resumes.length === 0 && (
-        <EmptyState
-          title="No resumes yet"
-          description="Upload a resume first to find matching jobs."
-          action={
-            <MovingBorderButton
-              as={Link}
-              to="/resumes"
-              duration={3000}
-              containerClassName="w-44 h-9 inline-flex"
-              className="text-sm font-medium text-white gap-2"
-            >
-              <span>Go to Resumes</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </MovingBorderButton>
-          }
-        />
+        <div className="space-y-4">
+          <EmptyState
+            icon={FileSearch}
+            title="No resumes yet"
+            description="Upload a resume first to find jobs that match your skills."
+            action={
+              <Link to="/resumes">
+                <Button size="md">Go to resumes</Button>
+              </Link>
+            }
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              {
+                title: "Pick a resume",
+                copy: "Each search reads the skills, roles and experience parsed from that resume.",
+              },
+              {
+                title: "Six job boards",
+                copy: "Results are collected from Adzuna, JSearch, Jooble, Careerjet, Himalayas and RemoteOK.",
+              },
+              {
+                title: "Track in one click",
+                copy: "Open a listing, confirm you applied, and the job becomes an application.",
+              },
+            ].map(({ title, copy }) => (
+              <div
+                key={title}
+                className="rounded-[12px] bg-surface border border-rule p-4"
+              >
+                <h3 className="text-[14px] leading-[20px] font-bold text-ink">
+                  {title}
+                </h3>
+                <p className="text-[13px] leading-[19px] text-ink-soft mt-1">
+                  {copy}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Main view: Resumes exist */}
@@ -674,14 +697,14 @@ export default function Jobs() {
                     {/* Centered Load more button (no counts, hides when no next page) */}
                     {hasNextPage && (
                       <div className="pt-2 flex justify-center">
-                        <ButtonHoverOutline
+                        <Button
+                          variant="secondary"
                           onClick={handleLoadMore}
-                          disabled={isFetchingNextPage}
                           loading={isFetchingNextPage}
                           className="min-w-[140px]"
                         >
                           Load more
-                        </ButtonHoverOutline>
+                        </Button>
                       </div>
                     )}
                   </div>

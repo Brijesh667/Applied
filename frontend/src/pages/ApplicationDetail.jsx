@@ -184,9 +184,9 @@ export default function ApplicationDetail() {
               <span>Edit</span>
             </Link>
             <Button
-              variant="secondary"
+              variant="dangerOutline"
               onClick={() => setShowDeleteDialog(true)}
-              className="flex-1 sm:flex-initial text-danger hover:text-danger hover:bg-danger-bg border-rule h-10 px-4"
+              className="flex-1 sm:flex-initial h-10 px-4"
               aria-label={`Delete ${application.companyName} application`}
             >
               Delete

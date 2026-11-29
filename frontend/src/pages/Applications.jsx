@@ -18,8 +18,6 @@ import {
   ApplicationCardSkeleton,
 } from "../components/applications/ApplicationCard.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { ShimmerButton } from "../registry/buttons/shimmer-button.jsx";
-import ButtonHoverOutline from "../registry/ui-layouts/btn-hover-outline.jsx";
 import { EmptyState } from "../components/ui/EmptyState.jsx";
 import { ErrorState } from "../components/ui/ErrorState.jsx";
 import { cn } from "../lib/cn.js";
@@ -204,9 +202,7 @@ export default function Applications() {
               description="Add the first one to start your log."
               action={
                 <Link to="/applications/new">
-                  <ShimmerButton className="shadow-lg h-9 px-4 text-sm font-medium">
-                    <span className="text-sm font-medium text-white">Add application</span>
-                  </ShimmerButton>
+                  <Button>Add application</Button>
                 </Link>
               }
             />
@@ -252,14 +248,14 @@ export default function Applications() {
                     : "opacity-100"
                 )}
               >
-                <ButtonHoverOutline
+                <Button
+                  variant="secondary"
                   onClick={handleLoadMore}
-                  disabled={isFetchingNextPage}
                   loading={isFetchingNextPage}
                   className="min-w-36"
                 >
                   Load more
-                </ButtonHoverOutline>
+                </Button>
 
                 {loadMoreError && (
                   <div className="flex items-center gap-2 text-[14px] text-danger mt-1">

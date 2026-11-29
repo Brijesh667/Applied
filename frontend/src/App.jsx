@@ -1,15 +1,13 @@
 /**
- * Main Application routing and providers
- * Configured with:
- * - Public Landing page at / with modal AuthDialog
- * - Preserved legacy /login and /register redirects to /?auth=login and /?auth=register
+ * Main application routing and providers.
+ * - Public landing page at "/"
+ * - Dedicated /login and /register pages with a legacy `?auth=login` dialog fallback
  * - Route-level code splitting via React.lazy and Suspense
  * - Top-level and per-route ErrorBoundary protection
  * - Offline / online network status monitoring
- * - Complete exclusion of dev-only Styleguide from production bundle
  */
 import React, { lazy, Suspense } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ProtectedRoute } from "./components/layout/ProtectedRoute.jsx";
 import { AppShell } from "./components/layout/AppShell.jsx";
@@ -18,6 +16,7 @@ import { ErrorBoundary } from "./components/layout/ErrorBoundary.jsx";
 import { NetworkStatus } from "./components/layout/NetworkStatus.jsx";
 
 const Landing = lazy(() => import("./pages/Landing.jsx"));
+const AuthPage = lazy(() => import("./pages/AuthPage.jsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
 const Applications = lazy(() => import("./pages/Applications.jsx"));
 const Jobs = lazy(() => import("./pages/Jobs.jsx"));
@@ -29,11 +28,6 @@ const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 const Styleguide = import.meta.env.DEV
   ? lazy(() => import("./pages/Styleguide.jsx"))
   : null;
-
-function AuthRedirect({ mode }) {
-  const location = useLocation();
-  return <Navigate to={`/?auth=${mode}`} state={location.state} replace />;
-}
 
 export function App() {
   return (
@@ -52,9 +46,25 @@ export function App() {
               }
             />
 
-            {/* Backward-compatible legacy redirects */}
-            <Route path="/login" element={<AuthRedirect mode="login" />} />
-            <Route path="/register" element={<AuthRedirect mode="register" />} />
+            {/* Dedicated auth pages */}
+            <Route
+              path="/login"
+              element={
+                <ErrorBoundary>
+                  <AuthPage mode="login" />
+                </ErrorBoundary>
+              }
+            />
+            <Route
+              path="/register"
+              element={
+                <ErrorBoundary>
+                  <AuthPage mode="register" />
+                </ErrorBoundary>
+              }
+            />
+            <Route path="/signin" element={<Navigate to="/login" replace />} />
+            <Route path="/signup" element={<Navigate to="/register" replace />} />
 
             {/* Protected routes wrapped in ProtectedRoute > AppShell */}
             <Route element={<ProtectedRoute />}>

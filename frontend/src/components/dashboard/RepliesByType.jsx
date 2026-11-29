@@ -1,24 +1,18 @@
 /**
- * RepliesByType component
- * Displays volume breakdown of received replies:
- * - Small horizontal bars for repliesByType (assessment, assignment, interview, offer, rejection, other)
- * - Sorted descending by count
- * - Zero rows hidden
- * - Bars use neutral tokens (no rainbow)
- * - Shared chip size and equal row heights
+ * RepliesByType
+ * Plain labels, a thin track and a count. No badges, no icons.
  */
 import React from "react";
 import { useCardFx } from "../../hooks/useCardFx.js";
-import { ReplyTypeBadge } from "../ui/ReplyTypeBadge.jsx";
-import { REPLY_TYPES } from "../../lib/constants.js";
+import { REPLY_TYPES, REPLY_LABELS } from "../../lib/constants.js";
 import { cn } from "../../lib/cn.js";
 
 export function RepliesByType({ repliesByType = {}, className = "" }) {
   const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
 
-  // Sort descending by count, filter out 0 counts
   const items = REPLY_TYPES.map((type) => ({
     type,
+    label: REPLY_LABELS[type] || type,
     count: repliesByType[type] || 0,
   }))
     .filter((item) => item.count > 0)
@@ -31,46 +25,44 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
       ref={cardRef}
       {...handlers}
       className={cn(
-        "card-fx card-fx-tilt rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none",
+        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
       role="region"
-      aria-label="Replies"
+      aria-label="Replies by type"
     >
       <div className="relative z-10">
-        <h2 className="text-[20px] sm:text-[22px] leading-[26px] sm:leading-[28px] font-bold text-ink mb-4">
-          Replies
+        <h2 className="mb-4 text-[20px] font-bold leading-[1.2] text-ink">
+          Replies by type
         </h2>
 
         {items.length === 0 ? (
-          <p className="text-[14px] leading-[20px] text-ink-soft py-4">
+          <p className="py-4 text-[14px] leading-[20px] text-ink-soft">
             Appears after your first reply.
           </p>
         ) : (
-          <ul className="space-y-1 list-none p-0 m-0">
+          <ul className="m-0 list-none space-y-1 p-0">
             {items.map((item) => {
               const widthPercent = Math.max(8, (item.count / maxCount) * 100);
 
               return (
                 <li
                   key={item.type}
-                  className="flex items-center justify-between gap-3 h-10 text-[14px]"
+                  className="flex h-10 items-center gap-3 text-[13px]"
                 >
-                  <ReplyTypeBadge type={item.type} />
-
-                  {/* Primary progress bar with fixed track width */}
+                  <span className="w-[92px] shrink-0 truncate text-ink-soft">
+                    {item.label}
+                  </span>
                   <div
-                    className="flex-1 min-w-0 h-2 rounded-full bg-sunken overflow-hidden"
+                    className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-sunken"
                     aria-hidden="true"
                   >
                     <div
                       style={{ width: `${widthPercent}%` }}
-                      className="h-full rounded-full bg-primary/70 transition-all duration-300"
+                      className="h-full rounded-full bg-primary/80 transition-all duration-300"
                     />
                   </div>
-
-                  {/* Tabular count */}
-                  <span className="w-8 shrink-0 text-right font-semibold text-ink tnum text-[14px]">
+                  <span className="w-8 shrink-0 text-right font-semibold text-ink tnum">
                     {item.count}
                   </span>
                 </li>

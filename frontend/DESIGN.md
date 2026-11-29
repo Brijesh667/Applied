@@ -1,73 +1,72 @@
 # Design System (frontend/DESIGN.md)
 
-## Concept: navy and blue
-Applied uses a disciplined "navy and blue" system. Calm, crisp paper surfaces, rich ink-navy text, and focused primary blue accents for brand, primary actions, time urgency, and focus states. The main command center is the **dashboard** with immediate action items under "Needs attention". Everything stays quiet and disciplined.
+## Concept: violet and ink
+Applied uses a deep violet "night" system. Near-black plum paper, soft amethyst surfaces, lavender-grey secondary text, and one saturated violet accent for brand, primary actions, focus and active navigation. Amber, sky and mint appear only as small status signals. The public landing is a darker cosmic stage with Fraunces display type. The signed-in app opens dark by default and offers a light orchid companion.
 
 ## Avoid (generic defaults to NOT use)
-- Cream background with a serif display and terracotta/clay accent; near-black background with acid-green accent; newspaper layouts
-- Identical rounded cards with the same soft grey shadow everywhere; gradient washes; glassmorphism; blurred blobs
-- ALL-CAPS tracked-out eyebrow labels, "WORD — fragment" labels, middle-dot meta strings (`A · B · C`), monospace for small labels, arrows (`→`) appended to buttons/links
-- Highlighting a single word in a headline with color/italic
+- Navy/indigo SaaS palettes, pure `#fff` page backgrounds, acid-green-on-black, glassmorphism, blurred colour blobs
+- Identical rounded cards with the same soft grey shadow everywhere; gradient washes
+- ALL-CAPS tracked-out eyebrow labels, "WORD — fragment" labels, monospace for small labels, arrows (`→`) appended to every button
+- Highlighting a single word in a headline with an unrelated colour
 - Numbered 01/02/03 markers unless the content is truly a sequence
 - Fade-and-slide-up entrance on every section, hover lift/scale on panels (see owner-approved exceptions for application cards and buttons)
-- Default Tailwind indigo/blue/gray palette, Inter/Roboto/system font stack
-- Pure `#000` / `#fff` page backgrounds
-- Yellow highlighter accents or yellow marks (deprecated and replaced by primary navy & blue)
+- Inter/Roboto/system font stack for the landing display
+
+**Landing v7 exception:** the public landing is a fixed dark violet stage. It may use Fraunces display type, a soft violet radial glow, two blurred ribbon arcs, a translucent nav capsule, a tilted product screen and real product captures. The dashboard deliberately drops decorative icons and pill chips: numbers, text and colour rules carry the hierarchy.
 
 ## Color tokens
 Define as CSS variables, light values on `:root` and dark values on `[data-theme="dark"]`. Expose them to Tailwind through `@theme` (e.g. `bg-paper`, `bg-surface`, `text-ink`, `text-ink-soft`, `border-rule`, `bg-primary`, `bg-primary-soft`, `border-primary-tint`).
 
-| Token | Light | Dark | Use |
+| Token | Light (orchid) | Dark (violet night) | Use |
 |---|---|---|---|
-| `paper` | `#F4F7FB` | `#0B1220` | Page background |
-| `surface` | `#FFFFFF` | `#111A2E` | Cards, panels, dialogs, inputs |
-| `sunken` | `#E9EEF6` | `#0A101C` | Hover rows, input wells, skeletons |
-| `rule` | `#D5DEEB` | `#24324D` | All borders and dividers |
-| `ink` | `#0F1B2D` | `#E6EDF7` | Primary text |
-| `ink-soft` | `#52627A` | `#9FB0C8` | Secondary muted text |
-| `placeholder` | `#5B6B84` | `#8496B0` | Input placeholder |
-| `primary` | `#1D4ED8` | `#5B9CFF` | Brand, primary button, focus ring, active nav |
-| `primary-hover` | `#1E40AF` | `#7BB0FF` | Primary button hover |
-| `on-primary` | `#FFFFFF` | `#08111F` | Text on primary |
-| `primary-soft` | `#E3ECFD` | `#172A4D` | Soft tinted backgrounds, selection bg |
-| `primary-tint` | `#9DB8F2` | `#2F4F8F` | Subtle accent borders (This week box, KPI card) |
-| `danger` | `#BC3626` | `#FF7A6B` | Missed deadlines, delete, logout |
-| `danger-bg` | `#FCE8E5` | `#3A1C22` | Missed chip bg, error tint background |
-| `danger-tint` | `#EFA79D` | `#7A3039` | Subtle danger-tint border (Missed box) |
-| `danger-hover` | `#A62B1D` | `#FF6352` | Danger button hover background |
-| `--glow-rgb` | `29 78 216` | `91 156 255` | Primary blue color for glow/spotlight |
+| `paper` | `#EDE7F8` | `#0B0716` | Page background |
+| `surface` | `#F6F1FF` | `#151022` | Cards, panels, dialogs, inputs |
+| `sunken` | `#E1D8F2` | `#0F0A1C` | Hover rows, input wells, skeletons |
+| `rule` | `#CDBFE6` | `#2A2140` | All borders and dividers |
+| `ink` | `#1E1233` | `#F4F0FA` | Primary text |
+| `ink-soft` | `#5B4A78` | `#A99BC4` | Secondary muted text |
+| `placeholder` | `#7B6A99` | `#8577A3` | Input placeholder |
+| `primary` | `#6D28D9` | `#8B5CF6` | Brand, primary button, focus ring, active nav |
+| `primary-hover` | `#5B21B6` | `#A78BFA` | Primary button hover |
+| `on-primary` | `#FFFFFF` | `#FFFFFF` | Text on primary |
+| `primary-soft` | `#E6DDFB` | `#241637` | Soft tinted backgrounds, selection bg |
+| `primary-tint` | `#B79BEA` | `#4C2F7A` | Subtle accent borders |
+| `danger` | `#B91C1C` | `#F87171` | Missed deadlines, delete, logout |
+| `danger-bg` | `#FBE4E4` | `#3A1520` | Missed chip bg, error tint background |
+| `danger-tint` | `#E9A0A0` | `#7A2E3D` | Subtle danger-tint border |
+| `danger-hover` | `#991B1B` | `#FCA5A5` | Danger button hover background |
+| `--glow-rgb` | `109 40 217` | `139 92 246` | Violet colour for glow/spotlight |
 | `--glow-alpha-page` | `0.08` | `0.14` | Peak alpha of the page cursor glow |
 | `--glow-alpha-card` | `0.10` | `0.15` | Peak alpha of in-card spotlight |
-| `--shadow-lift` | `0 10px 24px rgb(15 27 45 / 0.10)` | `0 10px 24px rgb(0 0 0 / 0.45)` | Card/button hover shadow |
-| `--backdrop` / `--backdrop-auth` | `rgb(0 0 0 / 0.06)` | `rgb(0 0 0 / 0.12)` | See-through backdrop for AuthDialog |
-| `auth-bg` | `#0F1B2D` | `#050A14` | Auth dialog background (dark in both themes) |
-| `auth-field` | `#18283F` | `#0D1626` | Auth input well background |
-| `auth-border` | `#2A3A58` | `#2A3A58` | Auth dialog and input border |
-| `auth-border-hover` | `#3F5E96` | `#3F5E96` | Auth dialog border on hover |
-| `auth-ink` | `#E6EDF7` | `#E6EDF7` | Auth primary text, labels, title |
-| `auth-ink-soft` | `#9FB0C8` | `#9FB0C8` | Auth subtitle, helper text, placeholder |
-| `auth-primary` | `#5B9CFF` | `#5B9CFF` | Auth button background, focus border |
-| `auth-on-primary` | `#08111F` | `#08111F` | Text on primary button |
-| `auth-glow` | `91 156 255` | `91 156 255` | Auth glow RGB channels |
-| `--ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | Hover/lift transitions |
+| `--shadow-lift` | `0 10px 24px rgb(30 18 51 / 0.12)` | `0 10px 24px rgb(0 0 0 / 0.5)` | Card/button hover shadow |
+| `--backdrop` / `--backdrop-auth` | `rgb(0 0 0 / 0.10)` | `rgb(0 0 0 / 0.22)` | See-through backdrop for AuthDialog |
+| `auth-bg` | `#120C20` | `#120C20` | Auth dialog background (violet in both themes) |
+| `auth-field` | `#1B132C` | `#1B132C` | Auth input well background |
+| `auth-border` | `#34254F` | `#34254F` | Auth dialog and input border |
+| `auth-border-hover` | `#4B3570` | `#4B3570` | Auth dialog border on hover |
+| `auth-ink` | `#F4F0FA` | `#F4F0FA` | Auth primary text, labels, title |
+| `auth-ink-soft` | `#A99BC4` | `#A99BC4` | Auth subtitle, helper text, placeholder |
+| `auth-primary` | `#8B5CF6` | `#8B5CF6` | Auth button background, focus border |
+| `auth-on-primary` | `#FFFFFF` | `#FFFFFF` | Text on primary button |
+| `auth-glow` | `139 92 246` | `139 92 246` | Auth glow RGB channels |
+| `--ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | same | Hover/lift transitions |
 | `--dur-press` | `90ms` | `90ms` | Press down |
 | `--dur-hover` | `180ms` | `180ms` | Hover transitions |
-| `--dur-ripple` | `520ms` | `520ms` | Click ripple |
 
-**Status colors** (text-only badges, no icons, both themes):
+**Status colors** (text-only labels; no pill backgrounds on the dashboard):
 | Status | Light fg / bg | Dark fg / bg |
 |---|---|---|
-| applied (slate) | `#405270` / `#E4E9F2` | `#A9B8D0` / `#1D2940` |
-| in-process (purple) | `#5B3FC4` / `#ECE8FB` | `#B9A9FF` / `#251F4D` |
-| offer (emerald) | `#166B3C` / `#DAF1E3` | `#7DDBA3` / `#12301F` |
-| rejected (ruby) | `#9B2F44` / `#F8DEE3` | `#F2A0B0` / `#3A1B25` |
+| applied (lavender) | `#5B4A78` / `#E6DDFB` | `#C4B5FD` / `#2A1F45` |
+| in-process (sky) | `#1D4ED8` / `#DCE7FB` | `#93C5FD` / `#182B4D` |
+| offer (mint) | `#166534` / `#DCFCE7` | `#6EE7B7` / `#123A2B` |
+| rejected (rose) | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3A1B22` |
 
-**Rules:** All text/background pairs meet WCAG AA (>= 4.5:1 text, >= 3:1 focus ring) in both themes. Never rely on color alone: status is shown by text label; chips have no icons. Purely typography and token-driven.
+**Rules:** All text/background pairs meet WCAG AA (>= 4.5:1 text, >= 3:1 focus ring) in both themes. Never rely on colour alone: status is shown by text label. The dashboard avoids decorative icons and pill chips; status is plain text, the deadline is plain text, and the actions are StashUI buttons.
 
-**Primary accent rule:** Primary blue appears for (a) the logo mark, (b) active navigation indicator, (c) "Today" / "This week" due chips, (d) focus outlines, (e) active filter borders/toggles, and (f) cursor glow and card spotlights. At most one highlighted element per context.
+**Primary accent rule:** Violet appears for (a) the logo mark, (b) active navigation underline/sidebar block, (c) the selected ruler day, (d) focus outlines, (e) active filter borders/toggles, and (f) cursor glow and card spotlights. Amber, sky and mint are reserved for KPI/status signals.
 
 ## Typography
-One family: **Schibsted Grotesk** (variable, weights 400 to 800). Use `font-variant-numeric: tabular-nums` on all numbers (stats, dates, pay, counters).
+The app uses **Schibsted Grotesk** (variable, weights 400 to 800). The public landing headings use **Fraunces Variable** at weight 600 with a tight track; its body copy stays Schibsted. Use `font-variant-numeric: tabular-nums` on all numbers (stats, dates, pay, counters).
 | Role | Size / line-height | Weight | Tracking |
 |---|---|---|---|
 | caption | 12 / 16 | 500 | 0 |
@@ -78,6 +77,8 @@ One family: **Schibsted Grotesk** (variable, weights 400 to 800). Use `font-vari
 | h2 | 28 / 34 | 700 | -0.015em |
 | h1 | 36 / 42 | 800 | -0.02em |
 | stat (big numbers) | 48 / 52 | 800 | -0.02em |
+| landing display | clamp(2.9rem, 6.6vw, 5.6rem) / 0.94 | 600 Fraunces | -0.035em |
+| landing section | clamp(2.1rem, 4vw, 3.5rem) / 1 | 600 Fraunces | -0.03em |
 Sentence case everywhere (no uppercase text-transform). Prose line length max 65ch.
 
 ## Shape, spacing, elevation
@@ -145,6 +146,7 @@ Sentence case everywhere (no uppercase text-transform). Prose line length max 65
     - Unlisted compensation: applications tracked from jobs without pay listings have `pay.amount = 0`, formatted and displayed across the application as "Not specified" via `formatPay`.
 
 ## Focus, motion, accessibility
+- **Route transitions:** every PUSH/REPLACE navigation smooth-scrolls to the top and slides the new page in from 16px right with a 300ms fade. POP (browser back/forward) preserves the previous scroll position. Under `prefers-reduced-motion: reduce` the scroll is instant and the slide is disabled.
 - Visible keyboard focus on every interactive element: `outline: 2px solid var(--color-primary)` with `outline-offset: 2px` in both themes. Never remove outlines without replacement.
 - Motion tokens: `--ease: cubic-bezier(0.2, 0.7, 0.2, 1)`, `--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1)`, durations `--dur-press: 90ms`, 120ms (micro), `--dur-hover: 180ms`, 200ms (state change), `--dur-ripple: 520ms`.
 - **No ambient or scroll-triggered animation.** Allowed: motion that answers a user action (checkbox complete, dialog open/close, toast in/out, button loading, interaction motion exceptions below). "Mark as done" on dashboard fades the row over 180ms ease-out (instant under `prefers-reduced-motion: reduce`).
@@ -215,78 +217,81 @@ Plain verbs, sentence case, active voice, no filler, no exclamation marks, no em
 ## Logo
 Wordmark "Applied" in `ink`, bold, tight letter-spacing (`font-bold tracking-tight text-ink`). No dot, mark, swipe, or underline. Link to `/dashboard`.
 
-## Public landing page and footer (Landing v3)
-- **Typography hierarchy (single scale defined as `.landing-*`):**
-  - **Hero H1 (`.landing-h1`):** 56px desktop / 36px mobile, bold, tight tracking (`letter-spacing: -0.025em`), line-height 1.08, `text-ink`.
-  - **Section Heading H2 (`.landing-h2`):** 36px desktop / 28px mobile, bold, line-height 1.15, centered, `text-ink`. Same weight and identical margin-bottom (48px desktop / 32px mobile) in all sections.
-  - **Row Title H3 (`.landing-h3`):** 28px desktop / 22px mobile, bold, line-height 1.25, `text-ink`.
-  - **Body (`.landing-body`):** 18px desktop / 16px mobile, line-height 1.6, `text-ink-soft`. Used for solution lines, FAQ answers, and hero subtext.
-- **Spacing system (single scale):**
-  - **Sections (`.landing-section`):** 96px vertical padding desktop / 64px mobile (`py-16 md:py-24`), identical across all sections.
-  - **Section heading to content:** 48px desktop / 32px mobile (`mb-8 md:mb-12`).
-  - **Between problem rows:** 80px desktop / 48px mobile (`space-y-12 md:space-y-20`).
-  - **Section separation:** Dividers removed (no `border-t`). Sections separated purely by spacing. "How it works" uses a subtle alternate background (`bg-sunken/40`) to create visual rhythm.
-  - **Universal container:** All content shares `max-w-[1120px] mx-auto w-full px-4 sm:px-6 md:px-8`. FAQ list centered at max-width 720px; final CTA centered within universal container.
-- **Strict single-ownership & zero filler:** Nothing repeats across the page. Each fact, feature, mockup, or sentence appears exactly once (Needs attention mockup in Hero only; Applications + filters mockup in Problem 1 only; Reply timeline mockup in Problem 2 only; Status bar + platform table mockup in Problem 3 only; How it works has NO mockups; FAQ has NO mockups). No filler lines, no captions under mockups, no "calm", no trust/privacy marketing slogans, no unbuilt features (reminders, calendar sync, export). All copy lives in `src/lib/landingContent.js`. Sentence case, no emoji, no icons in chips.
-- **Auth rules:** NO "Log in", "Sign up", or "Already have an account" links anywhere on the public landing page (header, hero, CTA, footer). Every "Start tracking" / "Start" button opens the URL-driven auth dialog (`/?auth=register`), which already contains login/signup mode switching.
-- **Sticky Navbar:** Sticky header (`h-14` mobile, `h-16` desktop) on `bg-paper/95 backdrop-blur-xs border-b border-rule`.
-  - Left: wordmark logo "Applied" (anchor to top).
-  - Center (`md+`): anchor links "Features" (`#solution`), "How it works" (`#how`), "FAQ" (`#faq`), styled identically to app TopBar nav (`px-3 py-2 text-[14px] font-normal text-ink-soft hover:text-ink active: font-semibold text-ink`). Smooth scroll with topbar height scroll-margin; active section highlight via IntersectionObserver with sliding 2px `primary` indicator line matching app TopBar.
-  - Right: theme toggle + "Sign in" link button (clean normal text in `ink`, turns `primary` blue on hover; on click routes to `/?auth=login` opening the authentication dialog).
-  - Mobile (below `md`): logo left; theme toggle + compact "Sign in" + menu toggle button right. Menu button expands clean accessible dropdown with anchor links and "Sign in".
-- **Hero:** 2 columns on `lg:` and up (stacked below `lg:` with text first, preview below). Left: H1 (56px/36px), subtext (18px/16px), one large primary CTA "Start tracking" (`h-12 px-6 text-[16px] font-semibold bg-primary text-on-primary`, hover lift 1px, active scale 0.98, nothing beside or under it). Right: composed dashboard preview (3 KPI mini cards: Applied 24, Missed 2, This week 5 stacked directly above the Needs attention card with This week 1 row and Missed 1 row). Top padding at least 64px below navbar. Text and preview card are vertically aligned such that the preview card never starts above the headline, and comfortably fits within 900px viewport height. Ambient primary radial glow background (`--hero-glow-alpha`: 0.10 light / 0.14 dark).
-- **Problem and Solution (`id="solution"`, "Why a tracker"):** Three full-width alternating rows with 1px rule border, radius 12, surface background, and hover glow (`useCardFx({ tilt: false, glow: true })`):
-  - No uppercase "Problem" or "With Applied" labels. No red or `danger` token (reserved for Missed).
-  - Problem sentence is H3 (`.landing-h3`, 28px/22px bold, `ink`). Directly under it, the solution sentence (`.landing-body`, 18px/16px `ink-soft`), separated by 12px gap.
-  - Equal halves on desktop (`grid-cols-2`, gap 64px), vertically centered. Stack on mobile with text first, 24px gap.
-  - All three mockups share equal width (max 520px) and a consistent min-height (400px, fitting the tallest with top alignment `justify-start`):
-    1. Problem 1 Mockup: Filter bar + 2 application cards.
-    2. Problem 2 Mockup: 2 reply rows with due chip and Done button.
-    3. Problem 3 Mockup: Status bar with 4 status totals + 3 platform rows with thin progress bars.
-- **How It Works (`id="how"`, "How it works"):**
-  - Section background: `surface` full-bleed band (`border-y border-rule/50`), other sections stay `paper`.
-  - Centered H2 heading (`.landing-h2`, 36px/28px, 48px/32px mb).
-  - Semantic `<ol>` with `<li>` per step. Numbered circles (40px, `bg-primary`, `text-on-primary`, semibold) carry `aria-hidden="true"` as decorative markers because the ordered list already announces step sequence.
-  - Desktop (`md+`): 1 row of 3 equal cards (`gap-6`). A 1px `rule` horizontal line runs through the vertical centers of the three circles, strictly connecting Circle 1 to Circle 3 only (animated `scaleX` 0 to 1 over 400ms on reveal, `origin-left`). Each circle is centered above its card.
-  - Mobile (`< md`): Vertical list with 1px `rule` line running down the left side through circles 1 to 3, cards on the right.
-  - Card content (padding 24px / `p-6`, equal height `items-stretch`):
-    1. Title: H3 style (20-22px bold, `text-ink`): "Log an application" / "Add replies and deadlines" / "Work from the dashboard".
-    2. Description: 1 line (body, `text-ink-soft`): "Company, role, platform and pay." / "Record each reply with a due date." / "Mark deadlines done as they pass."
-    3. Result strip: `mt-auto pt-4 border-t border-rule` with muted label "Result" (`text-[12px] font-medium text-ink-soft`) and result text (`text-[14px] font-medium text-ink`): "Appears in your applications list" / "Shows up in Needs attention" / "Status updates on its own". Strips horizontally aligned across cards.
-    - No chips, no icons, no mockups, no emoji.
-  - Motion: Staggered scroll reveal (80ms between cards), card glow on hover (`useCardFx({ tilt: false, glow: true })`), circle scale 1.05 on hover (150ms). Under `prefers-reduced-motion: reduce`, line is fully drawn, transitions and scale transforms are disabled.
-- **FAQ (`id="faq"`, "FAQ"):** Accessible accordion (button with `aria-expanded`, `aria-controls`, `role="region"` panel) centered at `max-w-[720px]`. Centered H2 heading (36px/28px, 48px/32px mb). Item padding 20px (`p-5`), gap 12px (`gap-3`). Questions 18px semibold, answers 16px line-height 1.6. Exactly one item open at a time, 200ms height transition (instant under `prefers-reduced-motion`). Exactly 4 items:
-  1. "Can I track internships?" — "Yes. Log jobs and internships with pay per year, per month or one-time."
-  2. "Can I change an application later?" — "Yes. Edit any detail, and add, edit or delete replies. Status follows your latest reply."
-  3. "Who can see my data?" — "Only you. Each account has its own data and passwords are stored hashed."
-  4. "Does it send reminders?" — "No. Missed and this-week deadlines show on your dashboard and applications list."
-- **Footer:** Same container. Left: Brand wordmark (size lg, clicking smoothly scrolls to top) + prominent tagline ("Track every application in one place.", 16-18px). Right: GitHub (`https://github.com/Brijesh667/Applied`) and LinkedIn links (larger 16-17px font, `target="_blank" rel="noopener noreferrer"`, no "Project" label). Bottom copyright and stack rows removed.
-- **Motion & Accessibility:** Lightweight IntersectionObserver scroll reveal (`useScrollReveal`) fades up elements once (8-12px, 250ms ease-out). Fallback to instant visibility when IntersectionObserver is not supported or under `prefers-reduced-motion: reduce`. Zero horizontal overflow down to 320px viewport width (`scrollWidth <= docWidth`). Tab key completely skips all previews and mockups (`aria-hidden="true"`, `inert=""`, non-focusable). All text contrast meets WCAG AA (>= 4.5:1 text, >= 3:1 focus ring). Page renders fully with the backend offline.
+## Public landing page (Landing v6, StashUI catalogue)
+
+The public landing is a **fixed dark stage** that markets Applied. The signed-in app keeps its light orchid / violet night themes; the landing always renders the violet stage regardless of the stored theme. Tokens live on `.landing-shell`; the wrapper also carries `data-theme="dark"` so catalogue components using `dark:` utilities behave consistently.
+
+### Direction
+- Deep violet (`#090612`) stage, one electric violet accent (`#9B6CFF`), Fraunces display headings over Schibsted body copy.
+- Oversized tight headlines (clamp 44–84px), 96–128px section padding, 1px rule borders, a soft radial glow and a fine 64px grid that fades out.
+- Real product captures, never invented screenshots. Assets live in `public/landing/*.webp` and are cropped from `docs/screenshots`: the hero uses the dark dashboard; the bento uses applications, ruler, replies and details in small browser frames.
+- **No decorative chips.** No eyebrow pills, badges, "Live preview" labels or small pill-shaped kickers anywhere. Section headings are plain H2s. Functional controls only (nav links, buttons, FAQ tabs, inputs).
+- No fake testimonials, logos, ratings or user counts. Facts only.
+- No stock photos, WebGL, blurred blobs or glassmorphism beyond the nav's translucent capsule.
+
+### Sections (in order)
+1. **`resizable-navbar`** — transparent full-width bar; after 32px it contracts into a floating 920px capsule with blur and a rule border. Logo, Features / Why a tracker / FAQ, Sign in, Start tracking. Mobile: logo + accessible toggle; panel closes on Escape, outside click and link; body scroll locks while open.
+2. **`container-scroll-animation`** — hero. H1 "Every application. Every deadline. One place.", subcopy, primary "Start tracking" (auth register) and "Explore features" (anchor). The real dashboard capture starts tilted 14° and flattens over the first ~65% of the section. Browser chrome is three dots only; no address pill.
+3. **`bento-grid`** — "One quiet workspace for the whole hunt." Four cards: applications list (wide), 14-day ruler, reply timeline, details panel. Each header is a light app capture in a small browser frame.
+4. **`stats-section`** — "The spreadsheet was never the problem. / The scatter was." Four facts (1 list, 14 days, 6 boards, 0 spreadsheets), two paragraphs and a footnote. No pill.
+5. **`faq-search`** — "Questions, answered." Two columns: title, intro, search and GitHub issues link; tab filters All/Tracking/Replies/Data over an accessible accordion (8 questions).
+6. **`footer-bento`** — closing CTA card ("Start your first list tonight."), Elsewhere (GitHub, Report an issue), Product links and licence row. Primary/secondary auth buttons.
+7. **`AuthDialog`** — unchanged; every auth CTA routes to `/?auth=register` or `/?auth=login`.
+
+### Layout and behaviour
+- Container max 1180px; page padding 16/24/32. Sections use `py-24 md:py-32`.
+- Hero: section 70rem mobile / 78rem tablet / 88rem desktop so the tilted card is never clipped. Card `rotateX(14deg) → 0`, `scale(0.96 → 1)`; reduced motion renders it flat with no transforms.
+- Motion allowed: navbar shrink, hero flatten, stats reveal (8px / 0.35s), FAQ accordion. All respect `prefers-reduced-motion`.
+- No horizontal overflow from 320px to 1440px. `html:has(.landing-shell)` sets dark `color-scheme` and scrollbar.
+- Every image has descriptive alt text. The hero capture is informative, not decorative.
+
+### Auth rules
+- The only auth entry points are "Sign in" (login dialog) and "Start tracking" / "Create a free account" (register dialog). Every one routes through `/?auth=...`, which keeps mode switching inside the dialog.
+
+### Verification (v5)
+- `npm run build` and `npm run lint` pass.
+- axe-core: 0 WCAG 2.0/2.1 A/AA violations at 1440, 768 and 375.
+- StashUI review: 0 findings in the new landing files.
+- Full-page captures at 1440, 768 and 375 show no clipped card, blank section or horizontal overflow.
+
+## App shell and sidebar (v7)
+- Desktop uses a fixed 264px text-only rail. It carries the wordmark, Dashboard / Applications / Jobs / Resumes links, the primary **Add application** button, the text-only theme switch and the user profile.
+- The rail is the only place for those actions: there is no top-right Add button or avatar on desktop. The profile opens its account menu upward from the bottom of the rail.
+- On mobile the rail is hidden; the compact top bar keeps the wordmark, theme switch and profile, and the bottom bar keeps the Add destination.
+- No promo card, decorative icon or SVG lives in the sidebar. The active route is a violet gradient block; inactive routes are quiet text.
+
+## Authentication pages (`/login`, `/register`)
+- Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back to landing** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.
+- Headings use Fraunces (`Welcome back` / `Create your account`) over Schibsted body copy.
+- Forms reuse the same `LoginForm` / `RegisterForm` validation as the dialog. Email/password placeholders are explicit; password has a text Show/Hide control; no fake social login, reset-password or remember-me controls are shown because those flows are not built.
+- The page always renders the dark violet stage (`data-theme="dark"`) regardless of the stored app theme. `/signin` and `/signup` redirect to the canonical pages.
+- After login/registration the user goes to `state.from.pathname` when present, otherwise `/dashboard`. Authenticated visits to `/login` or `/register` redirect to the dashboard.
+- The legacy `?auth=login` / `?auth=register` dialog stays available for 401 session-expiry prompts and old deep links; it is no longer the primary auth surface.
 
 ## Authentication Dialog (`AuthDialog`)
 - **Dark Surface in Both Themes:**
-  - Dialog is dark in BOTH themes so it never blends into the light or dark landing page (`auth-bg`: `#0F1B2D` light / `#050A14` dark).
+  - Dialog is dark in BOTH themes so it never blends into the light or dark landing page (`auth-bg`: `#1B1610` light / `#120E09` dark).
   - Native controls inside use `color-scheme: dark`.
-  - Autofill style overrides `:-webkit-autofill` with `auth-field` (`#18283F` light / `#0D1626` dark) background and `auth-ink` (`#E6EDF7`) text, preventing white/yellow browser default styling.
+  - Autofill style overrides `:-webkit-autofill` with `auth-field` (`#251E16` light / `#0D1626` dark) background and `auth-ink` (`#F3E9D7`) text, preventing white/yellow browser default styling.
 - **Scoped Token Remapping:**
   - Inside `.auth-dialog`, global CSS variables are mapped directly to auth tokens:
     - `--color-surface`: `var(--auth-field)`
     - `--color-sunken`: `var(--auth-field)`
     - `--color-paper`: `var(--auth-bg)`
-    - `--color-rule`: `var(--auth-border)` (`#2A3A58`)
-    - `--color-ink`: `var(--auth-ink)` (`#E6EDF7`)
-    - `--color-ink-soft`: `var(--auth-ink-soft)` (`#9FB0C8`)
+    - `--color-rule`: `var(--auth-border)` (`#453A2B`)
+    - `--color-ink`: `var(--auth-ink)` (`#F3E9D7`)
+    - `--color-ink-soft`: `var(--auth-ink-soft)` (`#C0AF95`)
     - `--color-placeholder`: `var(--auth-ink-soft)`
-    - `--color-primary`: `var(--auth-primary)` (`#5B9CFF`)
-    - `--color-primary-hover`: `var(--auth-primary-hover)` (`#7BB0FF`)
-    - `--color-on-primary`: `var(--auth-on-primary)` (`#08111F`)
+    - `--color-primary`: `var(--auth-primary)` (`#E8B45C`)
+    - `--color-primary-hover`: `var(--auth-primary-hover)` (`#F3C778`)
+    - `--color-on-primary`: `var(--auth-on-primary)` (`#24180A`)
     - `--color-danger`: `#FF7A6B` (passes WCAG AA >= 4.5:1 on auth dark backgrounds)
     - `--color-danger-bg`: `#3A1C22` (dark subtle error container background)
 - **Distinct Glow States & Elevation:**
-  - **Rest:** 1px border `auth-border` (`#2A3A58`), radius 16px, shadow `0 24px 64px rgb(0 0 0 / 0.35)`. No glow.
-  - **Hover (pointer over dialog, `(hover: hover) and (pointer: fine)`):** border `auth-border-hover` (`#3F5E96`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.35)`. Transition `200ms ease-out`. Touch devices do not trigger hover glow.
-  - **Typing / Focus-within (`:focus-within`, wins over hover):** border `auth-primary` (`#5B9CFF`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5)` with slow breathing pulse (`auth-dialog-pulse` 2s ease-in-out infinite, alpha 0.4 to 0.6, spread 2px to 6px animating box-shadow only).
-  - **Focused input:** border `auth-primary` (`#5B9CFF`) + ring `0 0 0 3px rgb(var(--auth-glow) / 0.25)`.
+  - **Rest:** 1px border `auth-border` (`#453A2B`), radius 16px, shadow `0 24px 64px rgb(0 0 0 / 0.35)`. No glow.
+  - **Hover (pointer over dialog, `(hover: hover) and (pointer: fine)`):** border `auth-border-hover` (`#6C5A40`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.35)`. Transition `200ms ease-out`. Touch devices do not trigger hover glow.
+  - **Typing / Focus-within (`:focus-within`, wins over hover):** border `auth-primary` (`#E8B45C`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5)` with slow breathing pulse (`auth-dialog-pulse` 2s ease-in-out infinite, alpha 0.4 to 0.6, spread 2px to 6px animating box-shadow only).
+  - **Focused input:** border `auth-primary` (`#E8B45C`) + ring `0 0 0 3px rgb(var(--auth-glow) / 0.25)`.
   - **Keyboard focus:** visible 2px focus ring (`outline: 2px solid var(--auth-primary)`) on button, close, and links.
   - **Glow clipping prevention:** `<dialog>` has `overflow: visible` so box-shadow spreads freely without clipping; inner wrapper has `max-h-[calc(100dvh-64px)] overflow-y-auto`.
   - **Reduced motion:** breathing pulse and transitions disabled; static glow retained.
@@ -337,6 +342,71 @@ When a search has been executed or restored from the server:
 - No helper sentences explaining 24h caching, how scores work, or unlisted pay policies.
 - No redundant counts at top or bottom ("Showing X of Y").
 - Precondition states use a single short, direct line.
+
+---
+
+## Decisions and revisions (v4)
+
+This section records what changed after the first design pass and supersedes anything above that conflicts with it.
+
+### Deadline ruler is a dashboard surface, not a decorative preview
+- `deadlines.next14` returns every pending reply from local midnight today through the next 14 days.
+- `DeadlineRuler` renders 14 day buttons in a `radiogroup`, one dot per deadline, today outlined, selected day filled.
+- The agenda under the strip lists the selected day's deadlines; rows link to `/applications/:id/replies`.
+- Keyboard: Left/Right move a day, Home/End jump to the ends. Arrow-hint copy is desktop only.
+- On mobile the strip scrolls horizontally; the page never overflows.
+- Reference: StashUI `mini-calendar` (Kibo UI, q3) for the day-strip + agenda pattern. Rebuilt with native `Date`; no `date-fns`, Radix or shadcn dependency.
+
+### Dashboard order
+1. Five KPI cards.
+2. Deadline ruler (2/3) + Status (1/3).
+3. Needs attention (2/3) + Replies by type (1/3).
+4. Where you applied (1/3) + Recent applications (2/3).
+
+The ruler is the first card after the KPIs because it is the product's signature.
+
+### One primary control style
+- The app bar's "Add application" is the StashUI `Button` wrapper (primary violet, h-9).
+- Empty-state, load-more, apply, upload and form actions all use `Button` variants. Dark slate/zinc buttons are removed.
+- Secondary actions are surface + rule. Delete stays danger text on a secondary button.
+- Apply is a primary anchor with the same sizing as a small button.
+- This removes the previous mix of Aceternity/StashUI buttons that produced black pills next to blue ones; the app now renders every action through the catalogue primitive.
+
+### Navigation is an underline, not a segmented pill
+- The app `TopBar` uses text links with a 2px `primary` underline under the active item (`layoutId` slide).
+- The public landing navbar is a separate marketing surface: plain text links inside the full-width bar that contracts into a floating capsule on scroll. It does not use the app's underline.
+
+### Application card footer is one row
+- Every state fills the row instead of reserving a 76px two-row block:
+  - Pending: `ReplyTypeBadge` + `DueChip` + compact `Done` button (aria-label "Mark as done for {company}").
+  - Reply, no deadline: badge + "Received {date}" + "Open".
+  - No reply: "No reply yet" + "Add reply".
+- Chip minimums in the footer are 84px / 104px so the row fits a 3-column card without wrapping.
+- The "Mark as done" action keeps its full accessible name even though the visible label is "Done".
+
+### Needs attention row widths
+- Desktop grid: `minmax(0,1fr) 120px 120px 112px`, gap 12px. Roles are no longer truncated at common desktop widths.
+
+### Landing page (v5)
+- The v3/v4 landing sections are replaced wholesale by catalogue components: `resizable-navbar`, `container-scroll-animation`, `bento-grid`, `stats-section`, `faq-search` and `footer-bento`.
+- The marketing page is always dark (`data-theme="dark"` + `.landing-shell` tokens) so it reads as a deliberate stage; the signed-in app keeps its own theme.
+- The hero is a real dark dashboard capture, not a rebuilt preview. The card flattens on scroll and never clips: 70rem mobile / 78rem tablet / 88rem desktop.
+- The bento uses four real light captures (applications, ruler, replies, details) inside minimal browser frames.
+- The stats band replaces the old "why a tracker" rows; the FAQ is searchable and categorised; the footer carries the closing CTA.
+- No decorative chips, eyebrow pills, badges or "Live preview" labels anywhere. Every remaining small label is a functional control or a column heading.
+- Removed the old landing files, `landingSamples.js`, `useScrollReveal.js` and the unused `.hero-grid` / `.hero-radial-glow` / `.landing-h*` CSS.
+
+### Empty states and guides
+- `EmptyState` renders its `icon` in a soft primary well (it previously accepted the prop and dropped it).
+- Resumes and Jobs add a three-card explanatory strip under the empty card so the page teaches the feature instead of ending in whitespace.
+- Empty-state actions are secondary when the page header already carries a primary action.
+
+### Tokens and cleanup
+- Added `.scrollbar-none`, `.landing-grid`, `.landing-glow`, `.landing-shot`, `.landing-display`, `.landing-title` and `.landing-lede`.
+- Added the shadcn bridge tokens in `.landing-shell` and `:root` so catalogue components inherit the product palette.
+- Removed debug `console.log` and the unauthenticated health ping from `App.jsx` and `/api/health`.
+- Removed the unused registry imports from all routes; `src/registry/` remains available but is not shipped.
+- `docs/screenshots/` contains real captures of the running app.
 
 
 

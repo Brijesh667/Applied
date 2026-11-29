@@ -1,14 +1,12 @@
 /**
- * StatusBreakdown component
- * Displays application count distribution across statuses:
- * - Single horizontal stacked bar where every segment links to /applications?status=...
- * - Legend rows linking to /applications?status=... with StatusBadge and tabular counts
+ * StatusBreakdown
+ * Application status as a CSS donut plus a text legend. No SVG, no icon
+ * chips: a colour dot and a label per row.
  */
 import React from "react";
 import { Link } from "react-router-dom";
 import { useCardFx } from "../../hooks/useCardFx.js";
-import { StatusBadge } from "../ui/StatusBadge.jsx";
-import { STATUSES } from "../../lib/constants.js";
+import { STATUSES, STATUS_LABELS } from "../../lib/constants.js";
 import { getStatusColorVar } from "../../lib/applications.js";
 import { cn } from "../../lib/cn.js";
 
@@ -20,81 +18,88 @@ export function StatusBreakdown({
 }) {
   const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
 
-  const statusItems = STATUSES.map((status) => ({
+  const items = STATUSES.map((status) => ({
     status,
+    label: STATUS_LABELS[status] || status,
     count: byStatus[status] || 0,
     color: getStatusColorVar(status),
   }));
 
-  const activeSegments = statusItems.filter((item) => item.count > 0);
+  let cursor = 0;
+  const stops = items
+    .filter((item) => item.count > 0)
+    .map((item) => {
+      const start = cursor;
+      cursor += (item.count / total) * 100;
+      return `${item.color} ${start}% ${cursor}%`;
+    });
 
   return (
     <div
       ref={cardRef}
       {...handlers}
       className={cn(
-        "card-fx card-fx-tilt rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none flex flex-col",
+        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
       role="region"
-      aria-label="Status"
+      aria-label="Application status"
     >
-      <div className="relative z-10 flex flex-col h-full">
+      <div className="relative z-10">
         {showHeading && (
-          <h2 className="text-[20px] sm:text-[22px] leading-[26px] sm:leading-[28px] font-bold text-ink mb-4">
-            Status
+          <h2 className="mb-5 text-[20px] font-bold leading-[1.2] text-ink">
+            Application status
           </h2>
         )}
 
         {total === 0 ? (
-          <p className="text-[14px] leading-[20px] text-ink-soft py-4">
+          <p className="py-4 text-[14px] leading-[20px] text-ink-soft">
             Appears after your first application.
           </p>
         ) : (
-          <>
-          {/* Stacked Status Bar: each segment links to /applications?status=... */}
-          <div
-            className="w-full h-3 rounded-full overflow-hidden flex bg-sunken gap-[2px] p-[1px] border border-rule/60"
-            role="group"
-            aria-label="Application status distribution bar"
-          >
-            {activeSegments.map((seg) => {
-              const percent = total > 0 ? (seg.count / total) * 100 : 0;
-              return (
-                <Link
-                  key={seg.status}
-                  to={`/applications?status=${seg.status}`}
-                  style={{
-                    width: `${percent}%`,
-                    backgroundColor: seg.color,
-                    minWidth: "6px",
-                  }}
-                  className="h-full first:rounded-l-full last:rounded-r-full transition-opacity hover:opacity-85 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
-                  title={`${seg.status}: ${seg.count}`}
-                  aria-label={`${seg.status}: ${seg.count}`}
-                />
-              );
-            })}
-          </div>
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+            <div
+              className="relative h-[148px] w-[148px] shrink-0 rounded-full"
+              style={{
+                background: `conic-gradient(${stops.join(", ") || "var(--color-rule)"})`,
+              }}
+              role="img"
+              aria-label={`${total} applications by status`}
+            >
+              <div className="absolute inset-[22px] flex flex-col items-center justify-center rounded-full bg-surface">
+                <span className="text-[28px] font-bold leading-none text-ink tnum">
+                  {total}
+                </span>
+                <span className="mt-1 text-[12px] font-medium text-ink-soft">
+                  Total
+                </span>
+              </div>
+            </div>
 
-          {/* Legend list */}
-          <ul className="mt-4 divide-y divide-rule/60 list-none p-0 m-0">
-            {statusItems.map(({ status, count }) => (
-              <li key={status}>
-                <Link
-                  to={`/applications?status=${status}`}
-                  className="flex items-center justify-between h-10 px-2 -mx-2 rounded-[6px] hover:bg-sunken/60 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-ink group"
-                >
-                  <StatusBadge status={status} />
-                  <span className="w-8 shrink-0 text-right text-[15px] leading-[22px] font-semibold text-ink tnum group-hover:text-ink">
-                    {count}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+            <ul className="w-full list-none space-y-1 p-0">
+              {items.map((item) => (
+                <li key={item.status}>
+                  <Link
+                    to={`/applications?status=${item.status}`}
+                    className="flex items-center justify-between gap-3 rounded-[6px] px-2 py-1.5 text-[13px] transition-colors hover:bg-sunken/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: item.color }}
+                      />
+                      <span className="truncate text-ink-soft">{item.label}</span>
+                    </span>
+                    <span className="shrink-0 font-semibold text-ink tnum">
+                      {item.count}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

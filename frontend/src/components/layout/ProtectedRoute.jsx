@@ -31,7 +31,7 @@ export function ProtectedRoute() {
   }
 
   if (!user) {
-    return <Navigate to="/?auth=login" state={{ from: location }} replace />;
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
   return <Outlet />;

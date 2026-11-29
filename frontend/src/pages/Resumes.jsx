@@ -8,13 +8,13 @@
  * - Responsive grid of ResumeCard components
  */
 import React, { useState } from "react";
-import { Plus, UploadCloud } from "lucide-react";
+import { Plus, UploadCloud, Target, Sparkles, Lock } from "lucide-react";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { useResumes } from "../hooks/useResumes.js";
 import { MAX_RESUMES_PER_USER } from "../lib/constants.js";
 import { PageContainer } from "../components/layout/PageContainer.jsx";
 import { PageHeader } from "../components/layout/PageHeader.jsx";
-import { Button as MovingBorderButton } from "../registry/aceternity-ui/moving-border.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { EmptyState } from "../components/ui/EmptyState.jsx";
 import { ErrorState } from "../components/ui/ErrorState.jsx";
 import { ResumeCard } from "../components/resumes/ResumeCard.jsx";
@@ -43,11 +43,8 @@ export default function Resumes() {
         }
         actions={
           <div className="flex flex-col items-end gap-1">
-            <MovingBorderButton
-              duration={3000}
-              borderRadius="1.75rem"
-              containerClassName="w-44 h-9"
-              className="text-sm font-medium text-white gap-1.5"
+            <Button
+              size="md"
               disabled={isAtLimit}
               onClick={() => setIsUploadOpen(true)}
               title={
@@ -56,9 +53,11 @@ export default function Resumes() {
                   : undefined
               }
             >
-              <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Upload resume</span>
-            </MovingBorderButton>
+              <span className="inline-flex items-center gap-2">
+                <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Upload resume</span>
+              </span>
+            </Button>
             {isAtLimit && (
               <p
                 role="status"
@@ -94,23 +93,60 @@ export default function Resumes() {
 
         {/* Empty state */}
         {!isLoading && !isError && resumes.length === 0 && (
-          <EmptyState
-            icon={UploadCloud}
-            title="No resumes yet"
-            description="Upload a PDF or DOCX resume up to 5 MB to use with applications."
-            action={
-              <MovingBorderButton
-                duration={3000}
-                borderRadius="1.75rem"
-                containerClassName="w-44 h-9"
-                className="text-sm font-medium text-white gap-1.5"
-                onClick={() => setIsUploadOpen(true)}
-              >
-                <UploadCloud className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Upload resume</span>
-              </MovingBorderButton>
-            }
-          />
+          <div className="space-y-4">
+            <EmptyState
+              icon={UploadCloud}
+              title="No resumes yet"
+              description="Upload a PDF or DOCX resume up to 5 MB to use with applications."
+              action={
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => setIsUploadOpen(true)}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <UploadCloud className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Upload resume</span>
+                  </span>
+                </Button>
+              }
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                {
+                  icon: Sparkles,
+                  title: "Parsed once",
+                  copy: "Skills, target roles and experience are extracted after upload.",
+                },
+                {
+                  icon: Target,
+                  title: "Used for matching",
+                  copy: "The jobs page ranks openings against the resume you choose.",
+                },
+                {
+                  icon: Lock,
+                  title: "Private to you",
+                  copy: "Files are stored per account and only you can open them.",
+                },
+              ].map(({ icon: Icon, title, copy }) => (
+                <div
+                  key={title}
+                  className="rounded-[12px] bg-surface border border-rule p-4"
+                >
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-primary-soft text-primary border border-primary-tint/60">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[14px] leading-[20px] font-bold text-ink mt-3">
+                    {title}
+                  </h3>
+                  <p className="text-[13px] leading-[19px] text-ink-soft mt-1">
+                    {copy}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
         {/* Populated grid of resume cards */}

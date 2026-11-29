@@ -16,11 +16,10 @@
  */
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Plus, Briefcase, Compass, FileText } from "lucide-react";
 import { cn } from "../../lib/cn.js";
 import { useInteractiveButton } from "../../hooks/useInteractiveButton.js";
 
-function BottomNavItem({ to, isActive, icon: Icon, label, prefetch }) {
+function BottomNavItem({ to, isActive, label, prefetch }) {
   const { rippleRef, isPressed, handlers } = useInteractiveButton({
     isPrimary: false,
   });
@@ -45,8 +44,7 @@ function BottomNavItem({ to, isActive, icon: Icon, label, prefetch }) {
     >
       <span ref={rippleRef} className="btn-ripple-container" aria-hidden="true" />
       <span className="relative z-[2] flex flex-col items-center justify-center gap-0.5 pointer-events-none">
-        <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
-        <span className="text-[10.5px] leading-[13px] truncate">{label}</span>
+        <span className="text-[11px] leading-[14px] truncate">{label}</span>
       </span>
     </Link>
   );
@@ -92,7 +90,6 @@ export function BottomNav() {
         <BottomNavItem
           to="/dashboard"
           isActive={isDashboardActive}
-          icon={LayoutDashboard}
           label="Dashboard"
           prefetch={prefetchDashboard}
         />
@@ -100,7 +97,6 @@ export function BottomNav() {
         <BottomNavItem
           to="/applications/new"
           isActive={isAddActive}
-          icon={Plus}
           label="Add"
           prefetch={prefetchNewApplication}
         />
@@ -108,7 +104,6 @@ export function BottomNav() {
         <BottomNavItem
           to="/applications"
           isActive={isApplicationsActive}
-          icon={Briefcase}
           label="Applications"
           prefetch={prefetchApplications}
         />
@@ -116,7 +111,6 @@ export function BottomNav() {
         <BottomNavItem
           to="/jobs"
           isActive={isJobsActive}
-          icon={Compass}
           label="Jobs"
           prefetch={prefetchJobs}
         />
@@ -124,7 +118,6 @@ export function BottomNav() {
         <BottomNavItem
           to="/resumes"
           isActive={isResumesActive}
-          icon={FileText}
           label="Resumes"
           prefetch={prefetchResumes}
         />

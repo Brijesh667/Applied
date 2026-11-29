@@ -12,14 +12,13 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
-import { Sun, Moon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { APP_NAME } from "../../lib/brand.js";
 import { statsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
 import { Logo } from "../ui/Logo.jsx";
-import { ShimmerButton } from "../../registry/buttons/shimmer-button.jsx";
+import { Button } from "../ui/Button.jsx";
 import { UserMenu } from "./UserMenu.jsx";
 import { cn } from "../../lib/cn.js";
 
@@ -162,84 +161,73 @@ export function TopBar() {
           </Link>
         </div>
 
-        {/* Zone 2 (Center): Centered desktop navigation with Aceternity sliding pill effect */}
+        {/* Zone 2 (Center): Centered desktop navigation with sliding primary underline */}
         <nav
           aria-label="Main"
-          className="hidden md:flex items-center justify-center h-full relative"
+          className="hidden md:flex items-stretch justify-center h-full relative gap-1"
         >
-          <div className="flex items-center gap-1.5 p-1 rounded-full bg-sunken/60 dark:bg-zinc-800/40 border border-rule/50">
-            {navTabs.map((tab) => {
-              const isActive = activeNav === tab.id;
-              return (
-                <NavLink
-                  key={tab.id}
-                  to={tab.to}
-                  end={tab.end}
-                  aria-current={isActive ? "page" : undefined}
-                  onMouseEnter={tab.prefetch}
-                  onFocus={tab.prefetch}
-                  className={cn(
-                    "relative px-4 py-1.5 text-[14px] leading-none select-none rounded-full transition-colors duration-150 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary",
-                    isActive
-                      ? "font-semibold text-ink"
-                      : "font-medium text-ink-soft hover:text-ink"
-                  )}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="topbar-active-tab"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", bounce: 0.25, duration: 0.5 }
-                      }
-                      className="absolute inset-0 bg-surface dark:bg-zinc-700/80 rounded-full shadow-xs border border-rule/70"
-                    />
-                  )}
-                  <span className="relative z-10 block">{tab.label}</span>
-                </NavLink>
-              );
-            })}
-          </div>
+          {navTabs.map((tab) => {
+            const isActive = activeNav === tab.id;
+            return (
+              <NavLink
+                key={tab.id}
+                to={tab.to}
+                end={tab.end}
+                aria-current={isActive ? "page" : undefined}
+                onMouseEnter={tab.prefetch}
+                onFocus={tab.prefetch}
+                className={cn(
+                  "relative inline-flex h-full items-center px-4 text-[14px] leading-none select-none transition-colors duration-150 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-[6px]",
+                  isActive
+                    ? "font-semibold text-ink"
+                    : "font-medium text-ink-soft hover:text-ink"
+                )}
+              >
+                <span className="relative z-10 block">{tab.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="topbar-active-underline"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", bounce: 0.2, duration: 0.45 }
+                    }
+                    aria-hidden="true"
+                    className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-primary"
+                  />
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         {/* Zone 3 (Right): Actions (justify-end, gap 12px) */}
         <div className="flex items-center justify-end gap-3 h-full">
           {/* Add application button: strictly desktop only */}
-          <Link
-            to="/applications/new"
-            tabIndex={-1}
-            className="hidden md:inline-flex"
-            onMouseEnter={prefetchNewApplication}
-            onFocus={prefetchNewApplication}
-          >
-            <ShimmerButton className="shadow-lg h-8 px-3.5 text-sm font-medium">
-              <span className="text-sm font-medium text-white">Add application</span>
-            </ShimmerButton>
-          </Link>
+          {normalizedPath !== "/applications/new" && (
+            <Link
+              to="/applications/new"
+              tabIndex={-1}
+              className="hidden md:inline-flex"
+              onMouseEnter={prefetchNewApplication}
+              onFocus={prefetchNewApplication}
+            >
+              <Button size="sm" className="h-9 px-4 font-semibold">
+                Add application
+              </Button>
+            </Link>
+          )}
 
-          {/* Theme toggle: icon button on mobile and desktop */}
-          <button
-            type="button"
-            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            aria-label={
-              isDark ? "Switch to light theme" : "Switch to dark theme"
-            }
+          {/* Theme toggle: text only */}
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={toggleTheme}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-[8px] text-ink hover:bg-sunken transition-colors cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-primary select-none"
+            className="h-9 px-3 text-[13px] text-ink-soft hover:text-ink"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           >
-            {isDark ? (
-              <Sun
-                className="w-5 h-5 transition-transform duration-200 hover:rotate-12 motion-reduce:transform-none"
-                aria-hidden="true"
-              />
-            ) : (
-              <Moon
-                className="w-5 h-5 transition-transform duration-200 hover:-rotate-12 motion-reduce:transform-none"
-                aria-hidden="true"
-              />
-            )}
-          </button>
+            {isDark ? "Light" : "Dark"}
+          </Button>
 
           {/* User Profile Menu */}
           <UserMenu />

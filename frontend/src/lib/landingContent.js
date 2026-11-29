@@ -1,100 +1,67 @@
 /**
  * landingContent.js
- * Centralized copy for Landing Page.
- * Strict rules:
- * - Every line carries information; nothing repeats across sections.
- * - Sentence case, no emoji, no icons in chips.
- * - No filler lines, no "calm", no trust/privacy marketing slogans.
- * - No unbuilt features (reminders, calendar sync, export).
+ * Copy for the public landing page. Sentence case, no filler, no unbuilt
+ * features. Each fact appears once.
  */
 
 export const navContent = {
   links: [
-    { href: "#solution", label: "Features" },
-    { href: "#how", label: "How it works" },
-    { href: "#faq", label: "FAQ" },
+    { link: "#features", name: "Features" },
+    { link: "#why", name: "Why a tracker" },
+    { link: "#faq", name: "FAQ" },
   ],
   signIn: "Sign in",
-};
-
-export const heroContent = {
-  headline: "Know where you applied and what is due next.",
-  subtext: "Track job and internship applications, replies and deadlines.",
   cta: "Start tracking",
 };
 
-export const problemSolutionContent = {
-  heading: "Why a tracker",
-  rows: [
+export const heroContent = {
+  headlineLead: "Every application. Every deadline.",
+  headlineAccent: "One place",
+  subtext:
+    "Applied replaces the spreadsheet with one list, a reply timeline and a 14-day deadline ruler. Know exactly what is due next.",
+  cta: "Start tracking",
+  secondaryCta: "Explore features",
+};
+
+export const featuresContent = {
+  heading: "One list, one ruler, every reply",
+  cards: [
     {
-      id: "scattered-applications",
-      problem: "Applications are scattered across sites and notes.",
-      solution: "One list with company, role, pay and platform. Search and filter it.",
+      title: "The 14-day ruler",
+      description:
+        "Every pending reply sits on the day it is due. Pick a day, read the agenda, mark it done.",
     },
     {
-      id: "lost-deadlines",
-      problem: "Replies and deadlines get lost in email.",
-      solution: "Each reply sits on a timeline with its deadline. Tick it off when done.",
+      title: "Every application, one list",
+      description:
+        "Company, role, platform, pay and skills. Search it, filter it, and stop rebuilding the same spreadsheet.",
     },
     {
-      id: "platform-outcomes",
-      problem: "You cannot tell which platforms actually reply.",
-      solution: "Status totals and replies per platform in one view.",
+      title: "Replies that set the status",
+      description:
+        "Log an assessment, interview or offer. The application status follows your latest reply.",
+    },
+    {
+      title: "Every detail in reach",
+      description:
+        "Pay, duration, job link, skills and notes stay attached to the application, not buried in a doc.",
     },
   ],
 };
 
-export const howItWorksContent = {
-  heading: "How it works",
-  resultLabel: "Result",
-  steps: [
-    {
-      number: "1",
-      title: "Log an application",
-      description: "Company, role, platform and pay.",
-      result: "Appears in your applications list",
-    },
-    {
-      number: "2",
-      title: "Add replies and deadlines",
-      description: "Record each reply with a due date.",
-      result: "Shows up in Needs attention",
-    },
-    {
-      number: "3",
-      title: "Work from the dashboard",
-      description: "Mark deadlines done as they pass.",
-      result: "Status updates on its own",
-    },
+export const whyContent = {
+  title: "The spreadsheet was never the problem.",
+  accentTitle: "The scatter was.",
+  stats: [
+    { value: "1", label: "list for every application" },
+    { value: "14", label: "days on the deadline ruler" },
+    { value: "6", label: "job boards searched at once" },
+    { value: "0", label: "spreadsheets to maintain" },
   ],
-};
-
-export const faqContent = {
-  heading: "FAQ",
-  items: [
-    {
-      id: "faq-internships",
-      question: "Can I track internships?",
-      answer: "Yes. Log jobs and internships with pay per year, per month or one-time.",
-    },
-    {
-      id: "faq-change",
-      question: "Can I change an application later?",
-      answer: "Yes. Edit any detail, and add, edit or delete replies. Status follows your latest reply.",
-    },
-    {
-      id: "faq-privacy",
-      question: "Who can see my data?",
-      answer: "Only you. Each account has its own data and passwords are stored hashed.",
-    },
-    {
-      id: "faq-reminders",
-      question: "Does it send reminders?",
-      answer: "No. Missed and this-week deadlines show on your dashboard and applications list.",
-    },
+  paragraphs: [
+    "A job hunt breaks into dozens of small facts: the platform, the pay, the reply, the deadline, the next step. When they live in five tabs and a notes app, the deadline is the first thing to disappear.",
+    "Applied keeps those facts on one application and puts the next 14 days on the dashboard. No reminders to configure. No calendar sync. Just a list that tells you what needs attention.",
   ],
-};
-
-export const footerContent = {
-  tagline: "Track every application in one place.",
+  footnote:
+    "Built for students tracking internships and new-grad roles, and for anyone running a search without a recruiter.",
 };
