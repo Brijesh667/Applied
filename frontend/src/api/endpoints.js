@@ -80,6 +80,20 @@ export const resumesApi = {
   },
 };
 
+export const assistantApi = {
+  status: async () => {
+    return api.get("/assistant/status");
+  },
+  send: async ({ message, context }) => {
+    return api.post("/assistant/message", {
+      body: { message, context },
+    });
+  },
+  reset: async () => {
+    return api.post("/assistant/reset");
+  },
+};
+
 export const jobsApi = {
   search: async ({ resumeId, filters, refresh = false }) => {
     return api.post("/jobs/search", { body: { resumeId, filters, refresh } });
@@ -103,4 +117,5 @@ export default {
   stats: statsApi,
   resumes: resumesApi,
   jobs: jobsApi,
+  assistant: assistantApi,
 };

@@ -18,6 +18,9 @@ export const queryKeys = {
     results: (searchId, params = {}) => ["jobs", "results", searchId, params],
   },
   stats: ["stats"],
+  assistant: {
+    status: ["assistant", "status"],
+  },
 };
 
 export default queryKeys;

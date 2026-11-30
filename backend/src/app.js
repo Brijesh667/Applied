@@ -10,6 +10,7 @@ import applicationRoutes from "./routes/application.routes.js";
 import resumeRoutes from "./routes/resume.routes.js";
 import statsRoutes from "./routes/stats.routes.js";
 import jobRoutes from "./routes/job.routes.js";
+import assistantRoutes from "./routes/assistant.routes.js";
 import { apiLimiter } from "./middleware/rateLimiters.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
@@ -27,7 +28,9 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json({ limit: "10kb" }));
+// 64kb leaves room for a pasted job post without opening every route to
+// unbounded payloads; validators still cap individual fields.
+app.use(express.json({ limit: "64kb" }));
 
 // Session middleware
 app.use(
@@ -64,6 +67,7 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/assistant", assistantRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {

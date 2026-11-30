@@ -255,10 +255,20 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 - Full-page captures at 1440, 768 and 375 show no clipped card, blank section or horizontal overflow.
 
 ## App shell and sidebar (v7)
-- Desktop uses a fixed 264px text-only rail. It carries the wordmark, Dashboard / Applications / Jobs / Resumes links, the primary **Add application** button, the text-only theme switch and the user profile.
+- Desktop uses a fixed 264px text-only rail. It carries the wordmark, Dashboard / Applications / Jobs / Resumes links, the **Ask Applied** assistant button, the primary **Add application** button, the text-only theme switch and the user profile.
 - The rail is the only place for those actions: there is no top-right Add button or avatar on desktop. The profile opens its account menu upward from the bottom of the rail.
-- On mobile the rail is hidden; the compact top bar keeps the wordmark, theme switch and profile, and the bottom bar keeps the Add destination.
+- On mobile the rail is hidden; the compact top bar keeps the wordmark, theme switch and profile, the bottom bar keeps the Add destination, and a floating **Ask Applied** button sits above the bottom bar.
 - No promo card, decorative icon or SVG lives in the sidebar. The active route is a violet gradient block; inactive routes are quiet text.
+
+## Applied Assistant (`/api/assistant`)
+- **Entry points:** the sidebar **Ask Applied** button on desktop and a floating **Ask Applied** button above the mobile/tablet bottom bar. Both open a right-side `Sheet`; mobile gets a full-width drawer.
+- **UI:** StashUI `bubble` for user/assistant messages and action results, `input-group` for the composer, `Empty` for the empty and not-configured states, and the existing app buttons. No separate chat page and no new visual language.
+- **No chat history is sent to the model.** Every request contains only the current message plus a compact route/timezone hint. The server keeps a small session context: pending draft, last application id and the last 10 results, with a 30-minute expiry. `POST /api/assistant/reset` clears it.
+- **Backend:** `POST /api/assistant/message`, `GET /api/assistant/status`, `POST /api/assistant/reset`. Google Gemini function calling through `@google/genai`; the tool loop is capped at 3 rounds and 8 calls per round.
+- **Tools:** `save_application`, `find_applications`, `get_application`, `get_overview`, `get_resume_profile`, `update_application`, `add_reply`, `complete_reply`. Every tool is user-scoped, validated with Zod, and never accepts a user id from the model.
+- **Auto-save rules:** `save_application` stages partial data and creates it as soon as company and role exist. Missing fields keep the draft for a follow-up. Duplicate company + role returns the existing application. Pay ranges use the lower bound and note the full range; APPLY BY dates go into notes; the default resume is attached; status defaults to `applied`.
+- **After a write:** the server returns an `actions` array. The client invalidates applications, stats and the relevant detail query, and shows an action bubble with the company, role and **Open application** link.
+- **Safety:** 20,000-character message cap, 64kb JSON limit, 30 messages per 10 minutes per user, no delete tool in the first pass, and no full resume text or credentials in any tool response.
 
 ## Authentication pages (`/login`, `/register`)
 - Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.

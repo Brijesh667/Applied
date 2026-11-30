@@ -8,6 +8,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Button } from "../ui/Button.jsx";
 import { UserMenu } from "./UserMenu.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
+import { useAssistant } from "../../context/AssistantContext.jsx";
 import { cn } from "../../lib/cn.js";
 import { APP_NAME } from "../../lib/brand.js";
 
@@ -20,6 +21,7 @@ const links = [
 
 export function Sidebar() {
   const { theme, toggleTheme } = useTheme();
+  const { open: openAssistant } = useAssistant();
 
   return (
     <aside className="hidden lg:flex fixed inset-y-0 left-0 z-40 w-[264px] flex-col border-r border-rule/70 bg-sunken/60 px-5 py-6">
@@ -56,6 +58,14 @@ export function Sidebar() {
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
+        <Button
+          className="h-10 w-full text-[14px] font-medium"
+          onClick={openAssistant}
+          variant="secondary"
+        >
+          Ask Applied
+        </Button>
+
         <Link to="/applications/new" className="block">
           <Button className="h-11 w-full text-[15px] font-semibold">
             Add application

@@ -4,6 +4,7 @@ import {
   RESUME_REPARSE_LIMIT_PER_HOUR,
   JOB_SEARCH_LIMIT_PER_HOUR,
   JOB_TRACK_LIMIT_PER_HOUR,
+  ASSISTANT_RATE_LIMIT_PER_10_MIN,
 } from "../config/constants.js";
 
 export const authLimiter = rateLimit({
@@ -50,6 +51,17 @@ export const jobTrackLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+export const assistantLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: ASSISTANT_RATE_LIMIT_PER_10_MIN,
+  keyGenerator: (req) => String(req.session?.userId || "anonymous"),
+  message: {
+    message: "Too many assistant messages. Take a short break and try again.",
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 300,
@@ -70,5 +82,6 @@ export default {
   resumeReparseLimiter,
   jobSearchLimiter,
   jobTrackLimiter,
+  assistantLimiter,
   apiLimiter,
 };

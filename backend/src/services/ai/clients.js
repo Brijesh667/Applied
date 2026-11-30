@@ -4,6 +4,7 @@ import config from "../../config/env.js";
 import {
   RESUME_PARSE_TIMEOUT_MS,
   JOB_RANK_TIMEOUT_MS,
+  ASSISTANT_TIMEOUT_MS,
 } from "../../config/constants.js";
 
 let defaultAnthropicClient = null;
@@ -11,6 +12,7 @@ let defaultGoogleClient = null;
 
 let rankAnthropicClient = null;
 let rankGoogleClient = null;
+let assistantGoogleClient = null;
 
 /**
  * Custom AI Error class used across AI services.
@@ -112,6 +114,34 @@ export function getGoogleRankClient() {
 }
 
 /**
+ * Assistant configuration is independent from the resume/ranking provider, so
+ * the chat keeps working with a Google key even when AI_PROVIDER=anthropic.
+ */
+export function isAssistantConfigured() {
+  return Boolean(config.googleApiKey && config.googleApiKey.trim());
+}
+
+/**
+ * Returns a Google GenAI client for the application assistant.
+ */
+export function getGoogleAssistantClient() {
+  if (!config.googleApiKey) {
+    throw new AiError("AI_UNAVAILABLE", "Google API key is not configured");
+  }
+  if (!assistantGoogleClient) {
+    assistantGoogleClient = new GoogleGenAI({
+      apiKey: config.googleApiKey,
+      httpOptions: {
+        apiVersion: "v1beta",
+        timeout: ASSISTANT_TIMEOUT_MS,
+        retryOptions: { attempts: 2 },
+      },
+    });
+  }
+  return assistantGoogleClient;
+}
+
+/**
  * Categorizes an AI exception into a normalized status code.
  *
  * @param {Error|any} err
@@ -173,9 +203,11 @@ export function classifyAiError(err) {
 export default {
   AiError,
   isAiConfigured,
+  isAssistantConfigured,
   getAnthropicResumeClient,
   getGoogleResumeClient,
   getAnthropicRankClient,
   getGoogleRankClient,
+  getGoogleAssistantClient,
   classifyAiError,
 };
