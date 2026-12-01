@@ -57,7 +57,7 @@ export function StatusBreakdown({
             Appears after your first application.
           </p>
         ) : (
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <div
               className="relative h-[148px] w-[148px] shrink-0 rounded-full"
               style={{
@@ -76,7 +76,7 @@ export function StatusBreakdown({
               </div>
             </div>
 
-            <ul className="w-full list-none space-y-1 p-0">
+            <ul className="w-full min-w-[100px] flex-1 list-none space-y-1 p-0">
               {items.map((item) => (
                 <li key={item.status}>
                   <Link

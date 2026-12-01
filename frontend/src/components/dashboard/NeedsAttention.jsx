@@ -157,17 +157,20 @@ export function NeedsAttention({
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/applications/${item.applicationId}/replies`}
-                      className="truncate text-[14px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-[4px]"
+                      title={`${item.companyName} — ${
+                        REPLY_LABELS[item.type] || item.type
+                      }`}
+                      className="block truncate text-[14px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 rounded-[4px]"
                     >
                       {item.companyName}
+                      <span className="font-normal text-[13px] text-ink-soft">
+                        {" "}
+                        — {REPLY_LABELS[item.type] || item.type}
+                      </span>
                     </Link>
-                    <span className="text-[13px] text-ink-soft">
-                      {" "}
-                      — {REPLY_LABELS[item.type] || item.type}
-                    </span>
-                    <span className="mt-0.5 block truncate text-[12px] text-ink-soft">
+                    <p className="mt-0.5 truncate text-[12px] text-ink-soft">
                       {item.role}
-                    </span>
+                    </p>
                   </div>
 
                   <span

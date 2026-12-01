@@ -150,7 +150,7 @@ export function DeadlineRuler({ deadlines = [], className = "" }) {
         <div
           role="radiogroup"
           aria-label="Choose a day to see its deadlines"
-          className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2 scrollbar-none md:grid md:grid-cols-[repeat(14,minmax(0,1fr))] md:gap-1.5 md:overflow-visible"
+          className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2 scrollbar-none md:grid md:grid-cols-[repeat(14,minmax(40px,1fr))] md:gap-1.5"
         >
           {days.map((day, index) => {
             const isSelected = day.key === selectedKey;

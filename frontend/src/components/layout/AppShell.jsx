@@ -3,7 +3,7 @@
  * Desktop: fixed text-only sidebar with the primary action and profile.
  * Mobile: the existing top bar and bottom navigation.
  */
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { TopBar } from "./TopBar.jsx";
 import { Sidebar } from "./Sidebar.jsx";
@@ -24,7 +24,15 @@ const AssistantPanel = lazy(() =>
 
 function AssistantPanelHost() {
   const { isOpen } = useAssistant();
-  if (!isOpen) return null;
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) setLoaded(true);
+  }, [isOpen]);
+
+  // Keep the sheet mounted after the first open so its closing animation can
+  // finish instead of disappearing on the same frame.
+  if (!loaded) return null;
 
   return (
     <Suspense fallback={null}>

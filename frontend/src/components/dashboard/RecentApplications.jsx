@@ -40,13 +40,13 @@ export function RecentApplications({ className = "" }) {
       aria-label="Recent applications"
     >
       <div className="relative z-10 flex flex-col h-full">
-        <div className="flex items-center justify-between pb-3 mb-2 border-b border-rule/60">
-        <h2 className="text-[20px] sm:text-[22px] leading-[26px] sm:leading-[28px] font-bold text-ink">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-rule/60 pb-3">
+        <h2 className="min-w-0 text-[20px] leading-[26px] font-bold text-ink sm:text-[22px] sm:leading-[28px]">
           Recent applications
         </h2>
         <Link
           to="/applications"
-          className="text-[14px] leading-[20px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-ink rounded-[4px]"
+          className="ml-auto shrink-0 rounded-[4px] text-[14px] leading-[20px] font-semibold text-ink hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
         >
           View all
         </Link>
@@ -96,15 +96,16 @@ export function RecentApplications({ className = "" }) {
             <li key={app._id}>
               <Link
                 to={`/applications/${app._id}`}
-                className="flex items-center justify-between gap-4 py-3 px-2 -mx-2 rounded-[8px] hover:bg-sunken/40 transition-colors group focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
+                title={`${app.companyName} — ${app.role}`}
+                className="group flex min-w-0 items-center justify-between gap-4 rounded-[8px] px-2 py-3 -mx-2 transition-colors hover:bg-sunken/40 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
               >
                 <div className="min-w-0 flex-1">
-                  <span className="truncate text-[14px] font-semibold text-ink group-hover:underline">
+                  <p className="truncate text-[14px] font-semibold leading-[20px] text-ink group-hover:underline">
                     {app.companyName}
-                  </span>
-                  <span className="truncate text-[13px] text-ink-soft">
-                    {" "}— {app.role}
-                  </span>
+                  </p>
+                  <p className="mt-0.5 truncate text-[13px] leading-[18px] text-ink-soft">
+                    {app.role}
+                  </p>
                 </div>
                 <span
                   className={cn(

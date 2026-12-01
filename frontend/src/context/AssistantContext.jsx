@@ -54,8 +54,32 @@ export function AssistantProvider({ children }) {
       Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
   };
 
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
+  const openerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const open = useCallback(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    openerRef.current =
+      document.activeElement &&
+      typeof document.activeElement.focus === "function"
+        ? document.activeElement
+        : null;
+    setIsOpen(true);
+  }, []);
+
+  const close = useCallback(() => {
+    setIsOpen(false);
+    const opener = openerRef.current;
+    if (!opener) return;
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      if (document.contains(opener)) opener.focus({ preventScroll: true });
+    }, 250);
+  }, []);
 
   const sendMessage = useCallback(
     async (rawText) => {
