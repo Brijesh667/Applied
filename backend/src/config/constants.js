@@ -87,7 +87,11 @@ export const ASSISTANT_TIMEOUT_MS = 45000;
 export const ASSISTANT_MAX_INPUT_CHARS = 20000;
 export const ASSISTANT_MAX_OUTPUT_TOKENS = 1400;
 export const ASSISTANT_MAX_TOOL_ROUNDS = 3;
-export const ASSISTANT_RATE_LIMIT_PER_10_MIN = 30;
+export const ASSISTANT_RATE_LIMIT_PER_MINUTE = 5;
+export const ASSISTANT_RATE_LIMIT_PER_HOUR = 20;
+export const ASSISTANT_RATE_LIMIT_PER_DAY = 60;
+export const ASSISTANT_SCOPE_REFUSAL =
+  "I can only help with your applications, replies and deadlines in Applied. Paste a job post or ask about an application.";
 export const ASSISTANT_CONTEXT_TTL_MS = 30 * 60 * 1000;
 export const ASSISTANT_MAX_RESULTS = 8;
 export const ASSISTANT_MAX_TOOL_CALLS_PER_ROUND = 8;

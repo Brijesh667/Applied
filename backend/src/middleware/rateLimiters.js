@@ -4,7 +4,9 @@ import {
   RESUME_REPARSE_LIMIT_PER_HOUR,
   JOB_SEARCH_LIMIT_PER_HOUR,
   JOB_TRACK_LIMIT_PER_HOUR,
-  ASSISTANT_RATE_LIMIT_PER_10_MIN,
+  ASSISTANT_RATE_LIMIT_PER_MINUTE,
+  ASSISTANT_RATE_LIMIT_PER_HOUR,
+  ASSISTANT_RATE_LIMIT_PER_DAY,
 } from "../config/constants.js";
 
 export const authLimiter = rateLimit({
@@ -51,12 +53,38 @@ export const jobTrackLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-export const assistantLimiter = rateLimit({
-  windowMs: 10 * 60 * 1000,
-  max: ASSISTANT_RATE_LIMIT_PER_10_MIN,
-  keyGenerator: (req) => String(req.session?.userId || "anonymous"),
+const assistantKey = (req) => String(req.session?.userId || "anonymous");
+
+export const assistantMinuteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: ASSISTANT_RATE_LIMIT_PER_MINUTE,
+  keyGenerator: assistantKey,
   message: {
-    message: "Too many assistant messages. Take a short break and try again.",
+    message:
+      "You are sending assistant messages too quickly. Wait a moment and try again.",
+  },
+  standardHeaders: false,
+  legacyHeaders: false,
+});
+
+export const assistantHourlyLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: ASSISTANT_RATE_LIMIT_PER_HOUR,
+  keyGenerator: assistantKey,
+  message: {
+    message: "Too many assistant messages this hour. Try again later.",
+  },
+  standardHeaders: false,
+  legacyHeaders: false,
+});
+
+export const assistantDailyLimiter = rateLimit({
+  windowMs: 24 * 60 * 60 * 1000,
+  max: ASSISTANT_RATE_LIMIT_PER_DAY,
+  keyGenerator: assistantKey,
+  message: {
+    message:
+      `You have reached the daily assistant limit of ${ASSISTANT_RATE_LIMIT_PER_DAY} messages. Try again tomorrow.`,
   },
   standardHeaders: true,
   legacyHeaders: false,
@@ -82,6 +110,8 @@ export default {
   resumeReparseLimiter,
   jobSearchLimiter,
   jobTrackLimiter,
-  assistantLimiter,
+  assistantMinuteLimiter,
+  assistantHourlyLimiter,
+  assistantDailyLimiter,
   apiLimiter,
 };

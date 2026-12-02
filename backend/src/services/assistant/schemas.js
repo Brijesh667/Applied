@@ -253,11 +253,6 @@ export const toolDeclarations = [
     getOverviewArgs,
   ),
   declaration(
-    "get_resume_profile",
-    "Read the user's resume skills, role titles, experience and location preference. Never returns the full resume text.",
-    getResumeProfileArgs,
-  ),
-  declaration(
     "update_application",
     "Change fields on an existing application. Resolve the application by id, or by company/role, then update only the fields the user asked for.",
     updateApplicationArgs,

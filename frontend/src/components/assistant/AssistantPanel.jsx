@@ -88,10 +88,10 @@ const PROMPTS = {
     "Which applications have no reply?",
   ],
   resumes: [
-    "What's on my resume?",
-    "What skills stand out?",
     "What's due this week?",
     "Show my offers.",
+    "Which applications have no reply?",
+    "Where did I apply most?",
   ],
 };
 

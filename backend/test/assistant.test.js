@@ -14,6 +14,44 @@ import {
 } from "../src/services/assistant/schemas.js";
 import { executeTool } from "../src/services/assistant/tools.js";
 import { buildSystemPrompt, buildUserContent } from "../src/services/assistant/prompt.js";
+import { getScopeRejection } from "../src/services/assistant/scope.js";
+import { ASSISTANT_SCOPE_REFUSAL } from "../src/config/constants.js";
+
+test("assistant scope: blocks casual, coding and resume requests", () => {
+  assert.equal(getScopeRejection({ message: "Hey" }), ASSISTANT_SCOPE_REFUSAL);
+  assert.equal(
+    getScopeRejection({ message: "How are you?" }),
+    ASSISTANT_SCOPE_REFUSAL,
+  );
+  assert.equal(
+    getScopeRejection({ message: "Solve this coding problem for me" }),
+    ASSISTANT_SCOPE_REFUSAL,
+  );
+  assert.equal(
+    getScopeRejection({ message: "What is on my resume?" }),
+    ASSISTANT_SCOPE_REFUSAL,
+  );
+
+  assert.equal(
+    getScopeRejection({ message: "What is due this week?" }),
+    null,
+  );
+  assert.equal(getScopeRejection({ message: "Show my offers." }), null);
+  assert.equal(
+    getScopeRejection({
+      message:
+        "Senior Frontend Engineer at Acme, Bengaluru. Apply by 8 Dec. Responsibilities: React and TypeScript.",
+    }),
+    null,
+  );
+  assert.equal(
+    getScopeRejection({
+      message: "Acme",
+      memory: { draft: { companyName: "Acme" } },
+    }),
+    null,
+  );
+});
 
 test("assistant validator: accepts a long pasted post and trims it", () => {
   const parsed = assistantMessageSchema.safeParse({
@@ -55,7 +93,7 @@ test("assistant memory: stores only the compact context and expires it", () => {
   assert.equal(session.assistant, undefined);
 });
 
-test("assistant tools: all eight declarations are exposed", () => {
+test("assistant tools: all seven application declarations are exposed", () => {
   assert.deepEqual(
     toolDeclarations.map((tool) => tool.name).sort(),
     [
@@ -64,7 +102,6 @@ test("assistant tools: all eight declarations are exposed", () => {
       "find_applications",
       "get_application",
       "get_overview",
-      "get_resume_profile",
       "save_application",
       "update_application",
     ],
@@ -79,6 +116,8 @@ test("assistant prompt: includes the current message context and no history", ()
   assert.match(prompt, /save_application/);
   assert.match(prompt, /Never invent/);
   assert.match(prompt, /APPLY BY/);
+  assert.match(prompt, /SCOPE/);
+  assert.match(prompt, /cover letters/);
 
   const content = buildUserContent({
     message: "Digital Ipsum internship",

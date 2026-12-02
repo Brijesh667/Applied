@@ -5,6 +5,7 @@ import {
   ASSISTANT_MAX_OUTPUT_TOKENS,
   ASSISTANT_MAX_TOOL_CALLS_PER_ROUND,
   ASSISTANT_MAX_TOOL_ROUNDS,
+  ASSISTANT_SCOPE_REFUSAL,
 } from "../../config/constants.js";
 import { executeTool } from "./tools.js";
 import { toolDeclarations } from "./schemas.js";
@@ -72,6 +73,7 @@ export async function runAssistant({
     },
   ];
   const actions = [];
+  let usedTools = 0;
 
   try {
     for (let round = 0; round < ASSISTANT_MAX_TOOL_ROUNDS; round += 1) {
@@ -95,6 +97,9 @@ export async function runAssistant({
       );
 
       if (calls.length === 0) {
+        if (usedTools === 0) {
+          return { reply: ASSISTANT_SCOPE_REFUSAL, actions: [] };
+        }
         const reply = cleanReply(response.text) || fallbackReply(actions);
         return { reply, actions };
       }
@@ -112,6 +117,7 @@ export async function runAssistant({
       const functionResponses = [];
       for (let index = 0; index < calls.length; index += 1) {
         const call = calls[index];
+        usedTools += 1;
         const result = await executeTool(call.name, call.args || {}, {
           userId,
           userName,
@@ -141,6 +147,10 @@ export async function runAssistant({
       return { reply: fallbackReply(actions), actions };
     }
     throw error;
+  }
+
+  if (usedTools === 0) {
+    return { reply: ASSISTANT_SCOPE_REFUSAL, actions: [] };
   }
 
   return {

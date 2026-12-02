@@ -4,6 +4,7 @@ import {
   isAssistantConfigured,
 } from "../services/ai/clients.js";
 import { runAssistant } from "../services/assistant/assistant.js";
+import { getScopeRejection } from "../services/assistant/scope.js";
 import {
   clearAssistantMemory,
   readAssistantMemory,
@@ -28,6 +29,11 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
 
   const { message, context } = req.body;
   const memory = readAssistantMemory(req.session);
+  const scopeReply = getScopeRejection({ message, memory });
+
+  if (scopeReply) {
+    return res.status(200).json({ reply: scopeReply, actions: [] });
+  }
 
   try {
     const result = await runAssistant({
