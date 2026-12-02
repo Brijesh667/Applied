@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
+import { AssistantIcon } from "./AssistantIcon.jsx";
 import { Button } from "../ui/Button.jsx";
 import { useAssistant } from "../../context/AssistantContext.jsx";
 
@@ -16,7 +16,7 @@ export function AssistantLauncher() {
       onClick={open}
       size="md"
     >
-      <Sparkles aria-hidden="true" className="size-4" />
+      <AssistantIcon className="size-4" />
       Ask Applied
     </Button>
   );

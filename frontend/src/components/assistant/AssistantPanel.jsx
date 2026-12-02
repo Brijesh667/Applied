@@ -3,21 +3,15 @@ import { Link, useLocation } from "react-router-dom";
 import {
   AlertCircle,
   ArrowRight,
-  CalendarClock,
-  ChartPie,
   CheckCircle2,
   ClipboardPaste,
-  FileText,
-  IndianRupee,
   Info,
-  Mail,
   MessageSquarePlus,
   PencilLine,
   Plus,
-  Sparkles,
-  Trophy,
   X,
 } from "lucide-react";
+import { AssistantIcon } from "./AssistantIcon.jsx";
 import {
   Sheet,
   SheetClose,
@@ -69,46 +63,36 @@ const ACTION_META = {
 };
 
 const PROMPTS = {
-  dashboard: {
-    items: [
-      { text: "What's due this week?", icon: CalendarClock },
-      { text: "Show my offers.", icon: Trophy },
-      { text: "Where did I apply most?", icon: ChartPie },
-      { text: "Which applications have no reply?", icon: Mail },
-    ],
-  },
-  applications: {
-    items: [
-      { text: "What's due this week?", icon: CalendarClock },
-      { text: "Which applications have no reply?", icon: Mail },
-      { text: "Show my offers.", icon: Trophy },
-      { text: "Where did I apply most?", icon: ChartPie },
-    ],
-  },
-  application: {
-    items: [
-      { text: "Summarize this application.", icon: FileText },
-      { text: "When is the next reply due?", icon: CalendarClock },
-      { text: "Has this company replied?", icon: Mail },
-      { text: "What's the pay and duration?", icon: IndianRupee },
-    ],
-  },
-  jobs: {
-    items: [
-      { text: "What's due this week?", icon: CalendarClock },
-      { text: "Show my offers.", icon: Trophy },
-      { text: "Where did I apply most?", icon: ChartPie },
-      { text: "Which applications have no reply?", icon: Mail },
-    ],
-  },
-  resumes: {
-    items: [
-      { text: "What's on my resume?", icon: FileText },
-      { text: "What skills stand out?", icon: Sparkles },
-      { text: "What's due this week?", icon: CalendarClock },
-      { text: "Show my offers.", icon: Trophy },
-    ],
-  },
+  dashboard: [
+    "What's due this week?",
+    "Show my offers.",
+    "Where did I apply most?",
+    "Which applications have no reply?",
+  ],
+  applications: [
+    "What's due this week?",
+    "Which applications have no reply?",
+    "Show my offers.",
+    "Where did I apply most?",
+  ],
+  application: [
+    "Summarize this application.",
+    "When is the next reply due?",
+    "Has this company replied?",
+    "What's the pay and duration?",
+  ],
+  jobs: [
+    "What's due this week?",
+    "Show my offers.",
+    "Where did I apply most?",
+    "Which applications have no reply?",
+  ],
+  resumes: [
+    "What's on my resume?",
+    "What skills stand out?",
+    "What's due this week?",
+    "Show my offers.",
+  ],
 };
 
 const ASSISTANT_DICTIONARY = [
@@ -184,7 +168,7 @@ function AssistantMark({ className = "" }) {
       aria-hidden="true"
       className={`flex size-7 shrink-0 items-center justify-center rounded-[9px] border border-primary-tint/40 bg-primary-soft text-primary ${className}`}
     >
-      <Sparkles className="size-3.5" />
+      <AssistantIcon className="size-3.5" />
     </span>
   );
 }
@@ -322,29 +306,22 @@ function WelcomePrompts({ available, isSending, onPaste, onAsk, page }) {
     <div className="flex min-h-full flex-col justify-center px-4 py-8">
       <Empty className="border-0 p-0">
         <EmptyHeader className="max-w-none gap-0">
-          <div className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute -inset-2 rounded-[22px] border border-primary-tint/25"
-            />
-            <EmptyMedia
-              variant="icon"
-              className="relative mb-0 size-14 rounded-[18px] border border-primary-tint/40 bg-primary-soft text-primary"
-            >
-              <Sparkles className="size-6" />
-            </EmptyMedia>
-          </div>
+          <EmptyMedia
+            variant="icon"
+            className="mb-0 size-14 rounded-[18px] border border-primary-tint/40 bg-primary-soft text-primary"
+          >
+            <AssistantIcon className="size-7" />
+          </EmptyMedia>
           <EmptyTitle className="mt-5 max-w-[17ch] text-[21px] font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
             {available
-              ? "Start with a job post or a question."
+              ? "Ask about your applications."
               : "The assistant is offline."}
           </EmptyTitle>
-          {available ? null : (
-            <EmptyDescription className="mt-2 max-w-[34ch] text-[13px] leading-[1.55] text-ink-soft">
-              It needs a Google API key on the server. Everything else in
-              Applied keeps working.
-            </EmptyDescription>
-          )}
+          <EmptyDescription className="mt-2 max-w-[34ch] text-[13px] leading-[1.55] text-ink-soft">
+            {available
+              ? "Paste a job post to save it, or ask about deadlines, replies and offers."
+              : "It needs a Google API key on the server. Everything else in Applied keeps working."}
+          </EmptyDescription>
         </EmptyHeader>
 
         {available ? (
@@ -364,23 +341,17 @@ function WelcomePrompts({ available, isSending, onPaste, onAsk, page }) {
               </span>
             </Button>
 
-            <div className="mt-3 grid w-full grid-cols-2 gap-2">
-              {page.items.map(({ text, icon: Icon }) => (
-                <Button
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              {page.slice(0, 2).map((text) => (
+                <button
                   key={text}
                   type="button"
-                  variant="outline"
                   disabled={isSending}
                   onClick={() => onAsk(text)}
-                  className="group h-auto min-h-[68px] flex-col items-start justify-start gap-2 whitespace-normal rounded-[12px] border-rule bg-surface px-3 py-2.5 text-left hover:border-primary/40 hover:bg-primary-soft/30 dark:bg-surface dark:hover:bg-primary-soft/30"
+                  className="text-[12px] font-medium text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-primary focus:outline-none focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50"
                 >
-                  <span className="flex size-6 items-center justify-center rounded-[7px] bg-primary-soft text-primary">
-                    <Icon className="size-3.5" />
-                  </span>
-                  <span className="text-[12px] font-medium leading-[1.35] text-ink">
-                    {text}
-                  </span>
-                </Button>
+                  {text}
+                </button>
               ))}
             </div>
           </EmptyContent>
@@ -446,7 +417,7 @@ export function AssistantPanel() {
                 aria-hidden="true"
                 className="flex size-9 shrink-0 items-center justify-center rounded-[11px] border border-primary-tint/40 bg-primary text-on-primary shadow-[0_8px_20px_-10px_rgb(var(--glow-rgb)/0.8)]"
               >
-                <Sparkles className="size-4" />
+                <AssistantIcon className="size-[18px]" />
               </span>
 
               <SheetTitle className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.01em] text-ink sm:text-[16px]">

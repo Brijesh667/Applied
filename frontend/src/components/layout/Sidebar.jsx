@@ -11,8 +11,8 @@ import {
   LayoutDashboard,
   Plus,
   Search,
-  Sparkles,
 } from "lucide-react";
+import { AssistantIcon } from "../assistant/AssistantIcon.jsx";
 import { Button } from "../ui/Button.jsx";
 import { UserMenu } from "./UserMenu.jsx";
 import {
@@ -148,7 +148,7 @@ function SidebarContent() {
               : "mx-auto flex size-10 justify-center p-0",
           )}
         >
-          <Sparkles className="size-4" aria-hidden="true" />
+          <AssistantIcon className="size-4" />
           {open ? "Ask Applied" : null}
         </Button>
       </div>
