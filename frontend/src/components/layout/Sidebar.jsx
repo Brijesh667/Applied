@@ -1,10 +1,18 @@
 /**
  * Sidebar
- * Desktop rail built from the StashUI sidebar primitive. It starts as a
- * compact text rail and widens on hover to reveal the route names.
+ * Desktop rail built from the StashUI sidebar component. The order follows
+ * the reference: wordmark, Add application, routes, Ask Applied, profile.
  */
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  BriefcaseBusiness,
+  FileText,
+  LayoutDashboard,
+  Plus,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "../ui/Button.jsx";
 import { UserMenu } from "./UserMenu.jsx";
 import {
@@ -19,44 +27,43 @@ import { cn } from "../../lib/cn.js";
 import { APP_NAME } from "../../lib/brand.js";
 
 const links = [
-  { to: "/dashboard", label: "Dashboard", token: "D", end: true },
-  { to: "/applications", label: "Applications", token: "A", end: false },
-  { to: "/jobs", label: "Jobs", token: "J", end: false },
-  { to: "/resumes", label: "Resumes", token: "R", end: false },
+  {
+    to: "/dashboard",
+    label: "Dashboard",
+    Icon: LayoutDashboard,
+  },
+  {
+    to: "/applications",
+    label: "Applications",
+    Icon: BriefcaseBusiness,
+  },
+  {
+    to: "/jobs",
+    label: "Jobs",
+    Icon: Search,
+  },
+  {
+    to: "/resumes",
+    label: "Resumes",
+    Icon: FileText,
+  },
 ];
-
-function NavToken({ letter, active }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex size-8 items-center justify-center rounded-[9px] border text-[11px] font-semibold",
-        active
-          ? "border-primary bg-primary text-on-primary"
-          : "border-rule bg-surface text-ink-soft",
-      )}
-    >
-      {letter}
-    </span>
-  );
-}
 
 function SidebarContent() {
   const { open } = useSidebar();
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const { open: openAssistant } = useAssistant();
-
-  const isApplicationsActive = pathname.startsWith("/applications");
-  const isJobsActive = pathname.startsWith("/jobs");
-  const isResumesActive = pathname.startsWith("/resumes");
-  const isDashboardActive = pathname === "/dashboard" || pathname === "/";
+  const navigate = useNavigate();
 
   const activeByHref = {
-    "/dashboard": isDashboardActive,
-    "/applications": isApplicationsActive,
-    "/jobs": isJobsActive,
-    "/resumes": isResumesActive,
+    "/dashboard": pathname === "/dashboard" || pathname === "/",
+    "/applications": pathname.startsWith("/applications"),
+    "/jobs": pathname.startsWith("/jobs"),
+    "/resumes": pathname.startsWith("/resumes"),
   };
+
+  const addApplication = () => navigate("/applications/new");
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -81,102 +88,97 @@ function SidebarContent() {
         )}
       </Link>
 
-      <nav aria-label="Main" className="mt-9 flex flex-col gap-1">
-        {links.map((link) => (
-          <SidebarLink
-            key={link.to}
-            link={{
-              href: link.to,
-              label: link.label,
-              active: activeByHref[link.to],
-              icon: (
-                <NavToken
-                  letter={link.token}
-                  active={activeByHref[link.to]}
-                />
-              ),
-            }}
-          />
-        ))}
+      <div className={cn("mt-6", open ? "" : "flex justify-center")}>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={addApplication}
+          aria-label="Add application"
+          title="Add application"
+          className={cn(
+            "h-10 gap-1.5 text-[13px] font-medium",
+            open ? "w-full justify-center" : "size-10 p-0",
+          )}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {open ? "Add application" : null}
+        </Button>
+      </div>
+
+      <nav aria-label="Main" className="mt-5 flex flex-col gap-1">
+        {links.map(({ to, label, Icon }) => {
+          const isActive = activeByHref[to];
+          return (
+            <SidebarLink
+              key={to}
+              className={cn(
+                isActive &&
+                  "border-l-2 border-primary bg-surface/70 pl-1",
+              )}
+              link={{
+                href: to,
+                label,
+                active: isActive,
+                icon: (
+                  <Icon
+                    aria-hidden="true"
+                    className={cn(
+                      "size-[18px] shrink-0",
+                      isActive ? "text-primary" : "text-ink-soft",
+                    )}
+                  />
+                ),
+              }}
+            />
+          );
+        })}
       </nav>
 
+      <div className="mt-3 border-t border-rule/70 pt-3">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={openAssistant}
+          aria-label="Ask Applied"
+          title="Ask Applied"
+          className={cn(
+            "h-10 gap-2.5 text-[14px] font-medium text-ink-soft hover:text-ink",
+            open
+              ? "w-full justify-start px-2"
+              : "mx-auto flex size-10 justify-center p-0",
+          )}
+        >
+          <Sparkles className="size-4" aria-hidden="true" />
+          {open ? "Ask Applied" : null}
+        </Button>
+      </div>
+
       <div className="mt-auto flex flex-col gap-2 pt-6">
-        {open ? (
-          <>
-            <Button
-              className="h-10 w-full text-[14px] font-medium"
-              onClick={openAssistant}
-              variant="secondary"
-            >
-              Ask Applied
-            </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={toggleTheme}
+          aria-label={
+            theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+          }
+          title={
+            theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+          }
+          className={cn(
+            "h-9 text-[12px] font-medium text-ink-soft hover:text-ink",
+            open ? "w-full justify-start px-3" : "mx-auto w-10 justify-center px-0",
+          )}
+        >
+          {theme === "dark" ? "Light" : "Dark"}
+        </Button>
 
-            <Link to="/applications/new" className="block">
-              <Button className="h-11 w-full text-[15px] font-semibold">
-                Add application
-              </Button>
-            </Link>
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "dark"
-                  ? "Switch to light theme"
-                  : "Switch to dark theme"
-              }
-              className="h-9 w-full justify-start px-3 text-[12px] font-medium text-ink-soft hover:text-ink"
-            >
-              {theme === "dark" ? "Light" : "Dark"}
-            </Button>
-
-            <UserMenu variant="sidebar" menuSide="top" />
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={openAssistant}
-              aria-label="Ask Applied"
-              title="Ask Applied"
-              className="flex h-10 w-full items-center justify-center rounded-[9px] border border-rule bg-surface text-[10px] font-medium text-ink transition-colors hover:bg-sunken focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-            >
-              Ask
-            </button>
-
-            <Link
-              to="/applications/new"
-              aria-label="Add application"
-              title="Add application"
-              className="flex h-10 w-full items-center justify-center rounded-[9px] bg-primary text-[10px] font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-            >
-              Add
-            </Link>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "dark"
-                  ? "Switch to light theme"
-                  : "Switch to dark theme"
-              }
-              title={
-                theme === "dark"
-                  ? "Switch to light theme"
-                  : "Switch to dark theme"
-              }
-              className="flex h-9 w-full items-center justify-center rounded-[9px] text-[10px] font-medium text-ink-soft transition-colors hover:bg-surface hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-            >
-              {theme === "dark" ? "Light" : "Dark"}
-            </button>
-
-            <div className="flex justify-center">
-              <UserMenu variant="compact" menuSide="top" />
-            </div>
-          </>
-        )}
+        <div className={open ? "" : "flex justify-center"}>
+          <UserMenu
+            variant={open ? "sidebar" : "compact"}
+            menuSide="top"
+          />
+        </div>
       </div>
     </div>
   );
