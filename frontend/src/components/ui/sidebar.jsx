@@ -54,7 +54,8 @@ export const DesktopSidebar = ({
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <motion.aside
+      aria-label="Sidebar"
       className={cn(
         "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-rule bg-paper px-3 py-4 lg:flex",
         className,
@@ -74,7 +75,7 @@ export const DesktopSidebar = ({
       {...props}
     >
       {children}
-    </motion.div>
+    </motion.aside>
   );
 };
 
