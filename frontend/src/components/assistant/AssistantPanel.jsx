@@ -4,7 +4,6 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  ClipboardPaste,
   Info,
   MessageSquarePlus,
   PencilLine,
@@ -38,6 +37,7 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip.jsx";
 import { useAssistant } from "../../context/AssistantContext.jsx";
+import { cn } from "../../lib/cn.js";
 
 const ACTION_META = {
   application_created: {
@@ -301,7 +301,7 @@ function TypingRow() {
   );
 }
 
-function WelcomePrompts({ available, isSending, onPaste, onAsk, page }) {
+function WelcomePrompts({ available, isSending, onAsk, page }) {
   return (
     <div className="flex min-h-full flex-col justify-center px-4 py-8">
       <Empty className="border-0 p-0">
@@ -319,36 +319,24 @@ function WelcomePrompts({ available, isSending, onPaste, onAsk, page }) {
           </EmptyTitle>
           <EmptyDescription className="mt-2 max-w-[34ch] text-[13px] leading-[1.55] text-ink-soft">
             {available
-              ? "Paste a job post to save it, or ask about deadlines, replies and offers."
+              ? "Pick a quick question, or paste a job post below."
               : "It needs a Google API key on the server. Everything else in Applied keeps working."}
           </EmptyDescription>
         </EmptyHeader>
 
         {available ? (
           <EmptyContent className="mt-6 max-w-none gap-0">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isSending}
-              onClick={onPaste}
-              className="group h-auto w-full items-center justify-start gap-3 whitespace-normal rounded-[14px] border-primary-tint/50 bg-primary-soft/50 p-3 text-left hover:border-primary/50 hover:bg-primary-soft active:translate-y-px dark:bg-primary-soft/50 dark:hover:bg-primary-soft"
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-primary text-on-primary">
-                <ClipboardPaste className="size-4" />
-              </span>
-              <span className="text-[13px] font-semibold leading-[1.3] text-ink">
-                Paste a job post
-              </span>
-            </Button>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-              {page.slice(0, 2).map((text) => (
+            <div className="w-full overflow-hidden rounded-[14px] border border-rule bg-surface">
+              {page.slice(0, 4).map((text, index) => (
                 <button
                   key={text}
                   type="button"
                   disabled={isSending}
                   onClick={() => onAsk(text)}
-                  className="text-[12px] font-medium text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-primary focus:outline-none focus-visible:rounded-[4px] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50"
+                  className={cn(
+                    "flex min-h-[44px] w-full items-center px-4 py-3 text-left text-[13px] font-medium leading-[1.4] text-ink transition-colors hover:bg-primary-soft/35 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px] disabled:opacity-50",
+                    index > 0 && "border-t border-rule/60",
+                  )}
                 >
                   {text}
                 </button>
@@ -394,10 +382,6 @@ export function AssistantPanel() {
       element.scrollTop = element.scrollHeight;
     }
   }, [messages, isSending]);
-
-  const focusComposer = () => {
-    predictiveRef.current?.focus();
-  };
 
   return (
     <Sheet
@@ -481,7 +465,6 @@ export function AssistantPanel() {
               <WelcomePrompts
                 available={available}
                 isSending={isSending}
-                onPaste={focusComposer}
                 onAsk={(text) => {
                   if (
                     window.matchMedia("(hover: hover) and (pointer: fine)")
