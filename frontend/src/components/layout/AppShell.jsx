@@ -47,14 +47,14 @@ export function AppShell() {
 
   return (
     <AssistantProvider>
-      <div className="min-h-dvh bg-paper text-ink antialiased">
+      <div className="flex min-h-dvh bg-paper text-ink antialiased">
         <a
           href="#main"
           onClick={() => {
             const el = document.getElementById("main");
             if (el) el.focus();
           }}
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-ink focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-paper focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:select-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-ink focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus:select-none"
         >
           Skip to content
         </a>
@@ -62,7 +62,7 @@ export function AppShell() {
         <RouteEffects />
         <Sidebar />
 
-        <div className="flex min-h-dvh flex-col lg:pl-[264px]">
+        <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
           <div className="lg:hidden">
             <TopBar />
           </div>
@@ -70,7 +70,7 @@ export function AppShell() {
           <main
             id="main"
             tabIndex={-1}
-            className="page-viewport flex-1 overflow-x-clip pb-[calc(4.5rem+env(safe-area-inset-bottom))] focus:outline-none md:pb-0"
+            className="page-viewport flex-1 overflow-x-clip pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0"
           >
             <div key={location.pathname} className="page-enter">
               <Outlet />

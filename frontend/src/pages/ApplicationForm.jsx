@@ -249,7 +249,12 @@ export default function ApplicationForm() {
   if (isEdit && isLoadingApp) {
     return (
       <PageContainer>
-        <BackLink to="/applications">Back to applications</BackLink>
+        <BackLink
+          to="/applications"
+          className="hidden lg:inline-flex"
+        >
+          Back to applications
+        </BackLink>
         <PageHeader title="Edit application" />
         <div className="max-w-[720px] mx-auto rounded-[12px] bg-surface border border-rule p-6 sm:p-8 space-y-6">
           <Skeleton className="h-6 w-32 rounded-[4px]" />
@@ -274,7 +279,12 @@ export default function ApplicationForm() {
     const isNotFound = loadError?.status === 404 || loadError?.status === 400;
     return (
       <PageContainer>
-        <BackLink to="/applications">Back to applications</BackLink>
+        <BackLink
+          to="/applications"
+          className="hidden lg:inline-flex"
+        >
+          Back to applications
+        </BackLink>
         <div className="max-w-[720px] mx-auto mt-6">
           {isNotFound ? (
             <ErrorState
@@ -305,16 +315,18 @@ export default function ApplicationForm() {
 
   return (
     <PageContainer>
-      {/* BackLink with dirty interception */}
-      <div className="mb-2">
-        <button
-          type="button"
-          onClick={() => handleSafeNavigate(backLinkTarget)}
-          className="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-ink-soft hover:text-ink transition-colors mb-4 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 rounded-[6px] select-none cursor-pointer"
-        >
-          &larr; {backLinkLabel}
-        </button>
-      </div>
+      {/* Edit keeps a desktop back link; Add relies on the app navigation. */}
+      {isEdit ? (
+        <div className="mb-2 hidden lg:block">
+          <button
+            type="button"
+            onClick={() => handleSafeNavigate(backLinkTarget)}
+            className="mb-4 inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] text-[14px] leading-[20px] font-medium text-ink-soft transition-colors select-none hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+          >
+            &larr; {backLinkLabel}
+          </button>
+        </div>
+      ) : null}
 
       <PageHeader
         title={isEdit ? "Edit application" : "Add application"}
