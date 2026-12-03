@@ -35,7 +35,7 @@ This guide details the complete production deployment setup for Applied, includi
 | `ANTHROPIC_API_KEY` | No | `sk-ant-api03-...` | Anthropic API key for Claude resume parsing and job ranking. | [Anthropic Console](https://console.anthropic.com) |
 | `ANTHROPIC_MODEL` | No | `claude-haiku-5-5` | Model ID for Anthropic Claude. | Anthropic Documentation |
 | `GOOGLE_API_KEY` | No | `AIzaSy...` | Google Gemini API key for Gemini resume parsing and job ranking. | [Google AI Studio](https://aistudio.google.com) |
-| `GOOGLE_MODEL` | No | `gemini-2.5-flash` | Model ID for Google Gemini. | Google AI Studio |
+| `GOOGLE_MODEL` | No | `gemini-3.5-flash-lite` | Model ID for Google Gemini resume parsing and job ranking. | Google AI Studio |
 | `OPENCODE_API_KEY` | **Yes (assistant)** | `oc_sk_...` | OpenCode Go API key for the in-app assistant. | OpenCode Console → Personal API keys |
 | `OPENCODE_BASE_URL` | No | `https://opencode.ai/inference/go/openai/v1` | OpenAI-compatible base URL for OpenCode Go. | OpenCode docs |
 | `OPENCODE_MODEL` | No | `deepseek-v4.1-flash` | Tool-capable model for the assistant. | OpenCode Go models |

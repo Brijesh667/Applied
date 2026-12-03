@@ -80,7 +80,7 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 | `ANTHROPIC_API_KEY` | No | `sk-ant-api03-...` | Optional Anthropic API key for AI resume parsing. If omitted while `AI_PROVIDER=anthropic`, server boots with "AI parsing disabled" warning and resumes receive `parseError: "ai_unavailable"`. Never log or return in responses. |
 | `ANTHROPIC_MODEL` | No | `claude-haiku-5-5` | Optional Claude model identifier for resume parsing (default: `claude-haiku-5-5`). |
 | `GOOGLE_API_KEY` | No | `AIzaSy...` | Optional Google API key for Gemini resume parsing. If omitted while `AI_PROVIDER=google`, server boots with "AI parsing disabled" warning and resumes receive `parseError: "ai_unavailable"`. Never log or return in responses. |
-| `GOOGLE_MODEL` | No | `gemini-2.5-flash` | Optional Gemini model identifier for resume parsing (default: `gemini-2.5-flash`). |
+| `GOOGLE_MODEL` | No | `gemini-3.5-flash-lite` | Optional Gemini model identifier for resume parsing and job ranking (default: `gemini-3.5-flash-lite`). |
 | `OPENCODE_API_KEY` | **Yes (assistant)** | `oc_sk_...` | OpenCode Go API key for the in-app assistant. Never log or return in responses. |
 | `OPENCODE_BASE_URL` | No | `https://opencode.ai/inference/go/openai/v1` | OpenAI-compatible OpenCode Go base URL. |
 | `OPENCODE_MODEL` | No | `deepseek-v4.1-flash` | Tool-capable OpenCode Go model for the assistant. |
@@ -111,7 +111,7 @@ The backend supports switchable AI providers for extracting skills, target roles
 - **Anthropic Claude** (default):
   Set `AI_PROVIDER=anthropic`, provide `ANTHROPIC_API_KEY`, and optionally specify `ANTHROPIC_MODEL` (default: `claude-haiku-5-5`).
 - **Google Gemini**:
-  Set `AI_PROVIDER=google`, provide `GOOGLE_API_KEY`, and optionally specify `GOOGLE_MODEL` (default: `gemini-2.5-flash`).
+  Set `AI_PROVIDER=google`, provide `GOOGLE_API_KEY`, and optionally specify `GOOGLE_MODEL` (default: `gemini-3.5-flash-lite`).
 
 If the API key for the active provider is missing, the backend boots normally with an `AI parsing disabled` warning, and resumes are marked with `parseStatus: "failed"` and `parseError: "ai_unavailable"`.
 

@@ -163,7 +163,7 @@ const callGoogle = async (text) => {
   let response;
   try {
     response = await client.models.generateContent({
-      model: config.googleModel || "gemini-2.5-flash",
+      model: config.googleModel || "gemini-3.5-flash-lite",
       contents: `<resume>\n${text}\n</resume>`,
       config: {
         systemInstruction: SYSTEM_PROMPT,

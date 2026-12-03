@@ -26,7 +26,7 @@ const envSchema = z
     ANTHROPIC_API_KEY: z.string().optional(),
     ANTHROPIC_MODEL: z.string().default("claude-haiku-5-5"),
     GOOGLE_API_KEY: z.string().optional(),
-    GOOGLE_MODEL: z.string().default("gemini-2.5-flash"),
+    GOOGLE_MODEL: z.string().default("gemini-3.5-flash-lite"),
     OPENCODE_API_KEY: z.string().optional(),
     OPENCODE_BASE_URL: z
       .string()

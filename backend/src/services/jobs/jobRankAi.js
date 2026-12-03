@@ -213,7 +213,7 @@ async function callGoogleRank(payload) {
   const promptText = JSON.stringify(payload);
 
   const response = await client.models.generateContent({
-    model: config.googleModel || "gemini-2.5-flash",
+    model: config.googleModel || "gemini-3.5-flash-lite",
     contents: `Evaluate and rank these jobs for the candidate:\n${promptText}`,
     config: {
       systemInstruction: SYSTEM_PROMPT,
