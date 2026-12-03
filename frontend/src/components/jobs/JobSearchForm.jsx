@@ -99,7 +99,7 @@ export function JobSearchForm({
   return (
     <div
       className={cn(
-        "rounded-xl bg-surface border border-rule transition-all duration-200",
+        "rounded-xl bg-surface border border-rule transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200",
         isCollapsed ? "p-3 sm:p-3.5" : "p-4 sm:p-6",
         className
       )}

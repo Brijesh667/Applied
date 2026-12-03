@@ -191,7 +191,7 @@ export function ChipEditor({
             }}
             placeholder={chips.length === 0 ? placeholder : "Add another"}
             aria-describedby={describedBy || undefined}
-            className="flex-1 min-w-[120px] h-7 px-1.5 bg-transparent text-[14px] leading-[20px] text-ink placeholder:text-placeholder focus:outline-none disabled:cursor-not-allowed"
+            className="flex-1 min-w-[120px] h-7 px-1.5 bg-transparent text-[14px] leading-[20px] text-ink placeholder:text-placeholder focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed"
           />
         )}
       </div>

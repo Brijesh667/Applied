@@ -189,7 +189,7 @@ export function Sidebar() {
 
   return (
     <SidebarShell open={open} setOpen={setOpen}>
-      <DesktopSidebar>
+      <DesktopSidebar className="relative z-10">
         <SidebarContent />
       </DesktopSidebar>
     </SidebarShell>

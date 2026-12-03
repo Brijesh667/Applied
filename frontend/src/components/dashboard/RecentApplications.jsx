@@ -12,15 +12,13 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { STATUS_LABELS } from "../../lib/constants.js";
 import { Skeleton } from "../ui/Skeleton.jsx";
 import { Button } from "../ui/Button.jsx";
 import { cn } from "../../lib/cn.js";
 
 export function RecentApplications({ className = "" }) {
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
-
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: queryKeys.applications.list({ limit: 5, sort: "latest" }),
     queryFn: () => applicationsApi.list({ limit: 5, sort: "latest" }),
@@ -29,17 +27,17 @@ export function RecentApplications({ className = "" }) {
   const applications = data?.applications || [];
 
   return (
-    <div
-      ref={cardRef}
-      {...handlers}
+    <SpotlightCard
       className={cn(
-        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none flex flex-col",
+        "flex flex-col rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
-      role="region"
-      aria-label="Recent applications"
     >
-      <div className="relative z-10 flex flex-col h-full">
+      <div
+        className="relative z-10 flex h-full flex-col"
+        role="region"
+        aria-label="Recent applications"
+      >
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-rule/60 pb-3">
         <h2 className="min-w-0 text-[20px] leading-[26px] font-bold text-ink sm:text-[22px] sm:leading-[28px]">
           Recent applications
@@ -127,7 +125,7 @@ export function RecentApplications({ className = "" }) {
         </ul>
       )}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 

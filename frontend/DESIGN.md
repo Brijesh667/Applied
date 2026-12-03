@@ -1,7 +1,7 @@
 # Design System (frontend/DESIGN.md)
 
-## Concept: violet and ink
-Applied uses a deep violet "night" system. Near-black plum paper, soft amethyst surfaces, lavender-grey secondary text, and one saturated violet accent for brand, primary actions, focus and active navigation. Amber, sky and mint appear only as small status signals. The public landing is a darker cosmic stage with Fraunces display type. The signed-in app opens dark by default and offers a light orchid companion.
+## Concept: black stage, colour accents
+Applied's signed-in **dark theme uses a true black page** with graphite surfaces and a **violet primary accent**. Status and KPI accents (lavender, sky, mint, amber, rose) stay colourful so the dashboard reads at a glance. The **light theme remains the orchid companion**. The public landing and auth pages are black stages with violet and multi-colour glows.
 
 ## Avoid (generic defaults to NOT use)
 - Navy/indigo SaaS palettes, pure `#fff` page backgrounds, acid-green-on-black, glassmorphism, blurred colour blobs
@@ -12,40 +12,40 @@ Applied uses a deep violet "night" system. Near-black plum paper, soft amethyst 
 - Fade-and-slide-up entrance on every section, hover lift/scale on panels (see owner-approved exceptions for application cards and buttons)
 - Inter/Roboto/system font stack for the landing display
 
-**Landing v7 exception:** the public landing is a fixed dark violet stage. It may use Fraunces display type, a soft violet radial glow, two blurred ribbon arcs, a translucent nav capsule, a tilted product screen and real product captures. The dashboard deliberately drops decorative icons and pill chips: numbers, text and colour rules carry the hierarchy.
+**Landing v9 exception:** the public landing is a fixed black stage. It may use Fraunces display type, a violet headline accent, a violet radial glow, the StashUI interactive grid, a translucent nav capsule, a tilted product screen and real product captures. The dashboard drops decorative icons and pill chips: numbers, text and colour rules carry the hierarchy.
 
 ## Color tokens
 Define as CSS variables, light values on `:root` and dark values on `[data-theme="dark"]`. Expose them to Tailwind through `@theme` (e.g. `bg-paper`, `bg-surface`, `text-ink`, `text-ink-soft`, `border-rule`, `bg-primary`, `bg-primary-soft`, `border-primary-tint`).
 
-| Token | Light (orchid) | Dark (violet night) | Use |
+| Token | Light (orchid) | Dark (black + colour) | Use |
 |---|---|---|---|
-| `paper` | `#EDE7F8` | `#0B0716` | Page background |
-| `surface` | `#F6F1FF` | `#151022` | Cards, panels, dialogs, inputs |
-| `sunken` | `#E1D8F2` | `#0F0A1C` | Hover rows, input wells, skeletons |
-| `rule` | `#CDBFE6` | `#2A2140` | All borders and dividers |
-| `ink` | `#1E1233` | `#F4F0FA` | Primary text |
-| `ink-soft` | `#5B4A78` | `#A99BC4` | Secondary muted text |
-| `placeholder` | `#7B6A99` | `#8577A3` | Input placeholder |
+| `paper` | `#EDE7F8` | `#050505` | Page background |
+| `surface` | `#F6F1FF` | `#0F0F0F` | Cards, panels, dialogs, inputs |
+| `sunken` | `#E1D8F2` | `#080808` | Hover rows, input wells, skeletons |
+| `rule` | `#CDBFE6` | `#262626` | All borders and dividers |
+| `ink` | `#1E1233` | `#F5F5F5` | Primary text |
+| `ink-soft` | `#5B4A78` | `#A1A1AA` | Secondary muted text |
+| `placeholder` | `#7B6A99` | `#71717A` | Input placeholder |
 | `primary` | `#6D28D9` | `#8B5CF6` | Brand, primary button, focus ring, active nav |
 | `primary-hover` | `#5B21B6` | `#A78BFA` | Primary button hover |
 | `on-primary` | `#FFFFFF` | `#FFFFFF` | Text on primary |
-| `primary-soft` | `#E6DDFB` | `#241637` | Soft tinted backgrounds, selection bg |
+| `primary-soft` | `#E6DDFB` | `#211633` | Soft tinted backgrounds, selection bg |
 | `primary-tint` | `#B79BEA` | `#4C2F7A` | Subtle accent borders |
 | `danger` | `#B91C1C` | `#F87171` | Missed deadlines, delete, logout |
 | `danger-bg` | `#FBE4E4` | `#3A1520` | Missed chip bg, error tint background |
 | `danger-tint` | `#E9A0A0` | `#7A2E3D` | Subtle danger-tint border |
 | `danger-hover` | `#991B1B` | `#FCA5A5` | Danger button hover background |
-| `--glow-rgb` | `109 40 217` | `139 92 246` | Violet colour for glow/spotlight |
-| `--glow-alpha-page` | `0.08` | `0.14` | Peak alpha of the page cursor glow |
-| `--glow-alpha-card` | `0.10` | `0.15` | Peak alpha of in-card spotlight |
-| `--shadow-lift` | `0 10px 24px rgb(30 18 51 / 0.12)` | `0 10px 24px rgb(0 0 0 / 0.5)` | Card/button hover shadow |
-| `--backdrop` / `--backdrop-auth` | `rgb(0 0 0 / 0.10)` | `rgb(0 0 0 / 0.22)` | See-through backdrop for AuthDialog |
-| `auth-bg` | `#120C20` | `#120C20` | Auth dialog background (violet in both themes) |
-| `auth-field` | `#1B132C` | `#1B132C` | Auth input well background |
-| `auth-border` | `#34254F` | `#34254F` | Auth dialog and input border |
-| `auth-border-hover` | `#4B3570` | `#4B3570` | Auth dialog border on hover |
-| `auth-ink` | `#F4F0FA` | `#F4F0FA` | Auth primary text, labels, title |
-| `auth-ink-soft` | `#A99BC4` | `#A99BC4` | Auth subtitle, helper text, placeholder |
+| `--glow-rgb` | `109 40 217` | `139 92 246` | Violet spotlight/glow |
+| `--glow-alpha-page` | `0.08` | `0.12` | Peak alpha of the page cursor glow |
+| `--glow-alpha-card` | `0.10` | `0.12` | Peak alpha of the card spotlight |
+| `--shadow-lift` | `0 10px 24px rgb(30 18 51 / 0.12)` | `0 10px 24px rgb(0 0 0 / 0.65)` | Card/button hover shadow |
+| `--backdrop` / `--backdrop-auth` | `rgb(0 0 0 / 0.10)` | `rgb(0 0 0 / 0.35)` | See-through backdrop for AuthDialog |
+| `auth-bg` | `#120C20` | `#080808` | Auth dialog background |
+| `auth-field` | `#1B132C` | `#121212` | Auth input well background |
+| `auth-border` | `#34254F` | `#2E2E2E` | Auth dialog and input border |
+| `auth-border-hover` | `#4B3570` | `#4A4A4A` | Auth dialog border on hover |
+| `auth-ink` | `#F4F0FA` | `#F5F5F5` | Auth primary text, labels, title |
+| `auth-ink-soft` | `#A99BC4` | `#A1A1AA` | Auth subtitle, helper text, placeholder |
 | `auth-primary` | `#8B5CF6` | `#8B5CF6` | Auth button background, focus border |
 | `auth-on-primary` | `#FFFFFF` | `#FFFFFF` | Text on primary button |
 | `auth-glow` | `139 92 246` | `139 92 246` | Auth glow RGB channels |
@@ -56,14 +56,22 @@ Define as CSS variables, light values on `:root` and dark values on `[data-theme
 **Status colors** (text-only labels; no pill backgrounds on the dashboard):
 | Status | Light fg / bg | Dark fg / bg |
 |---|---|---|
-| applied (lavender) | `#5B4A78` / `#E6DDFB` | `#C4B5FD` / `#2A1F45` |
-| in-process (sky) | `#1D4ED8` / `#DCE7FB` | `#93C5FD` / `#182B4D` |
-| offer (mint) | `#166534` / `#DCFCE7` | `#6EE7B7` / `#123A2B` |
-| rejected (rose) | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3A1B22` |
+| applied | `#5B4A78` / `#E6DDFB` | `#C4B5FD` / `#2A1F45` |
+| in-process | `#1D4ED8` / `#DCE7FB` | `#93C5FD` / `#182B4D` |
+| offer | `#166534` / `#DCFCE7` | `#6EE7B7` / `#123A2B` |
+| rejected | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3A1B22` |
+| this week / due soon | `#B45309` / `#FEF3C7` | `#FBBF24` / `#2A2110` |
 
 **Rules:** All text/background pairs meet WCAG AA (>= 4.5:1 text, >= 3:1 focus ring) in both themes. Never rely on colour alone: status is shown by text label. The dashboard avoids decorative icons and pill chips; status is plain text, the deadline is plain text, and the actions are StashUI buttons.
 
-**Primary accent rule:** Violet appears for (a) the logo mark, (b) active navigation underline/sidebar block, (c) the selected ruler day, (d) focus outlines, (e) active filter borders/toggles, and (f) cursor glow and card spotlights. Amber, sky and mint are reserved for KPI/status signals.
+**Primary accent rule:** Violet is the dark-theme brand accent for the logo mark, primary actions, active navigation, selected ruler day, focus rings, active filter borders and card spotlights. Lavender, sky, mint, amber and rose are reserved for KPI/status signals. Light mode keeps the orchid palette.
+
+## StashUI pieces (dark theme)
+- **Background:** `interactive-grid-pattern` — a faint token-coloured grid fixed behind the app, landing hero and auth form. Hidden in light mode.
+- **Card effect:** `SpotlightCard-TS-TW` — a restrained violet spotlight that follows the pointer or keyboard focus inside application cards, KPI cards and dashboard panels.
+- **Primary CTAs:** `MovingBorderButton` — the StashUI moving-border button used for the landing “Start tracking” actions. Secondary actions use the StashUI `Button`.
+- **Controls:** installed `Button`/`stash-button`, `Input`/`stash-input`, `Textarea`/`stash-textarea`, `sidebar`, `bottom-navigation`, `sheet`, `tooltip`, `Select` (native, token-styled), and `bento-grid` on the landing.
+- **Typography:** Schibsted Grotesk for the product, Fraunces for landing display. No new font family.
 
 ## Typography
 The app uses **Schibsted Grotesk** (variable, weights 400 to 800). The public landing headings use **Fraunces Variable** at weight 600 with a tight track; its body copy stays Schibsted. Use `font-variant-numeric: tabular-nums` on all numbers (stats, dates, pay, counters).
@@ -120,7 +128,7 @@ Sentence case everywhere (no uppercase text-transform). Prose line length max 65
     - Right (1/3): "Status" stacked bar with 4 status colors + legend rows (tilt + glow, empty state: "Appears after your first application."); "Replies" horizontal bars for `repliesByType` with `bg-primary/70` fill on `sunken` track (tilt + glow, empty state: "Appears after your first reply.").
   - Row 3 (about 1/3 and 2/3 desktop, single column mobile):
     - Left (1/3): "Where you applied" table with columns `Platform | Applied | Replied`, progress bar `bg-primary/70` on `sunken` track, all rows linked to `/applications?appliedFrom=...` (tilt + glow, empty state: "Appears after your first application.").
-    - Right (2/3): "Recent applications" card showing latest 5 applications via `/api/applications?limit=5`, header link "View all" -> `/applications`, each row linking to `/applications/:id` with company name (bold), role (muted), and `StatusBadge` (shared fixed width 92px, tilt + glow; empty state "Start your first application." with "Add application" button -> `/applications/new`).
+    - Right (2/3): "Recent applications" card showing latest 5 applications via `/api/applications?limit=5`, header link "View all" -> `/applications`, each row linking to `/applications/:id` with company name (bold) and role (muted) on two separate truncating lines, and plain status text on the right (`shrink-0`). The header wraps "View all" below the title when the card is narrow. Tilt + glow; empty state "Start your first application." with "Add application" button -> `/applications/new`.
   - Mobile stacking order: KPI strip, Needs attention, Status, Replies, Where you applied, Recent applications. All grid cells include `min-w-0` to prevent right-edge overflow.
 - **Jobs page & Match Meter (`/jobs`):**
   - Responsive 2-column desktop / 1-column mobile grid of `JobCard` components.
@@ -197,13 +205,21 @@ Deliberate exceptions to the static rules, approved by the product owner to make
     - Divider, followed by "Log out" action (`danger` text token, `min-h-[44px]`).
     - Mobile layout: full-width anchored under the top bar (max 320px). Keyboard focus trapped with Tab/Shift+Tab, Esc closes and returns focus to the avatar trigger, `role="menu"` semantics.
 - **Mobile Bottom Navigation (`BottomNav`):**
-  - Strictly hidden on desktop (`md:hidden`), fixed at bottom with `pb-[env(safe-area-inset-bottom)]`.
-  - All three tabs (Dashboard, Add, Applications) use identical styling: icon above label, equal width (`flex-1`), min touch target >= 44px (`h-14`).
-  - Inactive state: muted text/icon (`text-ink-soft`), transparent background.
-  - Active state: ink-colored text/icon (`text-ink`), semibold label, subtle surface background (`bg-surface/90`), and a 2px top indicator line (`before:h-[2px] before:bg-primary`). Includes `aria-current="page"`. Active state never relies on color alone (line + font weight).
-  - Route matching: exactly one active tab per route. Add is active strictly on `/applications/new`. Applications is active on `/applications` and child routes (`/applications/:id`, etc.) except `/applications/new`. Dashboard is active on `/dashboard`. Transition 150ms; reduced motion disables transforms.
+  - Built from the StashUI `bottom-navigation` primitive and hidden from `md` upward (`md:hidden`).
+  - A floating capsule above the safe area (`bottom-[calc(0.75rem+env(safe-area-inset-bottom))]`, 12px side insets, 18px radius, surface + rule border, soft shadow).
+  - Five text-only items: Dashboard, Add, Applications, Jobs, Resumes. No icons, no central plus button and no accessory slot.
+  - Each item is 44px high, equal width, and uses a moving `primary-soft` highlight behind the active label. Inactive labels are `text-ink-soft`; active labels are `text-ink`. Items keep `aria-current="page"`.
+  - Route matching: Add is active strictly on `/applications/new`; Applications on `/applications` and child routes except `/applications/new`; Dashboard on `/dashboard`; Jobs and Resumes on their prefixes.
+  - The main content reserves `6rem + safe-area` below the bar on mobile. The floating **Ask Applied** launcher sits above the bar and switches to 24px from the bottom from `md` upward.
+- **Desktop navigation:** the StashUI `sidebar` rail replaces the old active block. It opens at 264px with route names and collapses to a 76px icon rail on pointer leave; hovering or re-entering expands it again.
+  - Order: wordmark → **Add application** → Dashboard / Applications / Jobs / Resumes → divider → **Ask Applied** → theme switch → profile.
+  - Route rows use a small Lucide icon plus the label. The active row adds a primary left border, a subtle surface fill, a primary icon and an ink label.
+  - Collapsed rail: logo mark, compact Add (plus), route icons, Ask (assistant bubble mark), theme text and avatar-only profile.
+  - Expanded rail: wordmark, full labels, full Add button, Ask Applied row, theme switch and the full profile row.
+  - The rail is a flex sibling of the page content, so opening it pushes the content instead of covering it. The provider starts open on load so route names are visible immediately.
+  - `md`–`lg` keeps the compact top-bar navigation; the rail appears at `lg`.
 - **Ambient glow on `/applications`:** page cursor glow (`CursorGlow`, `--glow-alpha-page`) fixed below content.
-- **Button feedback:** press feedback (`scale(0.97)` over `--dur-press`) and click ripples (`currentColor` expanding circle, 16% opacity, 24% for primary, capped at 3 live ripples, removed on animation end) on interactive controls (`Button`, `IconButton`, `SegmentedControl`, `BottomNav`, `Menu`). Primary button: `bg-primary text-on-primary hover:bg-[var(--color-primary-hover)]`.
+- **Button feedback:** press feedback (`scale(0.97)` over `--dur-press`) and click ripples (`currentColor` expanding circle, 16% opacity, 24% for primary, capped at 3 live ripples, removed on animation end) on interactive controls (`Button`, `IconButton`, `SegmentedControl`, `Menu`). The StashUI bottom navigation uses its own tap scale and moving highlight. Primary button: `bg-primary text-on-primary hover:bg-[var(--color-primary-hover)]`.
 
 ## Voice and copy
 Plain verbs, sentence case, active voice, no filler, no exclamation marks, no emoji.
@@ -255,20 +271,26 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 - Full-page captures at 1440, 768 and 375 show no clipped card, blank section or horizontal overflow.
 
 ## App shell and sidebar (v7)
-- Desktop uses a fixed 264px text-only rail. It carries the wordmark, Dashboard / Applications / Jobs / Resumes links, the **Ask Applied** assistant button, the primary **Add application** button, the text-only theme switch and the user profile.
+- Desktop uses the StashUI `sidebar` rail: 264px with route names, collapsing to a 76px icon rail. The order is wordmark → **Add application** → Dashboard / Applications / Jobs / Resumes → divider → **Ask Applied** → theme switch → profile.
 - The rail is the only place for those actions: there is no top-right Add button or avatar on desktop. The profile opens its account menu upward from the bottom of the rail.
-- On mobile the rail is hidden; the compact top bar keeps the wordmark, theme switch and profile, the bottom bar keeps the Add destination, and a floating **Ask Applied** button sits above the bottom bar.
+- On mobile the rail is hidden; the compact top bar keeps the wordmark, theme switch and profile; the StashUI floating bottom navigation carries Dashboard, Add, Applications, Jobs and Resumes with text labels only.
+- **Add / Edit page:** the Add page has no “Back to applications” link because the rail and bottom navigation already carry the destination. Edit keeps its back link on desktop only; loading and error states hide the back link on mobile.
 - No promo card, decorative icon or SVG lives in the sidebar. The active route is a violet gradient block; inactive routes are quiet text.
 
 ## Applied Assistant (`/api/assistant`)
 - **Entry points:** the sidebar **Ask Applied** button on desktop and a floating **Ask Applied** button above the mobile/tablet bottom bar. Both open a right-side `Sheet`; mobile gets a full-width drawer.
-- **UI:** StashUI `bubble` for user/assistant messages and action results, `input-group` for the composer, `Empty` for the empty and not-configured states, and the existing app buttons. No separate chat page and no new visual language.
+- **UI (v8):** a floating 460px right `Sheet` with 12px desktop inset, 20px radius and a full-width mobile layout. The header is a 36px primary mark (a custom speech-bubble **A**), the title, a new-chat icon and close. The empty state uses the StashUI `Empty` primitive: the assistant mark, one heading, one short description and a compact four-question list chosen from the current route. There is no paste card; pasting stays available in the composer. There are no status chips, helper labels, date dividers, pasted-text labels or footer lines.
+- **Assistant mark:** a custom `AssistantIcon` (rounded speech bubble containing an **A**) replaces the sparkle on the header, empty state, launcher, message avatar and sidebar Ask Applied row.
+- **Composer:** StashUI `predictive-text` adapted to the product: a 48px textarea with one border and a soft focus ring, a 36px primary send button inset bottom-right, and a transient word-suggestion pill above the field. It grows with pasted text, supports Shift+Enter, disables while the assistant is busy or offline, and has no attach/mic placeholders, helper line or double focus outline.
+- **Thread:** StashUI `bubble` for user and assistant messages; action results are bordered cards with an icon, label, company/role and **Open application** link; `lattice-loader` (recoloured to `primary`) shows **Reading your request** while a reply is pending.
+- **Catalogue picks:** `sheet`, `bubble`, `stash-button`, `predictive-text`, `faq-search-empty` (`Empty`), `lattice-loader`, `tooltip`. No separate chat page and no hand-built replacement for those pieces.
 - **No chat history is sent to the model.** Every request contains only the current message plus a compact route/timezone hint. The server keeps a small session context: pending draft, last application id and the last 10 results, with a 30-minute expiry. `POST /api/assistant/reset` clears it.
 - **Backend:** `POST /api/assistant/message`, `GET /api/assistant/status`, `POST /api/assistant/reset`. Google Gemini function calling through `@google/genai`; the tool loop is capped at 3 rounds and 8 calls per round.
-- **Tools:** `save_application`, `find_applications`, `get_application`, `get_overview`, `get_resume_profile`, `update_application`, `add_reply`, `complete_reply`. Every tool is user-scoped, validated with Zod, and never accepts a user id from the model.
+- **Tools:** `save_application`, `find_applications`, `get_application`, `get_overview`, `update_application`, `add_reply`, `complete_reply`. Every tool is user-scoped, validated with Zod, and never accepts a user id from the model. Resume-profile tools are intentionally not exposed to the assistant.
 - **Auto-save rules:** `save_application` stages partial data and creates it as soon as company and role exist. Missing fields keep the draft for a follow-up. Duplicate company + role returns the existing application. Pay ranges use the lower bound and note the full range; APPLY BY dates go into notes; the default resume is attached; status defaults to `applied`.
-- **After a write:** the server returns an `actions` array. The client invalidates applications, stats and the relevant detail query, and shows an action bubble with the company, role and **Open application** link.
-- **Safety:** 20,000-character message cap, 64kb JSON limit, 30 messages per 10 minutes per user, no delete tool in the first pass, and no full resume text or credentials in any tool response.
+- **After a write:** the server returns an `actions` array. The client invalidates applications, stats and the relevant detail query, and shows an action card with the company, role and **Open application** link.
+- **Scope:** the assistant only handles saving/updating applications, reading application/reply/deadline/offer data and summary stats, and adding/completing replies. Casual chat, coding, math, writing, cover letters, resume review, interview prep, career advice, translation and general knowledge return one fixed refusal and do not call Gemini when the local scope gate catches them.
+- **Safety:** 20,000-character message cap, 64kb JSON limit, 5 messages per minute, 20 per hour and 60 per day per user, no delete tool in the first pass, and no resume text or credentials in any tool response. Every in-scope model reply must use at least one application tool; a reply with no tool call is replaced by the scope refusal.
 
 ## Authentication pages (`/login`, `/register`)
 - Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.
@@ -417,6 +439,27 @@ The ruler is the first card after the KPIs because it is the product's signature
 - Removed debug `console.log` and the unauthenticated health ping from `App.jsx` and `/api/health`.
 - Removed the unused registry imports from all routes; `src/registry/` remains available but is not shipped.
 - `docs/screenshots/` contains real captures of the running app.
+
+### Navigation (v8)
+- Desktop rail now uses the StashUI `sidebar` primitive: 264px open, 76px collapsed, route names on hover. The layout is wordmark → Add application → routes → divider → Ask Applied → theme → profile. Active rows get a primary left border and surface fill. It is a flex sibling of the page content; opening it shifts the content rather than covering it. The provider starts open.
+- Mobile and small-tablet navigation uses the StashUI `bottom-navigation` primitive: five text-only items, a floating capsule, moving `primary-soft` highlight, no central plus accessory and no icons.
+- The Add page no longer shows a back link; the rail and bottom navigation carry the destination. Edit keeps its back link on desktop only.
+- The mobile assistant trigger is named by its visible text (`Ask Applied`) so its accessible name matches.
+
+### Assistant panel (v8)
+- Replaced the flat chat drawer with a floating 460px StashUI `sheet` (12px inset, 20px radius) that becomes full-screen on mobile.
+- Header reduced to a primary monogram, **Applied Assistant**, a new-chat icon and close. Removed the **Ready** status chip, the visible subtitle and the accent line.
+- Empty state is now the custom speech-bubble **A** mark, one heading, one short description and one compact four-question list chosen from the current route (dashboard, applications, application detail, jobs, resumes). Removed the paste card, underline text links, ring, four-card prompt grid, **Try asking**, **On Dashboard**, the date divider, the pasted-text label and the **Powered by Gemini** footer.
+- The assistant mark is a custom `AssistantIcon` (speech bubble + **A**) used in the header, empty state, launcher, message avatar and sidebar Ask Applied row; the four-point sparkle is no longer used for the assistant brand.
+- Composer replaced the nested `input-group` (which produced a double focus outline) with StashUI `predictive-text`: a 48px textarea, a transient word-suggestion pill, a 36px primary send button and no attach/mic placeholders, helper copy or double outline. It grows with pasted text, supports Shift+Enter and disables while busy or offline.
+- Thread uses StashUI `bubble`; action results are bordered cards with **Open application**; `lattice-loader` (primary-coloured) covers the pending reply.
+- Picks: `sheet`, `bubble`, `stash-button`, `predictive-text`, `faq-search-empty` (`Empty`), `lattice-loader`, `tooltip`.
+
+### Dashboard text containment (v8)
+- **Recent applications:** company and role each own a truncating line inside a `min-w-0` column; the status is plain text with `shrink-0`. The header uses flex-wrap and `ml-auto` on **View all**, so it drops below the title instead of overlapping it on narrow cards.
+- **Needs attention:** the company and reply type share one truncating line, and the role has its own truncating line, so they cannot run under the due text.
+- **Deadline ruler:** desktop day cells use a 40px minimum and the strip scrolls horizontally when 14 cells cannot fit, so **Today** is never clipped to “Toda” at 1024px.
+- **Application status:** the donut and legend wrap. At narrow card widths the legend moves below the donut instead of running past the card edge; at 1440px they return to one row.
 
 
 

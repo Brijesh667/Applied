@@ -52,7 +52,7 @@ function TooltipContent({
       >
         {children}
         {showArrow && (
-          <TooltipPrimitive.Arrow className="-my-px fill-popover drop-shadow-[0_1px_0_var(--border)]" />
+          <TooltipPrimitive.Arrow className="-my-px fill-popover drop-shadow-[var(--shadow-lift)]" />
         )}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>

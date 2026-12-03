@@ -11,7 +11,7 @@ export function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 p-6">
+      <div className="min-h-dvh bg-paper flex flex-col items-center justify-center gap-4 p-6">
         <Logo size="lg" />
         <Spinner size="md" />
       </div>
@@ -20,7 +20,7 @@ export function ProtectedRoute() {
 
   if (isError) {
     return (
-      <div className="min-h-screen bg-paper flex items-center justify-center p-6">
+      <div className="min-h-dvh bg-paper flex items-center justify-center p-6">
         <ErrorState
           title="Connection error"
           message="Can't reach the server. Check your connection and try again."

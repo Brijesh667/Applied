@@ -9,7 +9,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { Button } from "../ui/Button.jsx";
 import { REPLY_LABELS } from "../../lib/constants.js";
 import { daysUntil, dueText } from "../../lib/format.js";
@@ -22,7 +22,6 @@ export function NeedsAttention({
   className = "",
 }) {
   const queryClient = useQueryClient();
-  const { cardRef, handlers } = useCardFx({ tilt: false, glow: true });
   const [pendingIds, setPendingIds] = useState(() => new Set());
 
   const items = useMemo(
@@ -109,16 +108,16 @@ export function NeedsAttention({
   };
 
   return (
-    <section
-      ref={cardRef}
-      {...handlers}
+    <SpotlightCard
       className={cn(
-        "card-fx rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
-      aria-labelledby="needs-attention-title"
     >
-      <div className="relative z-10">
+      <section
+        aria-labelledby="needs-attention-title"
+        className="relative z-10"
+      >
         <div className="mb-2 flex items-center justify-between gap-3">
           <h2
             id="needs-attention-title"
@@ -201,8 +200,8 @@ export function NeedsAttention({
             })}
           </ul>
         )}
-      </div>
-    </section>
+      </section>
+    </SpotlightCard>
   );
 }
 

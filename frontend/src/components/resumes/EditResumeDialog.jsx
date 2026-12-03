@@ -213,10 +213,10 @@ export function EditResumeDialog({ resume, isOpen, onClose }) {
         }
       }}
       className={cn(
-        "backdrop:bg-black/40",
+        "backdrop:bg-[var(--backdrop)]",
         "m-auto p-6 rounded-[16px] bg-surface text-ink border border-rule",
-        "shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] max-w-[540px] w-[calc(100%-32px)] max-h-[90vh] overflow-y-auto",
-        "transition-all duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+        "shadow-[var(--shadow-lift)] max-w-[540px] w-[calc(100%-32px)] max-h-[90vh] overflow-y-auto",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
         "open:animate-in open:fade-in open:zoom-in-95 select-none"
       )}
     >

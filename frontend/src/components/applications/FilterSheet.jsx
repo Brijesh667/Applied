@@ -66,12 +66,12 @@ export function FilterSheet({
       onCancel={handleCancel}
       onClick={handleBackdropClick}
       className={cn(
-        "backdrop:bg-black/50 backdrop:backdrop-blur-[1px]",
+        "backdrop:bg-[var(--backdrop)] backdrop:backdrop-blur-[1px]",
         "fixed inset-x-0 bottom-0 m-0 w-full max-w-lg mx-auto z-50 md:hidden",
         "rounded-t-[16px] rounded-b-none bg-surface text-ink border-t border-x border-rule",
-        "p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgb(0_0_0_/_0.18)]",
+        "p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-lift)]",
         "flex flex-col max-h-[85vh] select-none",
-        "transition-all duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none"
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none"
       )}
       aria-labelledby="filters-sheet-title"
     >
@@ -200,7 +200,7 @@ export function FilterSheet({
           onClick={handleClearInSheet}
           className={cn(
             "h-10 min-w-[140px] px-3.5 rounded-[8px] text-[13px] font-medium inline-flex items-center justify-center shrink-0 tabular-nums select-none",
-            "transition-all duration-180 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
+            "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-180 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
             hasActiveFilters
               ? "border border-primary bg-surface text-ink hover:bg-sunken hover:border-[var(--color-primary-hover)] cursor-pointer"
               : "border border-rule/50 bg-transparent text-ink-soft opacity-40 cursor-not-allowed pointer-events-none"
@@ -212,7 +212,7 @@ export function FilterSheet({
           ref={showResultsRef}
           type="button"
           onClick={onClose}
-          className="flex-1 h-10 px-4 rounded-[8px] bg-primary text-on-primary font-medium text-[14px] inline-flex items-center justify-center cursor-pointer hover:bg-[var(--color-primary-hover)] active:scale-[0.98] transition-all focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          className="flex-1 h-10 px-4 rounded-[8px] bg-primary text-on-primary font-medium text-[14px] inline-flex items-center justify-center cursor-pointer hover:bg-[var(--color-primary-hover)] active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
           Show results
         </button>

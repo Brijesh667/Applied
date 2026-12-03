@@ -251,7 +251,7 @@ export function AuthDialog() {
         "auth-dialog",
         "m-auto p-6 sm:p-8 rounded-[16px]",
         "w-[calc(100%-32px)] sm:max-w-[440px]",
-        "overflow-visible select-none outline-none focus:outline-none"
+        "overflow-visible select-none outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       )}
     >
       {isOpen && (

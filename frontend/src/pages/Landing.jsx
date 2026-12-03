@@ -83,7 +83,7 @@ export default function Landing() {
             el.focus();
           }
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-primary focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:select-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[8px] focus:bg-primary focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-on-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:ring-offset-2 focus:select-none"
       >
         Skip to content
       </a>
@@ -93,7 +93,7 @@ export default function Landing() {
         onOpenRegister={handleOpenRegister}
       />
 
-      <main id="main" tabIndex={-1} className="w-full flex-1 focus:outline-none">
+      <main id="main" tabIndex={-1} className="w-full flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         <LandingHero onOpenRegister={handleOpenRegister} />
         <LandingFeatures />
         <LandingWhy />

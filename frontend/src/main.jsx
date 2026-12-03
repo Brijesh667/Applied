@@ -38,7 +38,7 @@ function AppWithToaster() {
         position="bottom-right"
         toastOptions={{
           className:
-            "!bg-surface !text-ink !border !border-rule !rounded-[12px] !shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] font-sans",
+            "!bg-surface !text-ink !border !border-rule !rounded-[12px] !shadow-[var(--shadow-lift)] font-sans",
         }}
       />
     </>

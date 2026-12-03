@@ -387,7 +387,7 @@ export default function ApplicationReplies() {
                         handleToggleComplete(reply._id, checked)
                       }
                       className={cn(
-                        "transition-all duration-300",
+                        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300",
                         isNewlyAdded &&
                           "ring-2 ring-primary bg-primary-soft/40"
                       )}

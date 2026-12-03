@@ -38,7 +38,7 @@ const SheetOverlay = React.forwardRef(function SheetOverlay(
       ref={ref}
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/20 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-black/40",
+        "fixed inset-0 z-50 bg-[var(--backdrop)] duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-[var(--backdrop)]",
         className
       )}
       {...props}

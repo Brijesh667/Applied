@@ -9,6 +9,7 @@ import { TopBar } from "./TopBar.jsx";
 import { Sidebar } from "./Sidebar.jsx";
 import { BottomNav } from "./BottomNav.jsx";
 import { RouteEffects } from "./RouteEffects.jsx";
+import { InteractiveGridPattern } from "../ui/interactive-grid-pattern.jsx";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import {
   AssistantProvider,
@@ -47,7 +48,19 @@ export function AppShell() {
 
   return (
     <AssistantProvider>
-      <div className="flex min-h-dvh bg-paper text-ink antialiased">
+      <div className="relative flex min-h-dvh bg-paper text-ink antialiased">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden dark:block"
+        >
+          <InteractiveGridPattern
+            width={56}
+            height={56}
+            squares={[40, 24]}
+            className="opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_78%)]"
+          />
+        </div>
+
         <a
           href="#main"
           onClick={() => {
@@ -62,7 +75,7 @@ export function AppShell() {
         <RouteEffects />
         <Sidebar />
 
-        <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
+        <div className="relative z-10 flex min-h-dvh min-w-0 flex-1 flex-col">
           <div className="lg:hidden">
             <TopBar />
           </div>

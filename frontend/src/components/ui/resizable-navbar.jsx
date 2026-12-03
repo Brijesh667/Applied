@@ -51,17 +51,17 @@ export const NavBody = ({ children, className, visible }) => {
               maxWidth: 920,
               marginTop: 12,
               borderRadius: 999,
-              backgroundColor: "rgba(5, 10, 19, 0.82)",
+              backgroundColor: "var(--color-paper)",
               borderColor: "var(--color-rule)",
-              boxShadow: "0 24px 60px -34px rgb(0 0 0 / 0.9)",
+              boxShadow: "var(--shadow-lift)",
             }
           : {
               maxWidth: 1180,
               marginTop: 0,
               borderRadius: 22,
-              backgroundColor: "rgba(5, 10, 19, 0.42)",
-              borderColor: "rgba(26, 41, 66, 0)",
-              boxShadow: "0 0 0 0 rgba(0, 0, 0, 0)",
+              backgroundColor: "var(--color-paper)",
+              borderColor: "transparent",
+              boxShadow: "var(--shadow-lift)",
             }
       }
       transition={
@@ -112,14 +112,14 @@ export const MobileNav = ({ children, className, visible }) => {
           ? {
               marginTop: 8,
               borderRadius: 20,
-              backgroundColor: "rgba(5, 10, 19, 0.9)",
+              backgroundColor: "var(--color-paper)",
               borderColor: "var(--color-rule)",
             }
           : {
               marginTop: 0,
               borderRadius: 16,
-              backgroundColor: "rgba(5, 10, 19, 0.45)",
-              borderColor: "rgba(26, 41, 66, 0)",
+              backgroundColor: "var(--color-paper)",
+              borderColor: "transparent",
             }
       }
       transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
@@ -159,7 +159,7 @@ export const MobileNavMenu = ({ children, className, isOpen, id }) => {
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={reduceMotion ? { duration: 0 } : { duration: 0.18 }}
           className={cn(
-            "absolute inset-x-0 top-[calc(100%+8px)] z-50 flex w-full flex-col gap-1 rounded-2xl border border-rule bg-surface p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0_/_0.8)]",
+            "absolute inset-x-0 top-[calc(100%+8px)] z-50 flex w-full flex-col gap-1 rounded-2xl border border-rule bg-surface p-3 shadow-[var(--shadow-lift)]",
             className,
           )}
         >

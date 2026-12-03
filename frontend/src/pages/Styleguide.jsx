@@ -123,7 +123,7 @@ export default function Styleguide() {
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink transition-colors duration-120">
+    <div className="min-h-dvh bg-paper text-ink transition-colors duration-120">
       {/* Top Bar */}
       <header className="border-b border-rule bg-surface sticky top-0 z-20">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">

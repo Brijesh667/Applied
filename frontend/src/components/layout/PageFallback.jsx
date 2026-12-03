@@ -10,7 +10,7 @@ import { Spinner } from "../ui/Spinner.jsx";
 export function PageFallback() {
   return (
     <div
-      className="min-h-screen bg-paper flex flex-col items-center justify-center gap-4 p-6 select-none"
+      className="min-h-dvh bg-paper flex flex-col items-center justify-center gap-4 p-6 select-none"
       role="status"
       aria-label="Loading page"
     >

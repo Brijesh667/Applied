@@ -5,6 +5,7 @@
  */
 import React, { useEffect, useState } from "react";
 import { Button } from "../ui/stash-button.jsx";
+import { MovingBorderButton } from "../ui/MovingBorder.jsx";
 import { Logo } from "../ui/Logo.jsx";
 import {
   MobileNav,
@@ -76,12 +77,16 @@ export function LandingNavbar({ onOpenAuth, onOpenRegister }) {
             >
               {navContent.signIn}
             </Button>
-            <Button
-              className="h-9 rounded-full px-4 text-[14px] font-semibold"
+            <MovingBorderButton
+              type="button"
               onClick={onOpenRegister}
+              borderRadius="9999px"
+              duration={3600}
+              containerClassName="h-9 w-auto"
+              className="px-4 text-[14px] font-semibold"
             >
               {navContent.cta}
-            </Button>
+            </MovingBorderButton>
           </div>
         </NavBody>
 

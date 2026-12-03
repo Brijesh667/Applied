@@ -7,11 +7,10 @@
  */
 import React from "react";
 import { Link } from "react-router-dom";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { cn } from "../../lib/cn.js";
 
 export function PlatformTable({ platforms = [], totalApplications = 0, className = "" }) {
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
   const hasPlatforms = Array.isArray(platforms) && platforms.length > 0;
 
   const grandTotal = totalApplications > 0
@@ -21,17 +20,17 @@ export function PlatformTable({ platforms = [], totalApplications = 0, className
     : 0;
 
   return (
-    <div
-      ref={cardRef}
-      {...handlers}
+    <SpotlightCard
       className={cn(
-        "card-fx card-fx-tilt rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none flex flex-col",
+        "flex flex-col rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none",
         className
       )}
-      role="region"
-      aria-label="Where you applied"
     >
-      <div className="relative z-10 flex flex-col h-full">
+      <div
+        className="relative z-10 flex h-full flex-col"
+        role="region"
+        aria-label="Where you applied"
+      >
         <div className="flex items-center justify-between pb-3 mb-2 border-b border-rule/60">
         <h2 className="text-[20px] sm:text-[22px] leading-[26px] sm:leading-[28px] font-bold text-ink">
           Where you applied
@@ -98,7 +97,7 @@ export function PlatformTable({ platforms = [], totalApplications = 0, className
                         >
                           <div
                             style={{ width: `${Math.max(6, sharePercent)}%` }}
-                            className="h-full rounded-full bg-primary/70 transition-all duration-300"
+                            className="h-full rounded-full bg-primary/70 transition-[width] duration-300"
                           />
                         </div>
                         <span className="font-semibold text-ink tnum shrink-0 min-w-[24px]">
@@ -119,7 +118,7 @@ export function PlatformTable({ platforms = [], totalApplications = 0, className
         </div>
       )}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 

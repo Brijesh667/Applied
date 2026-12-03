@@ -4,11 +4,18 @@ import {
   useAnimationFrame,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useTransform,
 } from "motion/react";
 import { cn } from "../../lib/cn.js";
 
-export function Button({
+/**
+ * StashUI Moving Border Button.
+ *
+ * A token-coloured beam travels around the button edge. Falls back to a
+ * static border when the user prefers reduced motion.
+ */
+export function MovingBorderButton({
   borderRadius = "1.75rem",
   children,
   as: Component = "button",
@@ -25,42 +32,40 @@ export function Button({
         otherProps.disabled && "opacity-50 pointer-events-none cursor-not-allowed",
         containerClassName
       )}
-      style={{
-        borderRadius: borderRadius,
-      }}
+      style={{ borderRadius }}
       {...otherProps}
     >
       <div
         className="absolute inset-0 overflow-hidden"
         style={{ borderRadius: `calc(${borderRadius} * 0.96)` }}
       >
-        {/* GPU-accelerated rotating gradient beam fallback */}
         <div
-          className="absolute inset-[-100%] animate-[spin_4s_linear_infinite] opacity-70 pointer-events-none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[-100%] animate-[spin_4s_linear_infinite] opacity-70 motion-reduce:hidden"
           style={{
             background:
-              "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 270deg, #0ea5e9 360deg)",
+              "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 260deg, var(--color-primary) 330deg, var(--color-status-in-process-fg) 360deg)",
           }}
         />
 
         <MovingBorder duration={duration} rx="30%" ry="30%">
           <div
-            className={cn(
-              "h-20 w-20 bg-[radial-gradient(#0ea5e9_40%,transparent_60%)] opacity-[0.85]",
-              borderClassName
-            )}
+            aria-hidden="true"
+            className={cn("h-20 w-20 opacity-85", borderClassName)}
+            style={{
+              background:
+                "radial-gradient(var(--color-primary) 35%, transparent 65%)",
+            }}
           />
         </MovingBorder>
       </div>
 
       <div
         className={cn(
-          "relative flex h-full w-full items-center justify-center border border-slate-800 bg-slate-900/[0.85] text-sm text-white antialiased backdrop-blur-xl",
+          "relative flex h-full w-full items-center justify-center border border-rule bg-surface/90 text-sm text-ink antialiased backdrop-blur-xl",
           className
         )}
-        style={{
-          borderRadius: `calc(${borderRadius} * 0.96)`,
-        }}
+        style={{ borderRadius: `calc(${borderRadius} * 0.96)` }}
       >
         {children}
       </div>
@@ -76,12 +81,16 @@ export const MovingBorder = ({
   ...otherProps
 }) => {
   const pathRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
   const progress = useMotionValue(0);
-  const safeDuration = typeof duration === "number" && duration > 0 ? duration : 3000;
+  const safeDuration =
+    typeof duration === "number" && duration > 0 ? duration : 3000;
 
   useAnimationFrame((time) => {
+    if (shouldReduceMotion) return;
     try {
-      if (!pathRef.current || typeof pathRef.current.getTotalLength !== "function") return;
+      if (!pathRef.current || typeof pathRef.current.getTotalLength !== "function")
+        return;
       const length = pathRef.current.getTotalLength();
       if (typeof length === "number" && isFinite(length) && length > 0) {
         const pxPerMillisecond = length / safeDuration;
@@ -97,8 +106,10 @@ export const MovingBorder = ({
 
   const x = useTransform(progress, (val) => {
     try {
-      if (!pathRef.current || typeof pathRef.current.getPointAtLength !== "function") return 0;
-      if (typeof val !== "number" || isNaN(val) || !isFinite(val) || val < 0) return 0;
+      if (!pathRef.current || typeof pathRef.current.getPointAtLength !== "function")
+        return 0;
+      if (typeof val !== "number" || isNaN(val) || !isFinite(val) || val < 0)
+        return 0;
       const pt = pathRef.current.getPointAtLength(val);
       return typeof pt?.x === "number" && isFinite(pt.x) ? pt.x : 0;
     } catch {
@@ -108,8 +119,10 @@ export const MovingBorder = ({
 
   const y = useTransform(progress, (val) => {
     try {
-      if (!pathRef.current || typeof pathRef.current.getPointAtLength !== "function") return 0;
-      if (typeof val !== "number" || isNaN(val) || !isFinite(val) || val < 0) return 0;
+      if (!pathRef.current || typeof pathRef.current.getPointAtLength !== "function")
+        return 0;
+      if (typeof val !== "number" || isNaN(val) || !isFinite(val) || val < 0)
+        return 0;
       const pt = pathRef.current.getPointAtLength(val);
       return typeof pt?.y === "number" && isFinite(pt.y) ? pt.y : 0;
     } catch {
@@ -124,7 +137,7 @@ export const MovingBorder = ({
       <svg
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        className="absolute h-full w-full pointer-events-none"
+        className="pointer-events-none absolute h-full w-full"
         width="100%"
         height="100%"
         {...otherProps}
@@ -154,4 +167,4 @@ export const MovingBorder = ({
   );
 };
 
-export default Button;
+export default MovingBorderButton;

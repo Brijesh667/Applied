@@ -15,7 +15,7 @@ function SegmentItem({ name, opt, isSelected, disabled, onChange }) {
   return (
     <label
       className={cn(
-        "btn-interactive relative px-3.5 py-1.5 rounded-[6px] text-[14px] leading-[20px] transition-all duration-[var(--dur-hover)] ease-[var(--ease-out)] cursor-pointer text-center flex-1 select-none",
+        "btn-interactive relative px-3.5 py-1.5 rounded-[6px] text-[14px] leading-[20px] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-[var(--dur-hover)] ease-[var(--ease-out)] cursor-pointer text-center flex-1 select-none",
         isSelected
           ? "bg-surface text-ink font-bold border border-rule"
           : "text-ink-soft hover:text-ink hover:bg-surface/50 font-medium border border-transparent",

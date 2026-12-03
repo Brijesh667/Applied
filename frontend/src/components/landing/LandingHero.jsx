@@ -6,7 +6,9 @@
  */
 import React from "react";
 import { Button } from "../ui/stash-button.jsx";
+import { MovingBorderButton } from "../ui/MovingBorder.jsx";
 import { ContainerScroll } from "../ui/container-scroll-animation.jsx";
+import { InteractiveGridPattern } from "../ui/interactive-grid-pattern.jsx";
 import { heroContent } from "../../lib/landingContent.js";
 
 function ProductScreen() {
@@ -32,10 +34,15 @@ export function LandingHero({ onOpenRegister }) {
       />
       <div
         aria-hidden="true"
-        className="landing-grid pointer-events-none absolute inset-x-0 top-0 h-[54rem]"
-      />
-      <div aria-hidden="true" className="landing-wave landing-wave-left" />
-      <div aria-hidden="true" className="landing-wave landing-wave-right" />
+        className="pointer-events-none absolute inset-x-0 top-0 h-[54rem] overflow-hidden"
+      >
+        <InteractiveGridPattern
+          width={64}
+          height={64}
+          squares={[36, 22]}
+          className="opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_78%)]"
+        />
+      </div>
 
       <ContainerScroll
         titleComponent={
@@ -50,12 +57,16 @@ export function LandingHero({ onOpenRegister }) {
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <Button
-                className="h-12 rounded-xl px-6 text-[15px] font-semibold"
+              <MovingBorderButton
+                type="button"
                 onClick={onOpenRegister}
+                borderRadius="12px"
+                duration={3200}
+                containerClassName="h-12 w-auto"
+                className="px-6 text-[15px] font-semibold"
               >
                 {heroContent.cta}
-              </Button>
+              </MovingBorderButton>
               <Button
                 asChild
                 className="h-12 rounded-xl border-rule bg-ink/[0.03] px-6 text-[15px] font-semibold text-ink hover:bg-ink/[0.06]"

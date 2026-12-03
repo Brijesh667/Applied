@@ -9,7 +9,7 @@ import React, { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { formatDate, formatPay, splitSkills } from "../../lib/format.js";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
@@ -25,7 +25,6 @@ export function ApplicationCard({ application }) {
 
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
   const [isFading, setIsFading] = useState(false);
 
   const {
@@ -201,24 +200,27 @@ export function ApplicationCard({ application }) {
   }
 
   return (
-    <article
-      ref={cardRef}
-      {...handlers}
-      onMouseEnter={prefetchDetail}
-      onFocus={prefetchDetail}
+    <SpotlightCard
       className={cn(
-        "app-card card-fx card-fx-tilt relative rounded-[12px] bg-surface border border-rule p-4 select-none flex flex-col h-full justify-between transition-opacity duration-200 motion-reduce:transition-none",
-        isFading && "opacity-0 pointer-events-none",
-        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--outline-focus)] has-[:focus-visible]:outline-offset-2"
+        "h-full rounded-[12px] border border-rule bg-surface p-4 select-none",
+        isFading && "opacity-0 pointer-events-none"
       )}
     >
-      <div className="relative z-[1] min-w-0">
+      <article
+        onMouseEnter={prefetchDetail}
+        onFocus={prefetchDetail}
+        className={cn(
+          "relative z-[1] flex h-full flex-col justify-between transition-opacity duration-200 motion-reduce:transition-none [container-type:inline-size]",
+          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--outline-focus)] has-[:focus-visible]:outline-offset-2"
+        )}
+      >
+        <div className="relative z-[1] min-w-0">
         {/* 1. Header: company name (left, 1 line truncate) + StatusBadge (right) */}
         <div className="flex items-center justify-between gap-2 min-w-0">
           <h2 className="text-[18px] leading-[24px] font-bold text-ink truncate min-w-0 flex-1">
             <Link
               to={`/applications/${_id}`}
-              className="card-company-link focus:outline-none after:absolute after:inset-0 after:content-[''] truncate block"
+              className="block truncate hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 after:absolute after:inset-0 after:content-['']"
             >
               {companyName}
             </Link>
@@ -339,8 +341,9 @@ export function ApplicationCard({ application }) {
             </Link>
           </>
         )}
-      </div>
-    </article>
+        </div>
+      </article>
+    </SpotlightCard>
   );
 }
 

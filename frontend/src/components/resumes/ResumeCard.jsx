@@ -112,8 +112,8 @@ export function ResumeCard({ resume, otherResumesCount = 0 }) {
   return (
     <article
       className={cn(
-        "rounded-[12px] bg-surface border border-rule p-5 flex flex-col justify-between transition-all select-none relative",
-        isDefault && "border-rule/90 shadow-[0_2px_12px_rgb(0_0_0_/_0.04)]"
+        "rounded-[12px] bg-surface border border-rule p-5 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] select-none relative",
+        isDefault && "border-rule/90 shadow-[var(--shadow-lift)]"
       )}
     >
       <div>

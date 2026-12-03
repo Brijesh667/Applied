@@ -5,49 +5,49 @@
  */
 import React from "react";
 import { Link } from "react-router-dom";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { cn } from "../../lib/cn.js";
 import { DEADLINE_LABELS } from "../../lib/format.js";
 
 function KpiCard({ item }) {
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
-
   return (
-    <Link
-      ref={cardRef}
-      {...handlers}
-      to={item.to}
+    <SpotlightCard
       className={cn(
-        "card-fx card-fx-tilt relative overflow-hidden rounded-[16px] border border-rule/80 bg-surface p-5 min-h-[128px] cursor-pointer select-none transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
+        "flex min-h-[128px] rounded-[16px] border border-rule/80 bg-surface",
         item.gridClass
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r",
-          item.accentClass
-        )}
-      />
-      <div className="relative z-10 flex h-full flex-col justify-between">
+      <Link
+        to={item.to}
+        className="relative z-[1] flex min-h-[128px] flex-1 cursor-pointer select-none flex-col p-5 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+      >
         <span
+          aria-hidden="true"
           className={cn(
-            "block text-[38px] leading-[1] font-bold tnum tracking-[-0.03em]",
-            item.numColor || "text-ink"
+            "absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r",
+            item.accentClass
           )}
-        >
-          {item.value}
-        </span>
-        <div className="mt-4">
-          <span className="block text-[14px] leading-[18px] font-semibold text-ink">
-            {item.label}
+        />
+        <div className="relative z-10 flex h-full flex-col justify-between">
+          <span
+            className={cn(
+              "block text-[38px] leading-[1] font-bold tnum tracking-[-0.03em]",
+              item.numColor || "text-ink"
+            )}
+          >
+            {item.value}
           </span>
-          <span className="mt-0.5 block text-[12px] leading-[16px] text-ink-soft truncate">
-            {item.subLine}
-          </span>
+          <div className="mt-4">
+            <span className="block text-[14px] leading-[18px] font-semibold text-ink">
+              {item.label}
+            </span>
+            <span className="mt-0.5 block text-[12px] leading-[16px] text-ink-soft truncate">
+              {item.subLine}
+            </span>
+          </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </SpotlightCard>
   );
 }
 
@@ -68,6 +68,7 @@ export function OverviewStrip({ stats, className = "" }) {
       to: "/applications",
       subLine: total === 0 ? "none yet" : `${noReply} no reply yet`,
       accentClass: "from-primary to-primary/20",
+      numColor: total > 0 ? "text-primary" : "text-ink",
     },
     {
       id: "replied",
@@ -76,6 +77,7 @@ export function OverviewStrip({ stats, className = "" }) {
       to: "/applications?replied=true",
       subLine: replied === 0 ? "none yet" : `of ${total} applications`,
       accentClass: "from-status-in-process-fg to-status-in-process-fg/20",
+      numColor: replied > 0 ? "text-status-in-process-fg" : "text-ink",
     },
     {
       id: "missed",
@@ -92,8 +94,9 @@ export function OverviewStrip({ stats, className = "" }) {
       value: dueSoon,
       to: "/applications?deadline=week",
       subLine: dueSoon === 0 ? "none yet" : "due in 7 days",
-      accentClass: "from-[#FBBF24] to-[#FBBF24]/20",
-      numColor: dueSoon > 0 ? "text-[#FBBF24]" : "text-ink",
+      accentClass:
+        "from-[var(--color-due-soon)] to-[var(--color-due-soon-soft)]",
+      numColor: dueSoon > 0 ? "text-[var(--color-due-soon)]" : "text-ink",
     },
     {
       id: "offers",

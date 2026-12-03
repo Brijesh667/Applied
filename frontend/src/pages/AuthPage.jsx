@@ -12,6 +12,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { Logo } from "../components/ui/Logo.jsx";
 import { Spinner } from "../components/ui/Spinner.jsx";
+import { InteractiveGridPattern } from "../components/ui/interactive-grid-pattern.jsx";
 import { LoginForm } from "../components/auth/LoginForm.jsx";
 import { RegisterForm } from "../components/auth/RegisterForm.jsx";
 
@@ -81,7 +82,19 @@ export default function AuthPage({ mode = "login" }) {
           id="main"
           className="auth-form-panel relative flex min-h-dvh flex-col px-5 py-6 sm:px-10 lg:px-14 lg:py-10"
         >
-          <div className="flex items-center justify-between gap-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <InteractiveGridPattern
+              width={48}
+              height={48}
+              squares={[32, 32]}
+              className="opacity-50 [mask-image:radial-gradient(ellipse_at_top_left,black_10%,transparent_75%)]"
+            />
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between gap-4">
             <Link
               to="/"
               className="inline-flex items-center gap-2 rounded-[6px] text-[13px] font-medium text-ink-soft transition-colors hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
@@ -98,7 +111,7 @@ export default function AuthPage({ mode = "login" }) {
             </Link>
           </div>
 
-          <div className="flex flex-1 items-start pt-14 pb-10 sm:pt-20 lg:pt-24">
+          <div className="relative z-10 flex flex-1 items-start pt-14 pb-10 sm:pt-20 lg:pt-24">
             <div className="page-enter mx-auto w-full max-w-[440px]">
               <h1 className="font-display text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-[46px]">
                 {isLogin ? "Welcome back" : "Create your account"}
@@ -129,25 +142,25 @@ export default function AuthPage({ mode = "login" }) {
           </div>
         </main>
 
-        <aside className="auth-panel relative m-3 hidden overflow-hidden rounded-[26px] border border-white/10 p-9 lg:flex lg:flex-col lg:p-11">
+        <aside className="auth-panel relative m-3 hidden overflow-hidden rounded-[26px] border border-rule/30 p-9 lg:flex lg:flex-col lg:p-11">
           <div aria-hidden="true" className="auth-dots absolute inset-0" />
 
           <Link
             to="/"
-            className="relative z-10 inline-flex w-fit items-center gap-2.5 rounded-[8px] text-white focus:outline-none focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            className="relative z-10 inline-flex w-fit items-center gap-2.5 rounded-[8px] text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-white/15 text-[18px] font-bold leading-none text-white backdrop-blur-sm">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-ink/15 text-[18px] font-bold leading-none text-ink backdrop-blur-sm">
               A
             </span>
             <span className="text-[20px] font-bold tracking-tight">Applied</span>
           </Link>
 
           <div className="relative z-10 mt-20">
-            <h2 className="font-display max-w-[15ch] text-[38px] font-semibold leading-[1.04] tracking-[-0.03em] text-white xl:text-[46px]">
+            <h2 className="font-display max-w-[15ch] text-[38px] font-semibold leading-[1.04] tracking-[-0.03em] text-ink xl:text-[46px]">
               Every application. Every deadline.{" "}
-              <span className="text-white/55">One place</span>
+              <span className="text-ink/55">One place</span>
             </h2>
-            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.65] text-white/70">
+            <p className="mt-5 max-w-[42ch] text-[14px] leading-[1.65] text-ink/70">
               Applied replaces the spreadsheet with one list, a reply timeline
               and a 14-day deadline ruler.
             </p>
@@ -159,13 +172,13 @@ export default function AuthPage({ mode = "login" }) {
                 <li key={benefit.title} className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/70"
                   />
                   <div>
-                    <h3 className="text-[14px] font-semibold text-white">
+                    <h3 className="text-[14px] font-semibold text-ink">
                       {benefit.title}
                     </h3>
-                    <p className="mt-1 max-w-[38ch] text-[13px] leading-[1.55] text-white/60">
+                    <p className="mt-1 max-w-[38ch] text-[13px] leading-[1.55] text-ink/60">
                       {benefit.copy}
                     </p>
                   </div>
@@ -173,7 +186,7 @@ export default function AuthPage({ mode = "login" }) {
               ))}
             </ul>
 
-            <p className="mt-8 text-[11px] font-medium tracking-[0.01em] text-white/45">
+            <p className="mt-8 text-[11px] font-medium tracking-[0.01em] text-ink/45">
               Built for students tracking internships and new-grad roles.
             </p>
           </div>

@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { Link } from "react-router-dom";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { STATUSES, STATUS_LABELS } from "../../lib/constants.js";
 import { getStatusColorVar } from "../../lib/applications.js";
 import { cn } from "../../lib/cn.js";
@@ -16,8 +16,6 @@ export function StatusBreakdown({
   className = "",
   showHeading = true,
 }) {
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
-
   const items = STATUSES.map((status) => ({
     status,
     label: STATUS_LABELS[status] || status,
@@ -35,17 +33,17 @@ export function StatusBreakdown({
     });
 
   return (
-    <div
-      ref={cardRef}
-      {...handlers}
+    <SpotlightCard
       className={cn(
-        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
-      role="region"
-      aria-label="Application status"
     >
-      <div className="relative z-10">
+      <div
+        className="relative z-10"
+        role="region"
+        aria-label="Application status"
+      >
         {showHeading && (
           <h2 className="mb-5 text-[20px] font-bold leading-[1.2] text-ink">
             Application status
@@ -101,7 +99,7 @@ export function StatusBreakdown({
           </div>
         )}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 

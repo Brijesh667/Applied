@@ -78,8 +78,7 @@ export const Card = ({ rotate, scale, children }) => {
         rotateX: rotate,
         scale,
         transformOrigin: "top center",
-        boxShadow:
-          "0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 60px 120px -40px rgb(0 0 0 / 0.9)",
+        boxShadow: "var(--shadow-lift)",
       }}
       className="relative mx-auto mt-10 w-full max-w-[1080px] rounded-[20px] border border-rule bg-surface p-2 md:mt-14 md:p-3"
     >

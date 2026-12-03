@@ -223,7 +223,7 @@ function MessageRow({ message, onNavigate }) {
           variant="default"
           className="max-w-[86%] [&>[data-slot=bubble-content]]:rounded-[16px] [&>[data-slot=bubble-content]]:rounded-br-[6px]"
         >
-          <BubbleContent className="px-3.5 py-2.5 text-[13.5px] leading-[1.55] shadow-[0_1px_0_rgb(0_0_0_/_0.04)]">
+          <BubbleContent className="px-3.5 py-2.5 text-[13.5px] leading-[1.55] shadow-[var(--shadow-lift)]">
             {isLong ? (
               <span className="block max-h-40 overflow-hidden">
                 {message.text.slice(0, 420).trim()}…
@@ -390,7 +390,7 @@ export function AssistantPanel() {
     >
       <SheetContent
         showCloseButton={false}
-        className="left-0! w-screen! gap-0 overflow-hidden bg-surface p-0 max-sm:right-auto! sm:inset-y-3! sm:right-3! sm:left-auto! sm:h-auto! sm:w-[460px]! sm:max-w-[460px]! sm:rounded-[20px] sm:border sm:border-rule sm:shadow-[0_30px_80px_-30px_rgb(0_0_0_/_0.7)]"
+        className="left-0! w-screen! gap-0 overflow-hidden bg-surface p-0 max-sm:right-auto! sm:inset-y-3! sm:right-3! sm:left-auto! sm:h-auto! sm:w-[460px]! sm:max-w-[460px]! sm:rounded-[20px] sm:border sm:border-rule sm:shadow-[var(--shadow-lift)]"
         style={{ outline: "none" }}
         aria-describedby="assistant-description"
       >
@@ -399,7 +399,7 @@ export function AssistantPanel() {
             <div className="flex items-center gap-2.5 sm:gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-[11px] border border-primary-tint/40 bg-primary text-on-primary shadow-[0_8px_20px_-10px_rgb(var(--glow-rgb)/0.8)]"
+                className="flex size-9 shrink-0 items-center justify-center rounded-[11px] border border-primary-tint/40 bg-primary text-on-primary shadow-[var(--shadow-lift)]"
               >
                 <AssistantIcon className="size-[18px]" />
               </span>

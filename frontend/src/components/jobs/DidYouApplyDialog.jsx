@@ -93,7 +93,7 @@ export function DidYouApplyDialog({
             Pay and duration weren't listed. You can{" "}
             <Link
               to={`/applications/${appId}/edit`}
-              className="underline font-medium hover:text-ink focus:outline-none"
+              className="underline font-medium hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               edit them
             </Link>
@@ -130,10 +130,10 @@ export function DidYouApplyDialog({
       onClick={handleBackdropClick}
       aria-labelledby="did-you-apply-title"
       className={cn(
-        "backdrop:bg-black/40",
+        "backdrop:bg-[var(--backdrop)]",
         "m-auto p-6 rounded-[16px] bg-surface text-ink border border-rule",
-        "shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] max-w-[440px] w-[calc(100%-32px)]",
-        "transition-all duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+        "shadow-[var(--shadow-lift)] max-w-[440px] w-[calc(100%-32px)]",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
         "open:animate-in open:fade-in open:zoom-in-95 select-none",
         className
       )}

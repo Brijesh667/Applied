@@ -15,7 +15,7 @@
  */
 import React, { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { REPLY_LABELS } from "../../lib/constants.js";
 import { dueText, daysUntil } from "../../lib/format.js";
 import { cn } from "../../lib/cn.js";
@@ -47,7 +47,6 @@ const fullDate = new Intl.DateTimeFormat("en-IN", {
 });
 
 export function DeadlineRuler({ deadlines = [], className = "" }) {
-  const { cardRef, handlers } = useCardFx({ tilt: false, glow: true });
   const dayRefs = useRef([]);
 
   const today = useMemo(() => startOfDay(new Date()), []);
@@ -115,16 +114,16 @@ export function DeadlineRuler({ deadlines = [], className = "" }) {
   };
 
   return (
-    <section
-      ref={cardRef}
-      {...handlers}
-      aria-labelledby="deadline-ruler-title"
+    <SpotlightCard
       className={cn(
-        "card-fx rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none min-w-0",
+        "rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none min-w-0",
         className
       )}
     >
-      <div className="relative z-10">
+      <section
+        aria-labelledby="deadline-ruler-title"
+        className="relative z-10"
+      >
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-rule/60">
           <div className="min-w-0">
             <h2
@@ -300,8 +299,8 @@ export function DeadlineRuler({ deadlines = [], className = "" }) {
             Use arrow keys to move between days
           </span>
         </div>
-      </div>
-    </section>
+      </section>
+    </SpotlightCard>
   );
 }
 

@@ -202,10 +202,10 @@ export function UploadResumeDialog({ isOpen, onClose }) {
         }
       }}
       className={cn(
-        "backdrop:bg-black/40",
+        "backdrop:bg-[var(--backdrop)]",
         "m-auto p-6 rounded-[16px] bg-surface text-ink border border-rule",
-        "shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] max-w-[500px] w-[calc(100%-32px)]",
-        "transition-all duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+        "shadow-[var(--shadow-lift)] max-w-[500px] w-[calc(100%-32px)]",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
         "open:animate-in open:fade-in open:zoom-in-95 select-none"
       )}
     >
@@ -258,7 +258,7 @@ export function UploadResumeDialog({ isOpen, onClose }) {
               file ? `Selected file: ${file.name}` : "Upload resume file dropzone"
             }
             className={cn(
-              "p-6 rounded-[12px] border-2 border-dashed transition-all cursor-pointer text-center flex flex-col items-center justify-center gap-2",
+              "p-6 rounded-[12px] border-2 border-dashed transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer text-center flex flex-col items-center justify-center gap-2",
               isDragging
                 ? "border-primary bg-primary-soft/30"
                 : fieldErrors.file

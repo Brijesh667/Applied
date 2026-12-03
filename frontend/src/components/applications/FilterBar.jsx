@@ -211,7 +211,7 @@ export function FilterBar({
         className={cn(
           "sticky top-[var(--topbar-h)] z-30 bg-surface p-3 sm:p-4 mb-4 select-none transition-[box-shadow,border-radius] duration-200",
           isStuck
-            ? "rounded-b-[12px] rounded-t-none border-b border-rule border-t-0 shadow-[0_4px_12px_rgb(0_0_0_/_0.06)] dark:shadow-[0_4px_16px_rgb(0_0_0_/_0.35)]"
+            ? "rounded-b-[12px] rounded-t-none border-b border-rule border-t-0 shadow-[var(--shadow-lift)] dark:shadow-[var(--shadow-lift)]"
             : "rounded-[12px] border border-rule shadow-none"
         )}
       >
@@ -255,7 +255,7 @@ export function FilterBar({
               onClick={handleClearDesktop}
               className={cn(
                 "h-10 min-w-[150px] px-3.5 rounded-[8px] text-[14px] font-medium inline-flex items-center justify-center shrink-0 tabular-nums select-none",
-                "transition-all duration-180 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
+                "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-180 ease-[cubic-bezier(0.2,0.7,0.2,1)] focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
                 hasActiveFilters
                   ? "border border-primary bg-surface text-ink hover:bg-sunken/70 hover:border-[var(--color-primary-hover)] hover:-translate-y-px active:scale-[0.98] motion-reduce:transform-none cursor-pointer"
                   : "border border-rule/50 bg-transparent text-ink-soft opacity-40 cursor-not-allowed pointer-events-none"

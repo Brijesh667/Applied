@@ -44,7 +44,7 @@ export function Checkbox({
         >
           <span
             className={cn(
-              "w-2 h-2 rounded-[2px] bg-on-primary transition-all duration-120 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+              "w-2 h-2 rounded-[2px] bg-on-primary transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-120 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
               checked ? "scale-100 opacity-100" : "scale-50 opacity-0"
             )}
             aria-hidden="true"

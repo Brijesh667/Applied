@@ -194,7 +194,7 @@ export function MenuContent({
       role="menu"
       tabIndex={-1}
       className={cn(
-        "absolute z-50 min-w-[220px] rounded-[12px] bg-surface border border-rule p-1.5 shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] transition-all duration-120 motion-reduce:transition-none focus:outline-none",
+        "absolute z-50 min-w-[220px] rounded-[12px] bg-surface border border-rule p-1.5 shadow-[var(--shadow-lift)] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-120 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         sideStyles,
         alignStyles,
         className

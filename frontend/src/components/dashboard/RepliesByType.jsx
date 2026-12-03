@@ -3,13 +3,11 @@
  * Plain labels, a thin track and a count. No badges, no icons.
  */
 import React from "react";
-import { useCardFx } from "../../hooks/useCardFx.js";
+import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { REPLY_TYPES, REPLY_LABELS } from "../../lib/constants.js";
 import { cn } from "../../lib/cn.js";
 
 export function RepliesByType({ repliesByType = {}, className = "" }) {
-  const { cardRef, handlers } = useCardFx({ tilt: true, glow: true });
-
   const items = REPLY_TYPES.map((type) => ({
     type,
     label: REPLY_LABELS[type] || type,
@@ -21,17 +19,13 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
   const maxCount = items.length > 0 ? Math.max(...items.map((x) => x.count)) : 1;
 
   return (
-    <div
-      ref={cardRef}
-      {...handlers}
+    <SpotlightCard
       className={cn(
-        "card-fx card-fx-tilt rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
-      role="region"
-      aria-label="Replies by type"
     >
-      <div className="relative z-10">
+      <div className="relative z-10" role="region" aria-label="Replies by type">
         <h2 className="mb-4 text-[20px] font-bold leading-[1.2] text-ink">
           Replies by type
         </h2>
@@ -59,7 +53,7 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
                   >
                     <div
                       style={{ width: `${widthPercent}%` }}
-                      className="h-full rounded-full bg-primary/80 transition-all duration-300"
+                      className="h-full rounded-full bg-primary/80 transition-[width] duration-300"
                     />
                   </div>
                   <span className="w-8 shrink-0 text-right font-semibold text-ink tnum">
@@ -71,7 +65,7 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
           </ul>
         )}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 

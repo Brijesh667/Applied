@@ -1,7 +1,7 @@
 /**
  * ConfirmDialog component
  * Built on the native <dialog> element for automatic focus trapping and Escape key handling.
- * Radius: 16px, Overlay shadow: 0 12px 32px rgb(0 0 0 / 0.18).
+ * Radius: 16px, Overlay shadow uses the shared shadow token.
  */
 import React, { useEffect, useRef } from "react";
 import { cn } from "../../lib/cn.js";
@@ -55,10 +55,10 @@ export function ConfirmDialog({
       onCancel={handleCancel}
       onClick={handleBackdropClick}
       className={cn(
-        "backdrop:bg-black/40",
+        "backdrop:bg-[var(--backdrop)]",
         "m-auto p-6 rounded-[16px] bg-surface text-ink border border-rule",
-        "shadow-[0_12px_32px_rgb(0_0_0_/_0.18)] max-w-[440px] w-[calc(100%-32px)]",
-        "transition-all duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+        "shadow-[var(--shadow-lift)] max-w-[440px] w-[calc(100%-32px)]",
+        "transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
         "open:animate-in open:fade-in open:zoom-in-95",
         className
       )}

@@ -137,6 +137,8 @@ html {
   --glow-alpha-page: 0.08;
   --glow-alpha-card: 0.10;
   --hero-glow-alpha: 0.14;
+  --color-due-soon: #FBBF24;
+  --color-due-soon-soft: rgb(251 191 36 / 0.2);
   --shadow-lift: 0 10px 24px rgb(30 18 51 / 0.12);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 90ms;
@@ -193,17 +195,17 @@ html {
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #0B0716;
-  --color-surface: #151022;
-  --color-sunken: #0F0A1C;
-  --color-rule: #2A2140;
-  --color-ink: #F4F0FA;
-  --color-ink-soft: #A99BC4;
-  --color-placeholder: #8577A3;
-  --color-primary: #7C3AED;
-  --color-primary-hover: #8B5CF6;
+  --color-paper: #050505;
+  --color-surface: #0F0F0F;
+  --color-sunken: #080808;
+  --color-rule: #262626;
+  --color-ink: #F5F5F5;
+  --color-ink-soft: #A1A1AA;
+  --color-placeholder: #71717A;
+  --color-primary: #8B5CF6;
+  --color-primary-hover: #A78BFA;
   --color-on-primary: #FFFFFF;
-  --color-primary-soft: #241637;
+  --color-primary-soft: #211633;
   --color-primary-tint: #4C2F7A;
   --color-danger: #F87171;
   --color-danger-bg: #3A1520;
@@ -219,32 +221,66 @@ html {
   --color-status-rejected-fg: #FCA5A5;
   --color-status-rejected-bg: #3A1B22;
 
+  --color-due-soon: #FBBF24;
+  --color-due-soon-soft: rgb(251 191 36 / 0.2);
   --outline-focus: var(--color-primary);
 
   --topbar-h: 56px;
   --glow-rgb: 139 92 246;
-  --glow-alpha-page: 0.14;
-  --glow-alpha-card: 0.15;
-  --hero-glow-alpha: 0.20;
-  --shadow-lift: 0 10px 24px rgb(0 0 0 / 0.5);
+  --glow-alpha-page: 0.12;
+  --glow-alpha-card: 0.12;
+  --hero-glow-alpha: 0.18;
+  --shadow-lift: 0 10px 24px rgb(0 0 0 / 0.65);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 90ms;
   --dur-hover: 180ms;
   --dur-ripple: 520ms;
 
-  --backdrop: rgb(0 0 0 / 0.22);
+  --backdrop: rgb(0 0 0 / 0.35);
   --backdrop-auth: var(--backdrop);
-  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.55);
-  --auth-bg: #120C20;
-  --auth-field: #1B132C;
-  --auth-border: #34254F;
-  --auth-border-hover: #4B3570;
-  --auth-ink: #F4F0FA;
-  --auth-ink-soft: #A99BC4;
-  --auth-primary: #7C3AED;
-  --auth-primary-hover: #8B5CF6;
+  --shadow-dialog-auth: 0 24px 64px rgb(0 0 0 / 0.7);
+  --auth-bg: #080808;
+  --auth-field: #121212;
+  --auth-border: #2E2E2E;
+  --auth-border-hover: #4A4A4A;
+  --auth-ink: #F5F5F5;
+  --auth-ink-soft: #A1A1AA;
+  --auth-primary: #8B5CF6;
+  --auth-primary-hover: #A78BFA;
   --auth-on-primary: #FFFFFF;
   --auth-glow: 139 92 246;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-sunken);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sunken);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-primary);
+  --chart-1: #8B5CF6;
+  --chart-2: #60A5FA;
+  --chart-3: #34D399;
+  --chart-4: #F87171;
+  --chart-5: #A1A1AA;
+  --sidebar: var(--color-sunken);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-on-primary);
+  --sidebar-accent: var(--color-primary-soft);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-primary);
 }
 
 @media (min-width: 768px) {
@@ -365,14 +401,6 @@ body {
     opacity: 1 !important;
   }
 
-  .app-card,
-  .app-card:hover,
-  .app-card:active,
-  .app-card:has(a:focus-visible),
-  .card-fx,
-  .card-fx-tilt,
-  .card-fx-tilt:hover,
-  .card-fx-tilt:active,
   .btn-interactive,
   .btn-interactive:hover,
   .btn-interactive:active,
@@ -383,8 +411,6 @@ body {
     transform: none !important;
   }
 
-  .app-card::before,
-  .card-fx::before,
   .btn-ripple,
   .card-spotlight,
   .page-cursor-glow,
@@ -408,89 +434,11 @@ body {
   }
 }
 
-/* ==========================================================================
-   Card Interactions (Shared 3D tilt + cursor glow)
-   ========================================================================== */
-
-/* Glow spotlight base */
-.card-fx {
-  position: relative;
-  transition: border-color var(--dur-hover) var(--ease-out);
-}
-
-.card-fx::before,
-.app-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    200px circle at var(--mx, -9999px) var(--my, -9999px),
-    rgb(var(--glow-rgb) / var(--glow-alpha-card)),
-    transparent 100%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 200ms var(--ease-out);
-  z-index: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card-fx:hover::before,
-  .app-card:hover::before {
-    opacity: 1;
-  }
-}
-
-/* 3D tilt + glow */
-.card-fx-tilt,
-.app-card {
-  --rx: 0deg;
-  --ry: 0deg;
-  position: relative;
-  container-type: inline-size;
-  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0px);
-  transition: transform 200ms var(--ease-out),
-              border-color var(--dur-hover) var(--ease-out);
-}
-
-/* Card Mark as done button: full-width on card container widths under 260px */
+/* Card mark-as-done button: full-width in narrow cards */
 @container (max-width: 260px) {
   .app-card-mark-done-btn {
     width: 100% !important;
   }
-}
-
-/* Pointer device hover for tilted cards */
-@media (hover: hover) and (pointer: fine) {
-  .card-fx-tilt:hover,
-  .app-card:hover {
-    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px);
-    border-color: var(--color-ink-soft);
-    will-change: transform;
-    transition: transform 0s, border-color var(--dur-hover) var(--ease-out);
-  }
-
-  .card-fx-tilt:hover .card-company-link,
-  .app-card:hover .card-company-link {
-    background-size: 100% 1.5px;
-  }
-
-  .card-fx-tilt:active,
-  .app-card:active {
-    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0px) scale(0.995);
-    transition-duration: var(--dur-press);
-  }
-}
-
-/* Company link left-to-right underline */
-.card-company-link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 0% 1.5px;
-  transition: background-size var(--dur-hover) var(--ease-out);
-  text-decoration: none !important;
 }
 
 /* Newly loaded cards entrance animation (staggered 8px slide-up + fade) */
@@ -639,26 +587,26 @@ body {
    ========================================================================== */
 .landing-shell {
   color-scheme: dark;
-  --color-paper: #090612;
-  --color-surface: #120B21;
-  --color-sunken: #0B0716;
-  --color-rule: #2A1D45;
-  --color-ink: #F6F1FF;
-  --color-ink-soft: #B8A8D9;
-  --color-placeholder: #8E7CB2;
-  --color-primary: #9B6CFF;
-  --color-primary-hover: #B894FF;
-  --color-on-primary: #160A2C;
-  --color-primary-soft: #24143F;
-  --color-primary-tint: #54318A;
-  --color-danger: #FB7185;
-  --color-danger-bg: #3D1525;
-  --color-danger-tint: #83324D;
-  --color-danger-hover: #FDA4AF;
+  --color-paper: #050505;
+  --color-surface: #0F0F0F;
+  --color-sunken: #080808;
+  --color-rule: #262626;
+  --color-ink: #F5F5F5;
+  --color-ink-soft: #A1A1AA;
+  --color-placeholder: #71717A;
+  --color-primary: #8B5CF6;
+  --color-primary-hover: #A78BFA;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #211633;
+  --color-primary-tint: #4C2F7A;
+  --color-danger: #F87171;
+  --color-danger-bg: #3A1520;
+  --color-danger-tint: #7A2E3D;
+  --color-danger-hover: #FCA5A5;
 
-  --glow-rgb: 155 108 255;
-  --glow-alpha-page: 0.22;
-  --glow-alpha-card: 0.14;
+  --glow-rgb: 139 92 246;
+  --glow-alpha-page: 0.16;
+  --glow-alpha-card: 0.12;
   --shadow-lift: 0 30px 80px rgb(0 0 0 / 0.6);
 
   --background: var(--color-paper);
@@ -667,8 +615,8 @@ body {
   --card-foreground: var(--color-ink);
   --popover: var(--color-surface);
   --popover-foreground: var(--color-ink);
-  --primary: #9B6CFF;
-  --primary-foreground: #160A2C;
+  --primary: #8B5CF6;
+  --primary-foreground: #FFFFFF;
   --secondary: var(--color-sunken);
   --secondary-foreground: var(--color-ink);
   --muted: var(--color-sunken);
@@ -679,6 +627,11 @@ body {
   --border: var(--color-rule);
   --input: var(--color-rule);
   --ring: var(--color-primary);
+  --chart-1: #8B5CF6;
+  --chart-2: #60A5FA;
+  --chart-3: #34D399;
+  --chart-4: #F87171;
+  --chart-5: #A1A1AA;
   --radius: 0.875rem;
   --sidebar: var(--color-sunken);
   --sidebar-foreground: var(--color-ink);
@@ -695,12 +648,12 @@ body {
 
 html:has(.landing-shell) {
   color-scheme: dark;
-  background-color: #090612;
-  scrollbar-color: #2A1D45 transparent;
+  background-color: var(--color-paper);
+  scrollbar-color: var(--color-rule) transparent;
 }
 
 html:has(.landing-shell) body {
-  background-color: #090612;
+  background-color: var(--color-paper);
 }
 
 .landing-display {
@@ -772,120 +725,64 @@ html:has(.landing-shell) body {
 .landing-accent {
   background-image: linear-gradient(
     180deg,
-    #f3e8ff 0%,
-    #d8b4fe 34%,
-    #a855f7 68%,
-    #7c3aed 100%
+    var(--color-ink) 0%,
+    var(--color-status-applied-fg) 45%,
+    var(--color-primary) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Two soft violet ribbons behind the hero. Pure CSS, no SVG. */
-.landing-wave {
-  position: absolute;
-  z-index: 0;
-  width: 86rem;
-  height: 50rem;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(26px);
-  opacity: 0.72;
-  mix-blend-mode: screen;
-}
-
-.landing-wave::before,
-.landing-wave::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px solid rgb(216 180 254 / 0.32);
-  box-shadow:
-    0 0 70px 8px rgb(139 92 246 / 0.22),
-    inset 0 0 60px rgb(139 92 246 / 0.12);
-}
-.landing-wave::before {
-  inset: 15%;
-}
-.landing-wave::after {
-  inset: 27%;
-  border-color: rgb(196 181 253 / 0.18);
-}
-.landing-wave-left {
-  top: 18rem;
-  left: -48rem;
-  background: conic-gradient(
-    from 110deg at 58% 50%,
-    transparent 0deg,
-    rgb(139 92 246 / 0.46) 70deg,
-    rgb(192 132 252 / 0.3) 120deg,
-    transparent 190deg
-  );
-  transform: rotate(-14deg);
-}
-.landing-wave-right {
-  top: 26rem;
-  right: -48rem;
-  background: conic-gradient(
-    from 240deg at 42% 50%,
-    transparent 0deg,
-    rgb(139 92 246 / 0.42) 70deg,
-    rgb(192 132 252 / 0.26) 120deg,
-    transparent 190deg
-  );
-  transform: rotate(12deg);
-}
-
 .landing-shot {
-  background-color: #0B0716;
+  background-color: var(--color-paper);
 }
 
 
 
 /* Dedicated auth page */
 .auth-page {
-  background-color: #0b0716;
+  background-color: var(--color-paper);
 }
 
 .auth-form-panel {
   background:
     radial-gradient(
       ellipse 70% 55% at 12% 0%,
-      rgb(var(--glow-rgb) / 0.14),
+      color-mix(in srgb, var(--color-primary) 16%, transparent),
       transparent 72%
     ),
-    #0b0716;
+    var(--color-paper);
 }
 
 .auth-panel {
   background:
     radial-gradient(
       ellipse 65% 60% at 8% 8%,
-      rgb(139 92 246 / 0.85),
+      color-mix(in srgb, var(--color-primary) 75%, transparent),
       transparent 62%
     ),
     radial-gradient(
       ellipse 62% 58% at 94% 78%,
-      rgb(219 39 119 / 0.72),
+      color-mix(in srgb, var(--color-status-rejected-fg) 55%, transparent),
       transparent 64%
     ),
     radial-gradient(
       ellipse 48% 45% at 92% 6%,
-      rgb(245 158 11 / 0.42),
+      color-mix(in srgb, var(--color-due-soon) 35%, transparent),
       transparent 62%
     ),
     radial-gradient(
       ellipse 45% 50% at 25% 92%,
-      rgb(16 185 129 / 0.2),
+      color-mix(in srgb, var(--color-status-offer-fg) 18%, transparent),
       transparent 60%
     ),
-    #120b22;
+    var(--color-sunken);
 }
 
 .auth-dots {
   background-image: radial-gradient(
-    rgb(255 255 255 / 0.22) 1px,
+    color-mix(in srgb, var(--color-ink) 22%, transparent) 1px,
     transparent 1px
   );
   background-size: 15px 15px;
@@ -945,7 +842,7 @@ html:has(.landing-shell) body {
   border-width: 1px;
   border-style: solid;
   border-radius: 16px;
-  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  box-shadow: var(--shadow-lift);
   transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
 
   /* Scoped token remapping */
@@ -960,34 +857,34 @@ html:has(.landing-shell) body {
   --color-primary-hover: var(--auth-primary-hover);
   --color-on-primary: var(--auth-on-primary);
 
-  /* Danger tokens inside auth dialog that pass AA on the espresso surface */
-  --color-danger: #E9856F;
-  --color-danger-bg: #3A211C;
-  --color-danger-tint: #7C4033;
-  --color-danger-hover: #F09B86;
+  /* Danger tokens inside the auth dialog */
+  --color-danger: #FCA5A5;
+  --color-danger-bg: #3A1520;
+  --color-danger-tint: #7A2E3D;
+  --color-danger-hover: #FECACA;
 }
 
 /* Hover glow: fine pointer & hover capable */
 @media (hover: hover) and (pointer: fine) {
   .auth-dialog:hover {
     border-color: var(--auth-border-hover) !important;
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.35);
+    box-shadow: var(--shadow-lift);
   }
 }
 
 /* Typing / Focus-within state (wins over hover) */
 @keyframes auth-dialog-pulse {
   0%, 100% {
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.4);
+    box-shadow: var(--shadow-lift);
   }
   50% {
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35), 0 0 36px 6px rgb(var(--auth-glow) / 0.6);
+    box-shadow: var(--shadow-lift);
   }
 }
 
 .auth-dialog:focus-within {
   border-color: var(--auth-primary) !important;
-  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5);
+  box-shadow: var(--shadow-lift);
   animation: auth-dialog-pulse 2s ease-in-out infinite;
 }
 
@@ -996,7 +893,7 @@ html:has(.landing-shell) body {
 .auth-dialog input:focus-visible {
   border-color: var(--auth-primary) !important;
   box-shadow: 0 0 0 3px rgb(var(--auth-glow) / 0.25) !important;
-  outline: none !important;
+  outline: 2px solid var(--auth-primary) !important;
 }
 
 /* Keyboard visible focus ring on buttons and links */
@@ -1025,7 +922,7 @@ html:has(.landing-shell) body {
   }
   .auth-dialog:focus-within {
     animation: none !important;
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5) !important;
+    box-shadow: var(--shadow-lift) !important;
   }
 }
 

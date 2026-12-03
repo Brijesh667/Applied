@@ -1,8 +1,9 @@
 /**
  * Textarea component
- * Accessible, token-styled multi-line textarea.
+ * App-facing wrapper around the installed StashUI textarea primitive.
  */
 import React, { forwardRef } from "react";
+import { Textarea as StashTextarea } from "./stash-textarea.jsx";
 import { cn } from "../../lib/cn.js";
 
 export const Textarea = forwardRef(function Textarea(
@@ -10,11 +11,11 @@ export const Textarea = forwardRef(function Textarea(
   ref
 ) {
   return (
-    <textarea
+    <StashTextarea
       ref={ref}
       rows={rows}
       className={cn(
-        "w-full p-3 rounded-[8px] border border-rule bg-sunken text-ink placeholder:text-placeholder text-[16px] leading-[24px] transition-colors duration-120 focus:bg-surface focus:outline-none focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed resize-y",
+        "min-h-[96px] rounded-[8px] border-rule bg-sunken px-3 py-2 text-[16px] leading-[24px] placeholder:text-placeholder focus-visible:border-primary focus-visible:ring-primary/25 dark:bg-sunken",
         className
       )}
       {...props}

@@ -12,7 +12,7 @@ export function AssistantLauncher() {
   return (
     <Button
       aria-haspopup="dialog"
-      className="fixed right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-40 h-11 gap-2 rounded-full px-4 text-[13px] font-semibold shadow-[0_18px_44px_-18px_rgb(var(--glow-rgb)/0.85)] ring-1 ring-primary-tint/30 md:bottom-6 lg:hidden"
+      className="fixed right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-40 h-11 gap-2 rounded-full px-4 text-[13px] font-semibold shadow-[var(--shadow-lift)] ring-1 ring-primary-tint/30 md:bottom-6 lg:hidden"
       onClick={open}
       size="md"
     >

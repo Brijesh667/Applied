@@ -218,7 +218,7 @@ export const PredictiveText = forwardRef(function PredictiveText(
                 : { type: "spring", stiffness: 500, damping: 32 }
             }
             id={suggestionId}
-            className="absolute bottom-[calc(100%+8px)] left-0 z-20 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-rule bg-surface p-1 shadow-[0_10px_24px_-18px_rgb(0_0_0_/_0.6)] [scrollbar-width:none]"
+            className="absolute bottom-[calc(100%+8px)] left-0 z-20 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-rule bg-surface p-1 shadow-[var(--shadow-lift)] [scrollbar-width:none]"
             role="listbox"
             aria-label="Word suggestions"
           >
@@ -268,7 +268,7 @@ export const PredictiveText = forwardRef(function PredictiveText(
           onClick={handleSend}
           disabled={disabled || busy || !text.trim()}
           aria-label="Send message"
-          className="absolute right-2 bottom-2 inline-grid size-9 place-items-center rounded-full bg-primary text-on-primary shadow-[0_8px_18px_-8px_rgb(var(--glow-rgb)/0.8)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:bg-sunken disabled:text-ink-soft disabled:opacity-100 disabled:shadow-none"
+          className="absolute right-2 bottom-2 inline-grid size-9 place-items-center rounded-full bg-primary text-on-primary shadow-[var(--shadow-lift)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:bg-sunken disabled:text-ink-soft disabled:opacity-100 disabled:shadow-none"
         >
           {busy ? (
             <Spinner className="size-4" />

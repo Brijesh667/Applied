@@ -68,7 +68,7 @@ export function BottomNav() {
       value={activeValue}
       scrollBehavior="none"
       aria-label="Mobile navigation"
-      className="fixed right-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 z-40 rounded-[18px] border border-rule bg-surface p-1 shadow-[0_16px_36px_-24px_rgb(0_0_0_/_0.65)] md:hidden"
+      className="fixed right-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 z-40 rounded-[18px] border border-rule bg-surface p-1 shadow-[var(--shadow-lift)] md:hidden"
     >
       <BottomNavigationHighlight className="absolute inset-0 rounded-[13px] bg-primary-soft">
         <div className="flex w-full items-stretch gap-0.5">

@@ -1,8 +1,9 @@
 /**
  * Input component
- * Accessible, token-styled single-line input.
+ * App-facing wrapper around the installed StashUI input primitive.
  */
 import React, { forwardRef } from "react";
+import { Input as StashInput } from "./stash-input.jsx";
 import { cn } from "../../lib/cn.js";
 
 export const Input = forwardRef(function Input(
@@ -10,11 +11,11 @@ export const Input = forwardRef(function Input(
   ref
 ) {
   return (
-    <input
+    <StashInput
       ref={ref}
       type={type}
       className={cn(
-        "w-full h-10 px-3 rounded-[8px] border border-rule bg-sunken text-ink placeholder:text-placeholder text-[16px] leading-[24px] transition-colors duration-120 focus:bg-surface focus:outline-none focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
+        "h-10 rounded-[8px] border-rule bg-sunken px-3 text-[16px] leading-[24px] placeholder:text-placeholder focus-visible:border-primary focus-visible:ring-primary/25 dark:bg-sunken",
         className
       )}
       {...props}
