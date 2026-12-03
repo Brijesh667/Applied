@@ -221,17 +221,19 @@ function cleanJsonSchema(schema) {
 }
 
 function declaration(name, description, schema) {
-  if (!schema) {
-    return { name, description, parametersJsonSchema: { type: "object", properties: {} } };
-  }
   return {
-    name,
-    description,
-    parametersJsonSchema: cleanJsonSchema(z.toJSONSchema(schema)),
+    type: "function",
+    function: {
+      name,
+      description,
+      parameters: schema
+        ? cleanJsonSchema(z.toJSONSchema(schema))
+        : { type: "object", properties: {} },
+    },
   };
 }
 
-export const toolDeclarations = [
+export const assistantTools = [
   declaration(
     "save_application",
     "Create an application from a pasted job post. Pass every field you can extract. If company or role is missing the tool returns the missing fields and keeps a draft for the next message. Set fresh=true for a new job post.",
@@ -278,5 +280,5 @@ export default {
   updateApplicationArgs,
   addReplyArgs,
   completeReplyArgs,
-  toolDeclarations,
+  assistantTools,
 };

@@ -15,7 +15,8 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 export const getAssistantStatus = asyncHandler(async (_req, res) => {
   return res.status(200).json({
     available: isAssistantConfigured(),
-    model: config.googleModel || "gemini-2.5-flash",
+    provider: "opencode",
+    model: config.opencodeModel || "deepseek-v4.1-flash",
   });
 });
 
@@ -23,7 +24,7 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
   if (!isAssistantConfigured()) {
     return res.status(503).json({
       message:
-        "The assistant is not configured. Add GOOGLE_API_KEY on the server.",
+        "The assistant is not configured. Add OPENCODE_API_KEY on the server.",
     });
   }
 
@@ -42,6 +43,7 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
       memory,
       message,
       clientContext: context,
+      sessionId: req.sessionID || String(req.session.userId),
     });
 
     saveAssistantMemory(req.session, memory);

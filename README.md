@@ -50,7 +50,7 @@ Applied replaces the spreadsheet, the notes app, and the half-dozen job boards y
 
 **Frontend** — React 18, Vite 6, Tailwind CSS v4 with semantic token variables, TanStack Query v5, React Router v7, Motion, Lucide, Sonner, self-hosted Schibsted Grotesk, with Fraunces on the landing display.
 
-**Backend** — Node.js (ES modules), Express 5, MongoDB + Mongoose, `express-session` + `connect-mongo`, Zod, bcrypt, Helmet, rate limiters, Multer, Cloudinary, `pdf-parse`, `mammoth`, Anthropic Claude / Google Gemini, and six job APIs.
+**Backend** — Node.js (ES modules), Express 5, MongoDB + Mongoose, `express-session` + `connect-mongo`, Zod, bcrypt, Helmet, rate limiters, Multer, Cloudinary, `pdf-parse`, `mammoth`, Anthropic Claude / Google Gemini for resume parsing and ranking, OpenCode Go for the assistant, and six job APIs.
 
 **Design** — violet-night tokens, a fixed text-only dashboard sidebar, plain-text KPI/status labels, a CSS status donut, Fraunces display headings on the landing, reduced-motion support. The full system lives in [`frontend/DESIGN.md`](frontend/DESIGN.md).
 
@@ -65,7 +65,7 @@ flowchart LR
     API["Express 5<br/>REST + sessions"]
     DB[("MongoDB Atlas")]
     Cloud["Cloudinary<br/>resume files"]
-    AI["Claude / Gemini"]
+    AI["Claude / Gemini<br/>OpenCode Go"]
     Jobs["Adzuna · JSearch · Jooble<br/>Careerjet · Himalayas · RemoteOK"]
 
     Browser --> Proxy --> API

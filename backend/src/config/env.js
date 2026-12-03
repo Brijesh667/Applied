@@ -27,6 +27,12 @@ const envSchema = z
     ANTHROPIC_MODEL: z.string().default("claude-haiku-5-5"),
     GOOGLE_API_KEY: z.string().optional(),
     GOOGLE_MODEL: z.string().default("gemini-2.5-flash"),
+    OPENCODE_API_KEY: z.string().optional(),
+    OPENCODE_BASE_URL: z
+      .string()
+      .min(1)
+      .default("https://opencode.ai/inference/go/openai/v1"),
+    OPENCODE_MODEL: z.string().min(1).default("deepseek-v4.1-flash"),
     ADZUNA_APP_ID: z.string().optional(),
     ADZUNA_APP_KEY: z.string().optional(),
     JSEARCH_API_KEY: z.string().optional(),
@@ -84,6 +90,10 @@ const isKeyMissing =
 
 if (isKeyMissing) {
   console.warn("AI parsing disabled");
+}
+
+if (!parsed.data.OPENCODE_API_KEY) {
+  console.warn("Assistant disabled (OPENCODE_API_KEY missing)");
 }
 
 export const CAREERJET_SUPPORTED_LOCALES = new Set([
@@ -240,6 +250,9 @@ export const config = {
   anthropicModel: parsed.data.ANTHROPIC_MODEL,
   googleApiKey: parsed.data.GOOGLE_API_KEY,
   googleModel: parsed.data.GOOGLE_MODEL,
+  opencodeApiKey: parsed.data.OPENCODE_API_KEY,
+  opencodeBaseUrl: parsed.data.OPENCODE_BASE_URL,
+  opencodeModel: parsed.data.OPENCODE_MODEL,
   adzunaAppId: parsed.data.ADZUNA_APP_ID,
   adzunaAppKey: parsed.data.ADZUNA_APP_KEY,
   jsearchApiKey: parsed.data.JSEARCH_API_KEY,

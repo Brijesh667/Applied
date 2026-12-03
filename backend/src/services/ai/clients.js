@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { GoogleGenAI } from "@google/genai";
+import OpenAI from "openai";
 import config from "../../config/env.js";
 import {
   RESUME_PARSE_TIMEOUT_MS,
@@ -12,7 +13,7 @@ let defaultGoogleClient = null;
 
 let rankAnthropicClient = null;
 let rankGoogleClient = null;
-let assistantGoogleClient = null;
+let assistantOpenCodeClient = null;
 
 /**
  * Custom AI Error class used across AI services.
@@ -114,31 +115,35 @@ export function getGoogleRankClient() {
 }
 
 /**
- * Assistant configuration is independent from the resume/ranking provider, so
- * the chat keeps working with a Google key even when AI_PROVIDER=anthropic.
+ * Assistant configuration is independent from the resume/ranking provider.
+ * The chat uses OpenCode Go and does not need a Gemini key.
  */
 export function isAssistantConfigured() {
-  return Boolean(config.googleApiKey && config.googleApiKey.trim());
+  return Boolean(config.opencodeApiKey && config.opencodeApiKey.trim());
 }
 
 /**
- * Returns a Google GenAI client for the application assistant.
+ * Returns an OpenAI-compatible client for the OpenCode Go assistant.
  */
-export function getGoogleAssistantClient() {
-  if (!config.googleApiKey) {
-    throw new AiError("AI_UNAVAILABLE", "Google API key is not configured");
+export function getOpenCodeAssistantClient() {
+  if (!config.opencodeApiKey) {
+    throw new AiError(
+      "AI_UNAVAILABLE",
+      "OpenCode API key is not configured",
+    );
   }
-  if (!assistantGoogleClient) {
-    assistantGoogleClient = new GoogleGenAI({
-      apiKey: config.googleApiKey,
-      httpOptions: {
-        apiVersion: "v1beta",
-        timeout: ASSISTANT_TIMEOUT_MS,
-        retryOptions: { attempts: 2 },
+  if (!assistantOpenCodeClient) {
+    assistantOpenCodeClient = new OpenAI({
+      apiKey: config.opencodeApiKey,
+      baseURL: config.opencodeBaseUrl,
+      defaultHeaders: {
+        "User-Agent": "applied-backend/1.0",
       },
+      timeout: ASSISTANT_TIMEOUT_MS,
+      maxRetries: 2,
     });
   }
-  return assistantGoogleClient;
+  return assistantOpenCodeClient;
 }
 
 /**
@@ -208,6 +213,6 @@ export default {
   getGoogleResumeClient,
   getAnthropicRankClient,
   getGoogleRankClient,
-  getGoogleAssistantClient,
+  getOpenCodeAssistantClient,
   classifyAiError,
 };

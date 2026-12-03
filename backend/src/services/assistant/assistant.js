@@ -1,5 +1,4 @@
-import { createPartFromFunctionResponse } from "@google/genai";
-import { getGoogleAssistantClient } from "../ai/clients.js";
+import { getOpenCodeAssistantClient } from "../ai/clients.js";
 import config from "../../config/env.js";
 import {
   ASSISTANT_MAX_OUTPUT_TOKENS,
@@ -8,7 +7,7 @@ import {
   ASSISTANT_SCOPE_REFUSAL,
 } from "../../config/constants.js";
 import { executeTool } from "./tools.js";
-import { toolDeclarations } from "./schemas.js";
+import { assistantTools } from "./schemas.js";
 import { buildSystemPrompt, buildUserContent } from "./prompt.js";
 
 function cleanReply(value) {
@@ -38,8 +37,26 @@ function fallbackReply(actions) {
   }
 }
 
+function parseToolArguments(raw) {
+  if (!raw) return {};
+  if (typeof raw === "object") return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
+function stringifyToolResponse(value) {
+  try {
+    return JSON.stringify(value ?? {});
+  } catch {
+    return JSON.stringify({ error: "Tool response could not be serialized" });
+  }
+}
+
 /**
- * Runs one assistant turn with a bounded Gemini tool loop.
+ * Runs one assistant turn with a bounded OpenCode (OpenAI-compatible) tool loop.
  *
  * @param {Object} params
  * @param {string} params.userId
@@ -47,6 +64,7 @@ function fallbackReply(actions) {
  * @param {Object} params.memory Mutable session memory
  * @param {string} params.message Current user message only
  * @param {Object} params.clientContext Route/timezone hints from the client
+ * @param {string} [params.sessionId] Stable conversation id for OpenCode routing
  * @returns {Promise<{reply: string, actions: Array}>}
  */
 export async function runAssistant({
@@ -55,21 +73,25 @@ export async function runAssistant({
   memory,
   message,
   clientContext,
+  sessionId,
 }) {
-  const client = getGoogleAssistantClient();
-  const model = config.googleModel || "gemini-2.5-flash";
-  const contents = [
+  const client = getOpenCodeAssistantClient();
+  const model = config.opencodeModel || "deepseek-v4.1-flash";
+  const messages = [
+    {
+      role: "system",
+      content: buildSystemPrompt({
+        userName,
+        timezone: clientContext?.timezone,
+      }),
+    },
     {
       role: "user",
-      parts: [
-        {
-          text: buildUserContent({
-            message,
-            memory,
-            clientContext,
-          }),
-        },
-      ],
+      content: buildUserContent({
+        message,
+        memory,
+        clientContext,
+      }),
     },
   ];
   const actions = [];
@@ -77,48 +99,53 @@ export async function runAssistant({
 
   try {
     for (let round = 0; round < ASSISTANT_MAX_TOOL_ROUNDS; round += 1) {
-      const response = await client.models.generateContent({
-        model,
-        contents,
-        config: {
-          systemInstruction: buildSystemPrompt({
-            userName,
-            timezone: clientContext?.timezone,
-          }),
+      const response = await client.chat.completions.create(
+        {
+          model,
+          messages,
+          tools: assistantTools,
+          tool_choice: "auto",
           temperature: 0.2,
-          maxOutputTokens: ASSISTANT_MAX_OUTPUT_TOKENS,
-          tools: [{ functionDeclarations: toolDeclarations }],
+          max_tokens: ASSISTANT_MAX_OUTPUT_TOKENS,
         },
-      });
-
-      const calls = (response.functionCalls || []).slice(
-        0,
-        ASSISTANT_MAX_TOOL_CALLS_PER_ROUND,
+        {
+          headers: {
+            "x-opencode-session": sessionId || String(userId),
+          },
+        },
       );
+
+      const assistantMessage = response.choices?.[0]?.message;
+      const calls = (assistantMessage?.tool_calls || [])
+        .slice(0, ASSISTANT_MAX_TOOL_CALLS_PER_ROUND)
+        .map((call, index) => ({
+          ...call,
+          id: call.id || `call_${round}_${index}`,
+        }));
 
       if (calls.length === 0) {
         if (usedTools === 0) {
           return { reply: ASSISTANT_SCOPE_REFUSAL, actions: [] };
         }
-        const reply = cleanReply(response.text) || fallbackReply(actions);
+        const reply =
+          cleanReply(assistantMessage?.content) || fallbackReply(actions);
         return { reply, actions };
       }
 
-      const modelContent = response.candidates?.[0]?.content;
-      if (modelContent) {
-        contents.push(modelContent);
-      } else {
-        contents.push({
-          role: "model",
-          parts: calls.map((call) => ({ functionCall: call })),
-        });
-      }
+      messages.push({
+        role: "assistant",
+        content: assistantMessage?.content ?? null,
+        tool_calls: calls,
+        ...(assistantMessage?.reasoning_content
+          ? { reasoning_content: assistantMessage.reasoning_content }
+          : {}),
+      });
 
-      const functionResponses = [];
-      for (let index = 0; index < calls.length; index += 1) {
-        const call = calls[index];
+      for (const call of calls) {
         usedTools += 1;
-        const result = await executeTool(call.name, call.args || {}, {
+        const name = call.function?.name;
+        const args = parseToolArguments(call.function?.arguments);
+        const result = await executeTool(name, args, {
           userId,
           userName,
           memory,
@@ -129,16 +156,12 @@ export async function runAssistant({
           actions.push(...result.actions);
         }
 
-        functionResponses.push(
-          createPartFromFunctionResponse(
-            call.id || `${call.name}-${index}`,
-            call.name,
-            result.toolResponse,
-          ),
-        );
+        messages.push({
+          role: "tool",
+          tool_call_id: call.id,
+          content: stringifyToolResponse(result.toolResponse),
+        });
       }
-
-      contents.push({ role: "user", parts: functionResponses });
     }
   } catch (error) {
     // If a tool already changed the database, report that success instead of
@@ -161,4 +184,5 @@ export async function runAssistant({
   };
 }
 
+export { parseToolArguments };
 export default runAssistant;

@@ -81,6 +81,9 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 | `ANTHROPIC_MODEL` | No | `claude-haiku-5-5` | Optional Claude model identifier for resume parsing (default: `claude-haiku-5-5`). |
 | `GOOGLE_API_KEY` | No | `AIzaSy...` | Optional Google API key for Gemini resume parsing. If omitted while `AI_PROVIDER=google`, server boots with "AI parsing disabled" warning and resumes receive `parseError: "ai_unavailable"`. Never log or return in responses. |
 | `GOOGLE_MODEL` | No | `gemini-2.5-flash` | Optional Gemini model identifier for resume parsing (default: `gemini-2.5-flash`). |
+| `OPENCODE_API_KEY` | **Yes (assistant)** | `oc_sk_...` | OpenCode Go API key for the in-app assistant. Never log or return in responses. |
+| `OPENCODE_BASE_URL` | No | `https://opencode.ai/inference/go/openai/v1` | OpenAI-compatible OpenCode Go base URL. |
+| `OPENCODE_MODEL` | No | `deepseek-v4.1-flash` | Tool-capable OpenCode Go model for the assistant. |
 | `ADZUNA_APP_ID` | No | `your_app_id` | Optional Adzuna Application ID for job search. Provider enabled only if both ID and Key exist. |
 | `ADZUNA_APP_KEY` | No | `your_app_key` | Optional Adzuna Application Key for job search. Never log or return in responses. |
 | `JSEARCH_API_KEY` | No | `your_rapidapi_key` | Optional RapidAPI key for JSearch job search. Spend carefully (free quota is ~100-200 requests/month). |
@@ -111,6 +114,14 @@ The backend supports switchable AI providers for extracting skills, target roles
   Set `AI_PROVIDER=google`, provide `GOOGLE_API_KEY`, and optionally specify `GOOGLE_MODEL` (default: `gemini-2.5-flash`).
 
 If the API key for the active provider is missing, the backend boots normally with an `AI parsing disabled` warning, and resumes are marked with `parseStatus: "failed"` and `parseError: "ai_unavailable"`.
+
+### Configuring the In-App Assistant
+The assistant uses **OpenCode Go** and is independent of `AI_PROVIDER` above:
+- Set `OPENCODE_API_KEY` to an OpenCode Go key.
+- `OPENCODE_BASE_URL` defaults to `https://opencode.ai/inference/go/openai/v1`.
+- `OPENCODE_MODEL` defaults to `deepseek-v4.1-flash`, which supports tool calling.
+- The free `deepseek-v4.1-flash-free` model only works inside OpenCode, not from this backend.
+- Without `OPENCODE_API_KEY`, the assistant reports `available: false` and returns 503; resume parsing and job ranking are unaffected.
 
 ### Configuring Job Search Providers (Phase 2 & Phase 3, Part 1)
 Job search integrates with six providers across localized and remote roles:

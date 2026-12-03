@@ -10,7 +10,7 @@ import {
   clearAssistantMemory,
 } from "../src/services/assistant/memory.js";
 import {
-  toolDeclarations,
+  assistantTools,
 } from "../src/services/assistant/schemas.js";
 import { executeTool } from "../src/services/assistant/tools.js";
 import { buildSystemPrompt, buildUserContent } from "../src/services/assistant/prompt.js";
@@ -93,9 +93,9 @@ test("assistant memory: stores only the compact context and expires it", () => {
   assert.equal(session.assistant, undefined);
 });
 
-test("assistant tools: all seven application declarations are exposed", () => {
+test("assistant tools: all seven application tools are exposed", () => {
   assert.deepEqual(
-    toolDeclarations.map((tool) => tool.name).sort(),
+    assistantTools.map((tool) => tool.function.name).sort(),
     [
       "add_reply",
       "complete_reply",
@@ -105,6 +105,13 @@ test("assistant tools: all seven application declarations are exposed", () => {
       "save_application",
       "update_application",
     ],
+  );
+  assert.ok(
+    assistantTools.every(
+      (tool) =>
+        tool.type === "function" &&
+        tool.function.parameters?.type === "object",
+    ),
   );
 });
 

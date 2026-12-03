@@ -36,6 +36,9 @@ This guide details the complete production deployment setup for Applied, includi
 | `ANTHROPIC_MODEL` | No | `claude-haiku-5-5` | Model ID for Anthropic Claude. | Anthropic Documentation |
 | `GOOGLE_API_KEY` | No | `AIzaSy...` | Google Gemini API key for Gemini resume parsing and job ranking. | [Google AI Studio](https://aistudio.google.com) |
 | `GOOGLE_MODEL` | No | `gemini-2.5-flash` | Model ID for Google Gemini. | Google AI Studio |
+| `OPENCODE_API_KEY` | **Yes (assistant)** | `oc_sk_...` | OpenCode Go API key for the in-app assistant. | OpenCode Console → Personal API keys |
+| `OPENCODE_BASE_URL` | No | `https://opencode.ai/inference/go/openai/v1` | OpenAI-compatible base URL for OpenCode Go. | OpenCode docs |
+| `OPENCODE_MODEL` | No | `deepseek-v4.1-flash` | Tool-capable model for the assistant. | OpenCode Go models |
 | `ADZUNA_APP_ID` | No | `your_adzuna_app_id` | Adzuna application ID for job search. | [Adzuna Developer Portal](https://developer.adzuna.com) |
 | `ADZUNA_APP_KEY` | No | `your_adzuna_app_key` | Adzuna application key for job search. | [Adzuna Developer Portal](https://developer.adzuna.com) |
 | `JSEARCH_API_KEY` | No | `your_rapidapi_key` | RapidAPI key for JSearch job listings. | [RapidAPI JSearch](https://rapidapi.com) |
@@ -79,6 +82,7 @@ This guide details the complete production deployment setup for Applied, includi
    - `COOKIE_SAMESITE`: `lax`
    - `TRUST_PROXY`: `1`
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+   - `OPENCODE_API_KEY` (required for the in-app assistant)
    - Optional AI & Job provider keys (`GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `ADZUNA_APP_ID`, etc.)
 4. Deploy the backend and copy its public domain (e.g., `https://applied-backend.onrender.com`).
 5. Verify health: visit `https://applied-backend.onrender.com/api/health` in your browser; it should return `{"status":"ok"}`.
@@ -138,12 +142,13 @@ Perform these manual checks after deploying to production:
 ## 5. Known Limitations & Upstream Quotas
 
 1. **Adzuna Sandbox Limit**: The Adzuna free test account allows approximately 25 total API requests before quota exhaustion. Once exhausted, Adzuna requests return `401/403` and the backend automatically marks Adzuna as `quota` or `failed` while other providers continue serving results.
-2. **Google Gemini Free Tier**: The Gemini API free tier allows up to 15 requests per minute (RPM) and a daily limit. Batch ranking top 25 jobs is designed to make only a single AI call per search to respect this limit.
-3. **Free Tier Backend Cold Starts**: Free host instances (such as Render Free) spin down after 15 minutes of inactivity. First requests after sleeping take 30–60 seconds to spin up. The frontend has request timeouts set to accommodate cold starts.
-4. **Careerjet Publisher Policy**: Careerjet requires:
+2. **Google Gemini Free Tier**: The Gemini API free tier allows up to 15 requests per minute (RPM) and a daily limit. This now applies to resume parsing and job ranking only; the assistant uses OpenCode Go. Batch ranking top 25 jobs is designed to make only a single AI call per search to respect this limit.
+3. **OpenCode Go Limits**: The assistant uses the Go model `deepseek-v4.1-flash`. Go has 5-hour, weekly and monthly allowances shared across models. When the allowance is exhausted, the assistant returns a friendly 429 until it resets. The `deepseek-v4.1-flash-free` model is only available inside OpenCode, not from the backend API.
+4. **Free Tier Backend Cold Starts**: Free host instances (such as Render Free) spin down after 15 minutes of inactivity. First requests after sleeping take 30–60 seconds to spin up. The frontend has request timeouts set to accommodate cold starts.
+5. **Careerjet Publisher Policy**: Careerjet requires:
    - The registered website URL in your publisher portal must match the production deployment domain.
    - Every request must include the real client IP and User-Agent (`req.ip`, `req.get("user-agent")`), which is forwarded correctly via `TRUST_PROXY`.
-5. **Himalayas & RemoteOK Attribution**: Himalayas and RemoteOK API terms mandate visible attribution links on the job card (e.g., `via Himalayas`, `via RemoteOK`) and strictly prohibit redistribution to third-party scraping feeds.
+6. **Himalayas & RemoteOK Attribution**: Himalayas and RemoteOK API terms mandate visible attribution links on the job card (e.g., `via Himalayas`, `via RemoteOK`) and strictly prohibit redistribution to third-party scraping feeds.
 
 ---
 

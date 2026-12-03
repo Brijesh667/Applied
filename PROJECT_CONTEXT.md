@@ -8,7 +8,7 @@ Applied is a full-stack job and internship tracker for students. It replaces the
 
 - **Frontend** — React 18, Vite 6, Tailwind CSS v4, TanStack Query v5, React Router v7, Motion, Lucide, Sonner.
 - **Backend** — Node.js, Express 5, MongoDB + Mongoose, `express-session` + `connect-mongo`, Zod, bcrypt, Helmet, Multer, Cloudinary.
-- **Integrations** — Anthropic Claude / Google Gemini for resume parsing and job ranking; Google Gemini function calling for the in-app assistant; Adzuna, JSearch, Jooble, Careerjet, Himalayas and RemoteOK for job listings.
+- **Integrations** — Anthropic Claude / Google Gemini for resume parsing and job ranking; OpenCode Go (DeepSeek V4.1 Flash) tool calling for the in-app assistant; Adzuna, JSearch, Jooble, Careerjet, Himalayas and RemoteOK for job listings.
 - **Hosting** — Vercel for the client, a persistent Node host for the API, MongoDB Atlas for data.
 
 ## Screens
@@ -32,13 +32,13 @@ Applied is a full-stack job and internship tracker for students. It replaces the
 3. **Stats and ruler** — `/api/stats` runs one `$facet` aggregation. It returns KPIs, status counts, reply types, platforms, attention items and `deadlines.next14`. Calendar-day boundaries are used for missed/this-week counts and the ruler.
 4. **Resumes** — Multer buffers the file, Cloudinary stores it, `pdf-parse`/`mammoth` extract text, and Claude or Gemini returns skills, roles, experience and location. Parsing degrades to `ai_unavailable` without a key.
 5. **Jobs** — resume profile → queries → parallel providers → normalise → dedupe → AI/local score → cache → track.
-6. **Assistant** — a paste or question goes to `POST /api/assistant/message`; Gemini calls user-scoped tools, saves applications or answers from the user's data, and returns concise text plus safe action summaries. Only a tiny draft/last-result context is stored in the session; chat history never goes to the model.
+6. **Assistant** — a paste or question goes to `POST /api/assistant/message`; OpenCode Go calls user-scoped tools, saves applications or answers from the user's data, and returns concise text plus safe action summaries. Only a tiny draft/last-result context is stored in the session; chat history never goes to the model.
 
 ## Design and quality
 
 - `frontend/DESIGN.md` is the visual source of truth: violet-night tokens, Fraunces on the landing, Schibsted in the app, a fixed text-only sidebar with the Ask Applied and Add application actions plus profile, plain-text KPI/status language, one primary action per context, reduced-motion support.
 - Frontend lint is clean and the production build succeeds.
-- Backend has `npm test` (14 tests) and `npm run jobs:test`.
+- Backend has `npm test` (20 tests) and `npm run jobs:test`.
 - axe-core reports 0 WCAG 2.0/2.1 A/AA violations on landing (1440, 768, 375), dashboard, applications, detail, jobs and resumes.
 - Real screenshots are in [`docs/screenshots`](docs/screenshots).
 
@@ -54,5 +54,5 @@ Applied is a full-stack job and internship tracker for students. It replaces the
 - Rebuilt application card footers into one action row, fixed dashboard role truncation, added empty-state icons and teaching strips for Jobs and Resumes.
 - Added `tailwind-merge` to `cn()` so component class overrides are deterministic.
 - Removed mount autofocus from the application form (it caused an immediate false validation error), fixed the Button ref warning, added a favicon.
-- Added the Applied Assistant: a StashUI chat drawer that saves pasted job posts, answers application/deadline/resume questions and updates records through Gemini tools. No chat history is sent to the model; the session keeps only a draft, the last application and the last result list.
+- Added the Applied Assistant: a StashUI chat drawer that saves pasted job posts, answers application/deadline/resume questions and updates records through OpenCode Go tools. No chat history is sent to the model; the session keeps only a draft, the last application and the last result list.
 - Added `docs/ARCHITECTURE.md`, `docs/DEMO.md`, real screenshots and backend tests.
