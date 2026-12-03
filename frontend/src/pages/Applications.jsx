@@ -6,9 +6,11 @@
  */
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Download } from "lucide-react";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { useApplicationFilters } from "../hooks/useApplicationFilters.js";
 import { useApplications } from "../hooks/useApplications.js";
+import { useExportApplications } from "../hooks/useExportApplications.js";
 import { CursorGlow } from "../components/effects/CursorGlow.jsx";
 import { PageContainer } from "../components/layout/PageContainer.jsx";
 import { PageHeader } from "../components/layout/PageHeader.jsx";
@@ -44,6 +46,8 @@ export default function Applications() {
     refetch,
     isPlaceholderData,
   } = useApplications(filters);
+
+  const { exportApplications, isExporting } = useExportApplications();
 
   const [loadMoreError, setLoadMoreError] = useState(null);
   const [loadAnnouncement, setLoadAnnouncement] = useState("");
@@ -133,7 +137,23 @@ export default function Applications() {
       <CursorGlow />
 
       <PageContainer className="relative z-[1]">
-        <PageHeader title="Applications" />
+        <PageHeader
+          title="Applications"
+          actions={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={exportApplications}
+              loading={isExporting}
+              showLabelOnLoading
+              title="Download all applications as a CSV for Google Sheets"
+              className="gap-2"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              Download for Google Sheets
+            </Button>
+          }
+        />
 
         {/* Sentinel element to detect when FilterBar sticks under TopBar */}
         <div

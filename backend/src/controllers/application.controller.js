@@ -4,6 +4,7 @@ import Resume from "../models/Resume.js";
 import { LIMITS } from "../config/constants.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { escapeRegex } from "../utils/escapeRegex.js";
+import { buildApplicationsCsv } from "../utils/applicationsCsv.js";
 
 export const createApplication = asyncHandler(async (req, res) => {
   const userId = req.session.userId;
@@ -215,6 +216,27 @@ export const getApplications = asyncHandler(async (req, res) => {
     limit,
     hasMore,
   });
+});
+
+export const exportApplications = asyncHandler(async (req, res) => {
+  const applications = await Application.find({ userId: req.session.userId })
+    .sort({ appliedDate: -1, _id: -1 })
+    .lean();
+
+  if (applications.length === 0) {
+    return res.status(204).end();
+  }
+
+  const csv = buildApplicationsCsv(applications);
+  const filename = `applied-applications-${new Date()
+    .toISOString()
+    .slice(0, 10)}.csv`;
+
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+  res.setHeader("Cache-Control", "no-store");
+
+  return res.status(200).send(csv);
 });
 
 export const getApplicationById = asyncHandler(async (req, res) => {

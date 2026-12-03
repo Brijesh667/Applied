@@ -294,6 +294,15 @@ async function pollResume(id, label) {
     `HTTP ${search.status}`
   );
 
+  const exported = await request("/api/applications/export");
+  check(
+    "Applications export returns CSV",
+    exported.status === 200 &&
+      (exported.headers.get("content-type") || "").includes("text/csv") &&
+      exported.text.includes(appBody.companyName),
+    `HTTP ${exported.status}`
+  );
+
   // 4. Replies + derived status + stats
   const replyOne = await request(`/api/applications/${appId}/replies`, {
     method: "POST",

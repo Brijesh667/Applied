@@ -35,6 +35,11 @@ export const applicationsApi = {
   remove: async (id) => {
     return api.delete(`/applications/${id}`);
   },
+  exportCsv: async () => {
+    return api.download("/applications/export", {
+      filename: "applied-applications.csv",
+    });
+  },
   addReply: async (id, body) => {
     const res = await api.post(`/applications/${id}/replies`, { body });
     return res?.application ?? res;

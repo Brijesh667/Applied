@@ -107,12 +107,78 @@ async function request(path, options = {}) {
   return data;
 }
 
+async function downloadFile(path, { filename = "download" } = {}) {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${BASE_URL}${normalizedPath}`;
+
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "GET",
+      headers: { Accept: "text/csv, application/octet-stream" },
+      credentials: "include",
+    });
+  } catch (_err) {
+    throw new ApiError(
+      0,
+      "Can't reach the server. Check your connection and try again."
+    );
+  }
+
+  if (response.status === 204) {
+    return { empty: true, filename: null };
+  }
+
+  if (!response.ok) {
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
+
+    if (response.status === 401) {
+      try {
+        localStorage.removeItem("session-hint");
+      } catch {}
+
+      if (typeof unauthorizedHandler === "function") {
+        unauthorizedHandler();
+      }
+    }
+
+    throw new ApiError(
+      response.status,
+      data?.message || "Couldn't download the file. Try again.",
+      data?.errors || null,
+      data
+    );
+  }
+
+  const blob = await response.blob();
+  const disposition = response.headers.get("content-disposition") || "";
+  const filenameMatch = disposition.match(/filename="?([^";]+)"?/i);
+  const downloadName = filenameMatch?.[1] || filename;
+
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = downloadName;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+  return { empty: false, filename: downloadName };
+}
+
 export const api = {
   get: (path, options) => request(path, { ...options, method: "GET" }),
   post: (path, options) => request(path, { ...options, method: "POST" }),
   put: (path, options) => request(path, { ...options, method: "PUT" }),
   patch: (path, options) => request(path, { ...options, method: "PATCH" }),
   delete: (path, options) => request(path, { ...options, method: "DELETE" }),
+  download: (path, options) => downloadFile(path, options),
 };
 
 export default api;

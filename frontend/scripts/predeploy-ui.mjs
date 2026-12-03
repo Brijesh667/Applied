@@ -158,6 +158,11 @@ try {
   // Filter/search UI
   await page.getByRole("link", { name: "Applications", exact: true }).first().click();
   await page.waitForURL("**/applications");
+  const exportButton = page.getByRole("button", {
+    name: "Download for Google Sheets",
+  });
+  await exportButton.waitFor({ state: "visible", timeout: 10000 });
+  check("Applications export button is present", (await exportButton.count()) === 1);
   await page.locator("#desktop-search-input").fill(COMPANY);
   await page.waitForTimeout(700);
   check("Application search filters to the UI record", (await page.getByText(COMPANY).count()) >= 1);

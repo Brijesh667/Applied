@@ -26,6 +26,7 @@ app.use(
   cors({
     origin: config.clientUrls,
     credentials: true,
+    exposedHeaders: ["Content-Disposition"],
   })
 );
 // 64kb leaves room for a pasted job post without opening every route to

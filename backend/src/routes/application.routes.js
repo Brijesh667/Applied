@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   createApplication,
   getApplications,
+  exportApplications,
   getApplicationById,
   updateApplication,
   deleteApplication,
@@ -25,6 +26,7 @@ router.use("/:id/replies", replyRoutes);
 
 router.post("/", validate(createApplicationSchema), createApplication);
 router.get("/", validateQuery(listQuerySchema), getApplications);
+router.get("/export", exportApplications);
 router.get("/:id", validateObjectId("id"), getApplicationById);
 router.put(
   "/:id",
