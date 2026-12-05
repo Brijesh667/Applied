@@ -1,7 +1,7 @@
 # Design System (frontend/DESIGN.md)
 
 ## Concept: black stage, colour accents
-Applied's signed-in **dark theme uses a true black page** with graphite surfaces and a **violet primary accent**. Status and KPI accents (lavender, sky, mint, amber, rose) stay colourful so the dashboard reads at a glance. The **light theme remains the orchid companion**. The public landing and auth pages are black stages with violet and multi-colour glows.
+Applied's signed-in **dark theme uses a true black page** with graphite surfaces and a **violet primary accent**. Status and KPI accents (lavender, fuchsia, amber, mint, rose) stay colourful so the dashboard reads at a glance. The **light theme remains the orchid companion**. The public landing and auth pages are black stages with violet and multi-colour glows.
 
 ## Avoid (generic defaults to NOT use)
 - Navy/indigo SaaS palettes, pure `#fff` page backgrounds, acid-green-on-black, glassmorphism, blurred colour blobs
@@ -20,9 +20,9 @@ Define as CSS variables, light values on `:root` and dark values on `[data-theme
 | Token | Light (orchid) | Dark (black + colour) | Use |
 |---|---|---|---|
 | `paper` | `#EDE7F8` | `#050505` | Page background |
-| `surface` | `#F6F1FF` | `#0F0F0F` | Cards, panels, dialogs, inputs |
+| `surface` | `#F6F1FF` | `#111113` | Cards, panels, dialogs, inputs |
 | `sunken` | `#E1D8F2` | `#080808` | Hover rows, input wells, skeletons |
-| `rule` | `#CDBFE6` | `#262626` | All borders and dividers |
+| `rule` | `#CDBFE6` | `#27272A` | All borders and dividers |
 | `ink` | `#1E1233` | `#F5F5F5` | Primary text |
 | `ink-soft` | `#5B4A78` | `#A1A1AA` | Secondary muted text |
 | `placeholder` | `#7B6A99` | `#71717A` | Input placeholder |
@@ -31,6 +31,7 @@ Define as CSS variables, light values on `:root` and dark values on `[data-theme
 | `on-primary` | `#FFFFFF` | `#FFFFFF` | Text on primary |
 | `primary-soft` | `#E6DDFB` | `#211633` | Soft tinted backgrounds, selection bg |
 | `primary-tint` | `#B79BEA` | `#4C2F7A` | Subtle accent borders |
+| `accent-2` | `#A21CAF` | `#E879F9` | Fuchsia secondary highlight |
 | `danger` | `#B91C1C` | `#F87171` | Missed deadlines, delete, logout |
 | `danger-bg` | `#FBE4E4` | `#3A1520` | Missed chip bg, error tint background |
 | `danger-tint` | `#E9A0A0` | `#7A2E3D` | Subtle danger-tint border |
@@ -57,19 +58,19 @@ Define as CSS variables, light values on `:root` and dark values on `[data-theme
 | Status | Light fg / bg | Dark fg / bg |
 |---|---|---|
 | applied | `#5B4A78` / `#E6DDFB` | `#C4B5FD` / `#2A1F45` |
-| in-process | `#1D4ED8` / `#DCE7FB` | `#93C5FD` / `#182B4D` |
+| in-process | `#B45309` / `#FEF3C7` | `#FBBF24` / `#3A2A0E` |
 | offer | `#166534` / `#DCFCE7` | `#6EE7B7` / `#123A2B` |
 | rejected | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3A1B22` |
-| this week / due soon | `#B45309` / `#FEF3C7` | `#FBBF24` / `#2A2110` |
+| this week / due soon | `#EA580C` / `#F6F1FF` | `#FB923C` / `#111113` |
 
 **Rules:** All text/background pairs meet WCAG AA (>= 4.5:1 text, >= 3:1 focus ring) in both themes. Never rely on colour alone: status is shown by text label. The dashboard avoids decorative icons and pill chips; status is plain text, the deadline is plain text, and the actions are StashUI buttons.
 
-**Primary accent rule:** Violet is the dark-theme brand accent for the logo mark, primary actions, active navigation, selected ruler day, focus rings, active filter borders and card spotlights. Lavender, sky, mint, amber and rose are reserved for KPI/status signals. Light mode keeps the orchid palette.
+**Primary accent rule:** Violet is the dark-theme brand accent for the logo mark, primary actions, active navigation, selected ruler day, focus rings, active filter borders, KPI spotlights and landing feature spotlights. Lavender, fuchsia, mint, amber and rose are reserved for KPI/status signals. Light mode keeps the orchid palette.
 
 ## StashUI pieces (dark theme)
 - **Background:** `interactive-grid-pattern` — a faint token-coloured grid fixed behind the app, landing hero and auth form. Hidden in light mode.
-- **Card effect:** `SpotlightCard-TS-TW` — a restrained violet spotlight that follows the pointer or keyboard focus inside application cards, KPI cards and dashboard panels.
-- **Primary CTAs:** `MovingBorderButton` — the StashUI moving-border button used for the landing “Start tracking” actions. Secondary actions use the StashUI `Button`.
+- **Card effect:** `SpotlightCard-TS-TW` — a restrained violet spotlight on Dashboard KPI cards and landing feature bento cards only. Other cards use `bg-surface border-rule` with `surface-card` for a subtle dark-mode top edge.
+- **Primary CTAs:** `MovingBorderButton` — the StashUI moving-border button used for the landing “Start tracking” actions. Its beam runs violet → fuchsia. Secondary actions use the StashUI `Button`.
 - **Controls:** installed `Button`/`stash-button`, `Input`/`stash-input`, `Textarea`/`stash-textarea`, `sidebar`, `bottom-navigation`, `sheet`, `tooltip`, `Select` (native, token-styled), and `bento-grid` on the landing.
 - **Typography:** Schibsted Grotesk for the product, Fraunces for landing display. No new font family.
 
@@ -116,19 +117,19 @@ Sentence case everywhere (no uppercase text-transform). Prose line length max 65
 - **Dashboard (`/dashboard`):**
   - Header: H1 "Dashboard" only (subtitle removed).
   - Layout skeleton invariant: ALWAYS render the complete layout skeleton (all 5 KPI boxes and all cards), even when `total === 0`. Never replace the entire dashboard with a generic EmptyState.
-  - Row 1: 5 separate compact KPI cards with 16px desktop gap, 12px mobile gap (2-column mobile grid with 5th box full-width, 5-column desktop row). Flat, 1px border, radius 12px, padding 16px, auto height (about 100-120px). Content order inside each card: 1. Label (15-16px semibold), 2. Detail line (12-13px muted), 3. Number (32-36px bold tabular figures). Tilt + glow on hover via `useCardFx`.
+  - Row 1: 5 separate compact KPI cards with 16px desktop gap, 12px mobile gap (2-column mobile grid with 5th box full-width, 5-column desktop row). Flat, 1px border, radius 12px, padding 16px, auto height (about 100-120px). Content order inside each card: 1. Label (15-16px semibold), 2. Detail line (12-13px muted), 3. Number (32-36px bold tabular figures). StashUI `SpotlightCard` violet spotlight on hover; no tilt.
     - Applied: `total`, line `{noReply} no reply yet`
     - Got a reply: `replied`, line `of {total} applications`
     - Missed: `deadlines.overdue`, line `past deadline` (number in danger token when > 0, link -> `/applications?deadline=missed`)
-    - This week: `deadlines.dueSoon`, line `deadlines in next 7 days` (primary-tint border on card when > 0, number in text-primary when > 0, link -> `/applications?deadline=week`)
+    - This week: `deadlines.dueSoon`, line `deadlines in next 7 days` (orange `--color-due-soon` number when > 0, link -> `/applications?deadline=week`)
     - Offers: `byStatus.offer`, line `{byStatus.rejected} rejected`
     - When any box has value 0: show `0` with `none yet`, plain text color (`text-ink`), no danger/primary accent.
   - Row 2 (about 2/3 and 1/3 desktop, single column mobile):
-    - Left (2/3): "Needs attention" card: outer card with title + total count. Inside, two separate boxes with 12-16px gap (order: **This week** first, **Missed** second). Each inner box has its own 1px border, radius 10px, padding, and header with group count + "See more ({deadlines.dueSoon})" / "See all ({deadlines.overdue})" link on header right. This week box has subtle `primary-tint` border with header count in `text-primary`; Missed box has subtle `danger-tint` border with danger header count (`text-danger`). Glow only (no tilt) on outer card and inner boxes. Real totals from `deadlines.dueSoon` and `deadlines.overdue` are used for counts and overflow links; a group is hidden only if its count is 0. If both are empty, single message "Nothing needs attention" is shown. Rows inside keep the existing grid layout, limits (5 / 3), links and inline Mark as done action (optimistic, rollback, refills list from fresh stats on success). Entire row acts as a link to `/applications/:id/replies` without nested interactive elements. Footer link to `/applications?sort=deadline` with pending count ("View all {pending} pending deadlines").
-    - Right (1/3): "Status" stacked bar with 4 status colors + legend rows (tilt + glow, empty state: "Appears after your first application."); "Replies" horizontal bars for `repliesByType` with `bg-primary/70` fill on `sunken` track (tilt + glow, empty state: "Appears after your first reply.").
+    - Left (2/3): "Needs attention" card: outer card with title + total count. Inside, two separate boxes with 12-16px gap (order: **This week** first, **Missed** second). Each inner box has its own 1px border, radius 10px, padding, and header with group count + "See more ({deadlines.dueSoon})" / "See all ({deadlines.overdue})" link on header right. This week box has subtle `primary-tint` border with header count in `text-primary`; Missed box has subtle `danger-tint` border with danger header count (`text-danger`). Flat surface; no glow. Real totals from `deadlines.dueSoon` and `deadlines.overdue` are used for counts and overflow links; a group is hidden only if its count is 0. If both are empty, single message "Nothing needs attention" is shown. Rows inside keep the existing grid layout, limits (5 / 3), links and inline Mark as done action (optimistic, rollback, refills list from fresh stats on success). Entire row acts as a link to `/applications/:id/replies` without nested interactive elements. Footer link to `/applications?sort=deadline` with pending count ("View all {pending} pending deadlines").
+    - Right (1/3): "Status" stacked bar with 4 status colors + legend rows (flat surface, empty state: "Appears after your first application."); "Replies" horizontal bars for `repliesByType` with `bg-primary/70` fill on `sunken` track (flat, empty state: "Appears after your first reply.").
   - Row 3 (about 1/3 and 2/3 desktop, single column mobile):
-    - Left (1/3): "Where you applied" table with columns `Platform | Applied | Replied`, progress bar `bg-primary/70` on `sunken` track, all rows linked to `/applications?appliedFrom=...` (tilt + glow, empty state: "Appears after your first application.").
-    - Right (2/3): "Recent applications" card showing latest 5 applications via `/api/applications?limit=5`, header link "View all" -> `/applications`, each row linking to `/applications/:id` with company name (bold) and role (muted) on two separate truncating lines, and plain status text on the right (`shrink-0`). The header wraps "View all" below the title when the card is narrow. Tilt + glow; empty state "Start your first application." with "Add application" button -> `/applications/new`.
+    - Left (1/3): "Where you applied" table with columns `Platform | Applied | Replied`, progress bar `bg-primary/70` on `sunken` track, all rows linked to `/applications?appliedFrom=...` (flat, empty state: "Appears after your first application.").
+    - Right (2/3): "Recent applications" card showing latest 5 applications via `/api/applications?limit=5`, header link "View all" -> `/applications`, each row linking to `/applications/:id` with company name (bold) and role (muted) on two separate truncating lines, and plain status text on the right (`shrink-0`). The header wraps "View all" below the title when the card is narrow. Flat; empty state "Start your first application." with "Add application" button -> `/applications/new`.
   - Mobile stacking order: KPI strip, Needs attention, Status, Replies, Where you applied, Recent applications. All grid cells include `min-w-0` to prevent right-edge overflow.
 - **Jobs page & Match Meter (`/jobs`):**
   - Responsive 2-column desktop / 1-column mobile grid of `JobCard` components.
@@ -161,14 +162,11 @@ Sentence case everywhere (no uppercase text-transform). Prose line length max 65
 - Respect `prefers-reduced-motion: reduce` globally (disable transitions, transforms, ripple, and glow).
 - Minimum touch target 40px on mobile. All inputs have visible labels. Support 375px width up to wide desktop.
 
-## Interaction motion (owner-approved exceptions)
-Deliberate exceptions to the static rules, approved by the product owner to make `/applications` and interactive controls feel alive and responsive while maintaining restraint and 60fps performance:
-- **Shared card effect (`useCardFx` hook):** ONE shared hook for cursor effects across `/applications` and `/dashboard`:
-  - **Tilt + cursor glow:** applied to `ApplicationCard` on `/applications` and to Dashboard 5 KPI cards, Status, Replies, Where you applied, and Recent applications:
-    - **Tilt:** on pointer move, 3D tilt based on cursor position relative to card center. Max about 4 degrees on `rotateX`/`rotateY`, `perspective: 800px`, slight lift (`translateY(-2px)`). On leave, smoothly returns to flat resting position over 200ms ease-out.
-    - **Glow:** a radial-gradient spotlight following the cursor inside the card (about 200px radius, low opacity, using `--glow-rgb` / `--glow-alpha-card`, working in both light and dark themes). Implemented via CSS variables `--mx` / `--my` set on pointermove and a `::before` overlay with `pointer-events: none` and `z-index: 0`. It sits behind text and card content (`relative z-10`), never obscuring them.
-  - **Glow only (no tilt):** applied to Needs attention outer card and its two inner boxes (This week and Missed). Keeps interactive rows and buttons rock-solid while providing subtle dynamic lighting.
-  - **Performance & a11y:** CSS variables updated inside `requestAnimationFrame` with zero React re-renders. Enabled only for `@media (hover: hover) and (pointer: fine)`. Disabled under `prefers-reduced-motion: reduce` (reverts to simple border-color change). `will-change: transform` added only while hovering so resting text stays crisp. Keyboard focus (`:focus-visible`) continues to show the standard focus ring without tilt. Rows and buttons inside cards remain 100% interactive.
+## Interaction motion
+- KPI cards use StashUI `SpotlightCard`; landing feature bento cards use it too.
+- Application, Job, Resume and dashboard panel cards are flat: `bg-surface`, `border-rule`, hover `border-ink/20`. No tilt, no spotlight.
+- The page cursor glow is removed; violet glow is limited to the landing hero, auth page and primary buttons.
+- Motion is limited to button press/ripple, dialog open/close, toast, loading and the KPI/landing spotlight.
 - **Sticky FilterBar & Filters System:**
   - **Sticky position:** FilterBar sticks directly below TopBar using `position: sticky; top: var(--topbar-h); z-index: 30;` (`--topbar-h` is 56px on mobile, 64px on desktop).
   - Opaque `bg-surface` background token prevents scrolling cards from ever showing through.
@@ -218,7 +216,7 @@ Deliberate exceptions to the static rules, approved by the product owner to make
   - Expanded rail: wordmark, full labels, full Add button, Ask Applied row, theme switch and the full profile row.
   - The rail is a flex sibling of the page content, so opening it pushes the content instead of covering it. The provider starts open on load so route names are visible immediately.
   - `md`–`lg` keeps the compact top-bar navigation; the rail appears at `lg`.
-- **Ambient glow on `/applications`:** page cursor glow (`CursorGlow`, `--glow-alpha-page`) fixed below content.
+- **Ambient glow:** removed from app pages. Violet glow is limited to the landing hero, auth page and primary buttons.
 - **Button feedback:** press feedback (`scale(0.97)` over `--dur-press`) and click ripples (`currentColor` expanding circle, 16% opacity, 24% for primary, capped at 3 live ripples, removed on animation end) on interactive controls (`Button`, `IconButton`, `SegmentedControl`, `Menu`). The StashUI bottom navigation uses its own tap scale and moving highlight. Primary button: `bg-primary text-on-primary hover:bg-[var(--color-primary-hover)]`.
 
 ## Voice and copy
@@ -302,33 +300,33 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 
 ## Authentication Dialog (`AuthDialog`)
 - **Dark Surface in Both Themes:**
-  - Dialog is dark in BOTH themes so it never blends into the light or dark landing page (`auth-bg`: `#1B1610` light / `#120E09` dark).
+  - Dialog is dark in BOTH themes so it never blends into the light or dark landing page (`auth-bg`: `#120C20` light / `#080808` dark).
   - Native controls inside use `color-scheme: dark`.
-  - Autofill style overrides `:-webkit-autofill` with `auth-field` (`#251E16` light / `#0D1626` dark) background and `auth-ink` (`#F3E9D7`) text, preventing white/yellow browser default styling.
+  - Autofill style overrides `:-webkit-autofill` with `auth-field` (`#1B132C` light / `#121212` dark) background and `auth-ink` (`#F5F5F5`) text, preventing white/yellow browser default styling.
 - **Scoped Token Remapping:**
   - Inside `.auth-dialog`, global CSS variables are mapped directly to auth tokens:
     - `--color-surface`: `var(--auth-field)`
     - `--color-sunken`: `var(--auth-field)`
     - `--color-paper`: `var(--auth-bg)`
-    - `--color-rule`: `var(--auth-border)` (`#453A2B`)
-    - `--color-ink`: `var(--auth-ink)` (`#F3E9D7`)
-    - `--color-ink-soft`: `var(--auth-ink-soft)` (`#C0AF95`)
+    - `--color-rule`: `var(--auth-border)` (`#2E2E2E`)
+    - `--color-ink`: `var(--auth-ink)` (`#F5F5F5`)
+    - `--color-ink-soft`: `var(--auth-ink-soft)` (`#A1A1AA`)
     - `--color-placeholder`: `var(--auth-ink-soft)`
-    - `--color-primary`: `var(--auth-primary)` (`#E8B45C`)
-    - `--color-primary-hover`: `var(--auth-primary-hover)` (`#F3C778`)
-    - `--color-on-primary`: `var(--auth-on-primary)` (`#24180A`)
-    - `--color-danger`: `#FF7A6B` (passes WCAG AA >= 4.5:1 on auth dark backgrounds)
-    - `--color-danger-bg`: `#3A1C22` (dark subtle error container background)
+    - `--color-primary`: `var(--auth-primary)` (`#8B5CF6`)
+    - `--color-primary-hover`: `var(--auth-primary-hover)` (`#A78BFA`)
+    - `--color-on-primary`: `var(--auth-on-primary)` (`#FFFFFF`)
+    - `--color-danger`: `#FCA5A5` (passes WCAG AA >= 4.5:1 on auth dark backgrounds)
+    - `--color-danger-bg`: `#3A1520` (dark subtle error container background)
 - **Distinct Glow States & Elevation:**
-  - **Rest:** 1px border `auth-border` (`#453A2B`), radius 16px, shadow `0 24px 64px rgb(0 0 0 / 0.35)`. No glow.
-  - **Hover (pointer over dialog, `(hover: hover) and (pointer: fine)`):** border `auth-border-hover` (`#6C5A40`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.35)`. Transition `200ms ease-out`. Touch devices do not trigger hover glow.
-  - **Typing / Focus-within (`:focus-within`, wins over hover):** border `auth-primary` (`#E8B45C`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5)` with slow breathing pulse (`auth-dialog-pulse` 2s ease-in-out infinite, alpha 0.4 to 0.6, spread 2px to 6px animating box-shadow only).
-  - **Focused input:** border `auth-primary` (`#E8B45C`) + ring `0 0 0 3px rgb(var(--auth-glow) / 0.25)`.
+  - **Rest:** 1px border `auth-border` (`#2E2E2E`), radius 16px, shadow `0 24px 64px rgb(0 0 0 / 0.35)`. No glow.
+  - **Hover (pointer over dialog, `(hover: hover) and (pointer: fine)`):** border `auth-border-hover` (`#4A4A4A`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 24px 2px rgb(var(--auth-glow) / 0.35)`. Transition `200ms ease-out`. Touch devices do not trigger hover glow.
+  - **Typing / Focus-within (`:focus-within`, wins over hover):** border `auth-primary` (`#8B5CF6`), glow `0 24px 64px rgb(0 0 0 / 0.35), 0 0 30px 4px rgb(var(--auth-glow) / 0.5)` with slow breathing pulse (`auth-dialog-pulse` 2s ease-in-out infinite, alpha 0.4 to 0.6, spread 2px to 6px animating box-shadow only).
+  - **Focused input:** border `auth-primary` (`#8B5CF6`) + ring `0 0 0 3px rgb(var(--auth-glow) / 0.25)`.
   - **Keyboard focus:** visible 2px focus ring (`outline: 2px solid var(--auth-primary)`) on button, close, and links.
   - **Glow clipping prevention:** `<dialog>` has `overflow: visible` so box-shadow spreads freely without clipping; inner wrapper has `max-h-[calc(100dvh-64px)] overflow-y-auto`.
   - **Reduced motion:** breathing pulse and transitions disabled; static glow retained.
 - **See-through Backdrop:**
-  - Nearly invisible layer using `--backdrop` / `--backdrop-auth`: `rgb(0 0 0 / 0.06)` (light) / `rgb(0 0 0 / 0.12)` (dark).
+  - Nearly invisible layer using `--backdrop` / `--backdrop-auth`: `rgb(0 0 0 / 0.10)` (light) / `rgb(0 0 0 / 0.35)` (dark).
   - Landing page behind remains full color, sharp, and non-interactive (`inert`).
   - Esc closes, outside click closes, focus returns to opener, focus trapped, 0px layout shift via scrollbar compensation.
 
@@ -337,7 +335,7 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 Applied's Jobs page (`/jobs`) is an executive command center for matching jobs against resume profiles. It enforces absolute minimalism: **show only text the user needs to act**. No filler copy, no explanatory helper paragraphs, no counts that do not assist decisions.
 
 ### Card Anatomy (`JobCard`)
-Flat resting surface (`bg-surface`, 1px `border-rule`, radius `12px`, padding `16px`), standard card spotlight effect on hover:
+Flat resting surface (`bg-surface`, 1px `border-rule`, radius `12px`, padding `16px`), hover border `ink/20`, no spotlight:
 1. **Header Row:**
    - **Job Title:** Semibold `15px` (`leading-[20px]`, `text-ink`), line-clamped to 2 lines (`line-clamp-2`), occupies the left column.
    - **MatchRing (`MatchRing`):** Fixed `36px` circular progress indicator in the top right. Uses thin `ink` stroke with SVG `strokeDashoffset` representing the match percentage and tabular percentage number inside (`text-[10px] font-semibold tabular-nums text-ink`). Fully accessible via `aria-label="<score> percent match"`.

@@ -13,7 +13,7 @@ function KpiCard({ item }) {
   return (
     <SpotlightCard
       className={cn(
-        "flex min-h-[128px] rounded-[16px] border border-rule/80 bg-surface",
+        "surface-card flex min-h-[128px] rounded-[16px] border border-rule/80 bg-surface",
         item.gridClass
       )}
     >
@@ -76,8 +76,8 @@ export function OverviewStrip({ stats, className = "" }) {
       value: replied,
       to: "/applications?replied=true",
       subLine: replied === 0 ? "none yet" : `of ${total} applications`,
-      accentClass: "from-status-in-process-fg to-status-in-process-fg/20",
-      numColor: replied > 0 ? "text-status-in-process-fg" : "text-ink",
+      accentClass: "from-accent-2 to-accent-2/20",
+      numColor: replied > 0 ? "text-accent-2" : "text-ink",
     },
     {
       id: "missed",

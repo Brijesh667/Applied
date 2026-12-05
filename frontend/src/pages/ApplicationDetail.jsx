@@ -88,7 +88,7 @@ export default function ApplicationDetail() {
         {/* Skeleton Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-6">
           <div className="lg:col-span-5">
-            <div className="rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
+            <div className="surface-card rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
               <Skeleton className="h-6 w-24 mb-4" />
               <div className="grid grid-cols-2 gap-4">
                 <Skeleton className="h-10 w-full rounded-[4px]" />
@@ -99,7 +99,7 @@ export default function ApplicationDetail() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
+            <div className="surface-card rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
               <Skeleton className="h-6 w-28 mb-4" />
               <Skeleton className="h-20 w-full rounded-[10px]" />
               <Skeleton className="h-20 w-full rounded-[10px]" />

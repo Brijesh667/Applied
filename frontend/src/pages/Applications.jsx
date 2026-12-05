@@ -11,7 +11,6 @@ import { usePageTitle } from "../hooks/usePageTitle.js";
 import { useApplicationFilters } from "../hooks/useApplicationFilters.js";
 import { useApplications } from "../hooks/useApplications.js";
 import { useExportApplications } from "../hooks/useExportApplications.js";
-import { CursorGlow } from "../components/effects/CursorGlow.jsx";
 import { PageContainer } from "../components/layout/PageContainer.jsx";
 import { PageHeader } from "../components/layout/PageHeader.jsx";
 import { FilterBar } from "../components/applications/FilterBar.jsx";
@@ -133,9 +132,6 @@ export default function Applications() {
 
   return (
     <>
-      {/* Page cursor glow (fixed below content, mounted only on /applications) */}
-      <CursorGlow />
-
       <PageContainer className="relative z-[1]">
         <PageHeader
           title="Applications"

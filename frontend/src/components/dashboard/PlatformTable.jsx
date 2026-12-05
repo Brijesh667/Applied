@@ -7,7 +7,6 @@
  */
 import React from "react";
 import { Link } from "react-router-dom";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { cn } from "../../lib/cn.js";
 
 export function PlatformTable({ platforms = [], totalApplications = 0, className = "" }) {
@@ -20,9 +19,9 @@ export function PlatformTable({ platforms = [], totalApplications = 0, className
     : 0;
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "flex flex-col rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none",
+        "surface-card flex flex-col rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none",
         className
       )}
     >
@@ -118,7 +117,7 @@ export function PlatformTable({ platforms = [], totalApplications = 0, className
         </div>
       )}
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 

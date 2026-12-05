@@ -180,7 +180,7 @@ export default function ApplicationReplies() {
         </div>
 
         {/* Skeleton Replies List */}
-        <div className="rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
+        <div className="surface-card rounded-[12px] bg-surface border border-rule p-5 sm:p-6 space-y-4">
           <Skeleton className="h-24 w-full rounded-[10px]" />
           <Skeleton className="h-24 w-full rounded-[10px]" />
           <Skeleton className="h-24 w-full rounded-[10px]" />
@@ -279,7 +279,7 @@ export default function ApplicationReplies() {
       </div>
 
       {/* Main Container */}
-      <div className="rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none">
+      <div className="surface-card rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none">
         {/* Inline Add Reply Form at top of list */}
         {isAddFormOpen && (
           <div className="mb-6">

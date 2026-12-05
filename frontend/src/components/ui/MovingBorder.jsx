@@ -44,7 +44,7 @@ export function MovingBorderButton({
           className="pointer-events-none absolute inset-[-100%] animate-[spin_4s_linear_infinite] opacity-70 motion-reduce:hidden"
           style={{
             background:
-              "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 260deg, var(--color-primary) 330deg, var(--color-status-in-process-fg) 360deg)",
+              "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 260deg, var(--color-primary) 330deg, var(--color-accent-2) 360deg)",
           }}
         />
 

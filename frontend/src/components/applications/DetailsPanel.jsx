@@ -75,7 +75,7 @@ export function DetailsPanel({ application, className = "" }) {
   return (
     <div
       className={cn(
-        "rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none",
+        "surface-card rounded-[12px] bg-surface border border-rule p-5 sm:p-6 select-none",
         className
       )}
     >

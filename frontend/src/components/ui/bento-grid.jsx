@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import SpotlightCard from "./SpotlightCard-TS-TW.jsx";
 
 /**
  * Bento Grid (StashUI: bento-grid)
@@ -28,9 +29,9 @@ export const BentoGridItem = ({
   children,
 }) => {
   return (
-    <div
+    <SpotlightCard
       className={cn(
-        "group/bento relative flex h-full flex-col overflow-hidden rounded-[18px] border border-rule bg-surface/80 transition-colors duration-200 hover:border-primary/40",
+        "surface-card group/bento relative flex h-full flex-col overflow-hidden rounded-[18px] border border-rule bg-surface/80 transition-colors duration-200 hover:border-primary/40",
         className,
       )}
     >
@@ -50,6 +51,6 @@ export const BentoGridItem = ({
         <p className="text-[14px] leading-[1.6] text-ink-soft">{description}</p>
         {children}
       </div>
-    </div>
+    </SpotlightCard>
   );
 };

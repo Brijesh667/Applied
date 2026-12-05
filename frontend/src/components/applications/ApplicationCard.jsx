@@ -9,7 +9,6 @@ import React, { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { formatDate, formatPay, splitSkills } from "../../lib/format.js";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
@@ -200,20 +199,15 @@ export function ApplicationCard({ application }) {
   }
 
   return (
-    <SpotlightCard
+    <article
+      onMouseEnter={prefetchDetail}
+      onFocus={prefetchDetail}
       className={cn(
-        "h-full rounded-[12px] border border-rule bg-surface p-4 select-none",
-        isFading && "opacity-0 pointer-events-none"
+        "surface-card relative flex h-full flex-col justify-between rounded-[12px] border border-rule bg-surface p-4 select-none transition-colors hover:border-ink/20 [container-type:inline-size] motion-reduce:transition-none",
+        isFading && "opacity-0 pointer-events-none",
+        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--outline-focus)] has-[:focus-visible]:outline-offset-2"
       )}
     >
-      <article
-        onMouseEnter={prefetchDetail}
-        onFocus={prefetchDetail}
-        className={cn(
-          "relative z-[1] flex h-full flex-col justify-between transition-opacity duration-200 motion-reduce:transition-none [container-type:inline-size]",
-          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--outline-focus)] has-[:focus-visible]:outline-offset-2"
-        )}
-      >
         <div className="relative z-[1] min-w-0">
         {/* 1. Header: company name (left, 1 line truncate) + StatusBadge (right) */}
         <div className="flex items-center justify-between gap-2 min-w-0">
@@ -342,8 +336,7 @@ export function ApplicationCard({ application }) {
           </>
         )}
         </div>
-      </article>
-    </SpotlightCard>
+    </article>
   );
 }
 

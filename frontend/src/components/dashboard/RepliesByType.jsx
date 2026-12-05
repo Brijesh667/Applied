@@ -3,7 +3,6 @@
  * Plain labels, a thin track and a count. No badges, no icons.
  */
 import React from "react";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { REPLY_TYPES, REPLY_LABELS } from "../../lib/constants.js";
 import { cn } from "../../lib/cn.js";
 
@@ -19,9 +18,9 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
   const maxCount = items.length > 0 ? Math.max(...items.map((x) => x.count)) : 1;
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "surface-card rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
     >
@@ -65,7 +64,7 @@ export function RepliesByType({ repliesByType = {}, className = "" }) {
           </ul>
         )}
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 

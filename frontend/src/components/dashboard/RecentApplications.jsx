@@ -12,7 +12,6 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { STATUS_LABELS } from "../../lib/constants.js";
 import { Skeleton } from "../ui/Skeleton.jsx";
 import { Button } from "../ui/Button.jsx";
@@ -27,9 +26,9 @@ export function RecentApplications({ className = "" }) {
   const applications = data?.applications || [];
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "flex flex-col rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "surface-card flex flex-col rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
     >
@@ -125,7 +124,7 @@ export function RecentApplications({ className = "" }) {
         </ul>
       )}
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 

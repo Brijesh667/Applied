@@ -18,6 +18,7 @@
   --color-ink-soft: var(--color-ink-soft);
   --color-placeholder: var(--color-placeholder);
   --color-primary: var(--color-primary);
+  --color-accent-2: var(--color-accent-2);
   --color-primary-hover: var(--color-primary-hover);
   --color-on-primary: var(--color-on-primary);
   --color-primary-soft: var(--color-primary-soft);
@@ -116,6 +117,7 @@ html {
   --color-on-primary: #FFFFFF;
   --color-primary-soft: #E6DDFB;
   --color-primary-tint: #B79BEA;
+  --color-accent-2: #A21CAF;
   --color-danger: #B91C1C;
   --color-danger-bg: #FBE4E4;
   --color-danger-tint: #E9A0A0;
@@ -123,8 +125,8 @@ html {
 
   --color-status-applied-fg: #5B4A78;
   --color-status-applied-bg: #E6DDFB;
-  --color-status-in-process-fg: #1D4ED8;
-  --color-status-in-process-bg: #DCE7FB;
+  --color-status-in-process-fg: #B45309;
+  --color-status-in-process-bg: #FEF3C7;
   --color-status-offer-fg: #166534;
   --color-status-offer-bg: #DCFCE7;
   --color-status-rejected-fg: #991B1B;
@@ -137,8 +139,8 @@ html {
   --glow-alpha-page: 0.08;
   --glow-alpha-card: 0.10;
   --hero-glow-alpha: 0.14;
-  --color-due-soon: #FBBF24;
-  --color-due-soon-soft: rgb(251 191 36 / 0.2);
+  --color-due-soon: #EA580C;
+  --color-due-soon-soft: rgb(234 88 12 / 0.2);
   --shadow-lift: 0 10px 24px rgb(30 18 51 / 0.12);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-press: 90ms;
@@ -178,7 +180,7 @@ html {
   --input: var(--color-rule);
   --ring: var(--color-primary);
   --chart-1: #6D28D9;
-  --chart-2: #1D4ED8;
+  --chart-2: #B45309;
   --chart-3: #166534;
   --chart-4: #991B1B;
   --chart-5: #5B4A78;
@@ -196,9 +198,9 @@ html {
 [data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #050505;
-  --color-surface: #0F0F0F;
+  --color-surface: #111113;
   --color-sunken: #080808;
-  --color-rule: #262626;
+  --color-rule: #27272A;
   --color-ink: #F5F5F5;
   --color-ink-soft: #A1A1AA;
   --color-placeholder: #71717A;
@@ -207,6 +209,7 @@ html {
   --color-on-primary: #FFFFFF;
   --color-primary-soft: #211633;
   --color-primary-tint: #4C2F7A;
+  --color-accent-2: #E879F9;
   --color-danger: #F87171;
   --color-danger-bg: #3A1520;
   --color-danger-tint: #7A2E3D;
@@ -214,15 +217,15 @@ html {
 
   --color-status-applied-fg: #C4B5FD;
   --color-status-applied-bg: #2A1F45;
-  --color-status-in-process-fg: #93C5FD;
-  --color-status-in-process-bg: #182B4D;
+  --color-status-in-process-fg: #FBBF24;
+  --color-status-in-process-bg: #3A2A0E;
   --color-status-offer-fg: #6EE7B7;
   --color-status-offer-bg: #123A2B;
   --color-status-rejected-fg: #FCA5A5;
   --color-status-rejected-bg: #3A1B22;
 
-  --color-due-soon: #FBBF24;
-  --color-due-soon-soft: rgb(251 191 36 / 0.2);
+  --color-due-soon: #FB923C;
+  --color-due-soon-soft: rgb(251 146 60 / 0.2);
   --outline-focus: var(--color-primary);
 
   --topbar-h: 56px;
@@ -269,7 +272,7 @@ html {
   --input: var(--color-rule);
   --ring: var(--color-primary);
   --chart-1: #8B5CF6;
-  --chart-2: #60A5FA;
+  --chart-2: #FBBF24;
   --chart-3: #34D399;
   --chart-4: #F87171;
   --chart-5: #A1A1AA;
@@ -297,6 +300,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
   padding: 0;
+}
+
+/* Shared subtle top edge for dark-mode cards. */
+[data-theme="dark"] .surface-card {
+  border-top-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
 /* Tabular numbers for stats, dates, counters, pay */
@@ -413,7 +421,6 @@ body {
 
   .btn-ripple,
   .card-spotlight,
-  .page-cursor-glow,
   .route-progress-bar {
     display: none !important;
     animation: none !important;
@@ -588,9 +595,9 @@ body {
 .landing-shell {
   color-scheme: dark;
   --color-paper: #050505;
-  --color-surface: #0F0F0F;
+  --color-surface: #111113;
   --color-sunken: #080808;
-  --color-rule: #262626;
+  --color-rule: #27272A;
   --color-ink: #F5F5F5;
   --color-ink-soft: #A1A1AA;
   --color-placeholder: #71717A;
@@ -599,6 +606,7 @@ body {
   --color-on-primary: #FFFFFF;
   --color-primary-soft: #211633;
   --color-primary-tint: #4C2F7A;
+  --color-accent-2: #E879F9;
   --color-danger: #F87171;
   --color-danger-bg: #3A1520;
   --color-danger-tint: #7A2E3D;
@@ -628,7 +636,7 @@ body {
   --input: var(--color-rule);
   --ring: var(--color-primary);
   --chart-1: #8B5CF6;
-  --chart-2: #60A5FA;
+  --chart-2: #FBBF24;
   --chart-3: #34D399;
   --chart-4: #F87171;
   --chart-5: #A1A1AA;
@@ -726,7 +734,7 @@ html:has(.landing-shell) body {
   background-image: linear-gradient(
     180deg,
     var(--color-ink) 0%,
-    var(--color-status-applied-fg) 45%,
+    var(--color-accent-2) 45%,
     var(--color-primary) 100%
   );
   -webkit-background-clip: text;

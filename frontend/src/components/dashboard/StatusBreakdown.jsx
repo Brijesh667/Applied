@@ -5,7 +5,6 @@
  */
 import React from "react";
 import { Link } from "react-router-dom";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { STATUSES, STATUS_LABELS } from "../../lib/constants.js";
 import { getStatusColorVar } from "../../lib/applications.js";
 import { cn } from "../../lib/cn.js";
@@ -33,9 +32,9 @@ export function StatusBreakdown({
     });
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "surface-card rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
     >
@@ -99,7 +98,7 @@ export function StatusBreakdown({
           </div>
         )}
       </div>
-    </SpotlightCard>
+    </div>
   );
 }
 

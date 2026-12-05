@@ -34,7 +34,7 @@ export function ReplyCard({
         "rounded-[10px] border p-4 space-y-2.5 transition-colors",
         isCompleted
           ? "bg-sunken/40 border-rule/80 text-ink-soft"
-          : "bg-surface border-rule hover:border-ink/20",
+          : "surface-card bg-surface border-rule hover:border-ink/20",
         className
       )}
     >

@@ -15,7 +15,6 @@
  */
 import React, { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { REPLY_LABELS } from "../../lib/constants.js";
 import { dueText, daysUntil } from "../../lib/format.js";
 import { cn } from "../../lib/cn.js";
@@ -114,9 +113,9 @@ export function DeadlineRuler({ deadlines = [], className = "" }) {
   };
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none min-w-0",
+        "surface-card rounded-[12px] border border-rule bg-surface p-5 sm:p-6 select-none min-w-0",
         className
       )}
     >
@@ -300,7 +299,7 @@ export function DeadlineRuler({ deadlines = [], className = "" }) {
           </span>
         </div>
       </section>
-    </SpotlightCard>
+    </div>
   );
 }
 

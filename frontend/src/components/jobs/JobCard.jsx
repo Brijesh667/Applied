@@ -6,7 +6,6 @@ import {
   CURRENCY,
   PAY_LABELS,
 } from "../../lib/constants.js";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { Button } from "../ui/Button.jsx";
 import { ApplyButton } from "./ApplyButton.jsx";
 import { DidYouApplyDialog } from "./DidYouApplyDialog.jsx";
@@ -166,18 +165,15 @@ export function JobCard({
   const hasAttribution = Boolean(job.attribution?.name);
 
   return (
-    <SpotlightCard
+    <article
+      id={`job-card-${job.id}`}
+      data-job-card-id={job.id}
+      tabIndex={-1}
       className={cn(
-        "h-full rounded-xl border border-rule bg-surface p-4 sm:p-5 select-none transition-colors hover:border-ink/20",
+        "surface-card relative flex h-full flex-col justify-between rounded-xl border border-rule bg-surface p-4 sm:p-5 select-none transition-colors hover:border-ink/20 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
         className
       )}
     >
-      <article
-        id={`job-card-${job.id}`}
-        data-job-card-id={job.id}
-        tabIndex={-1}
-        className="relative z-[1] flex h-full flex-col justify-between focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-      >
       <div className="min-w-0 flex-1">
         {/* 1. Header: Title (max 2 lines, semibold) + MatchRing */}
         <div className="flex items-start justify-between gap-3 min-w-0">
@@ -317,8 +313,7 @@ export function JobCard({
           onClose={() => setIsLocalDialogOpen(false)}
         />
       )}
-      </article>
-    </SpotlightCard>
+    </article>
   );
 }
 

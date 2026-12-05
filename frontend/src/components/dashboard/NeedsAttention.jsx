@@ -9,7 +9,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { applicationsApi } from "../../api/endpoints.js";
 import { queryKeys } from "../../api/queryKeys.js";
-import SpotlightCard from "../ui/SpotlightCard-TS-TW.jsx";
 import { Button } from "../ui/Button.jsx";
 import { REPLY_LABELS } from "../../lib/constants.js";
 import { daysUntil, dueText } from "../../lib/format.js";
@@ -108,9 +107,9 @@ export function NeedsAttention({
   };
 
   return (
-    <SpotlightCard
+    <div
       className={cn(
-        "rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
+        "surface-card rounded-[16px] border border-rule/80 bg-surface p-5 sm:p-6 select-none",
         className
       )}
     >
@@ -201,7 +200,7 @@ export function NeedsAttention({
           </ul>
         )}
       </section>
-    </SpotlightCard>
+    </div>
   );
 }
 

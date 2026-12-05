@@ -256,7 +256,7 @@ export default function ApplicationForm() {
           Back to applications
         </BackLink>
         <PageHeader title="Edit application" />
-        <div className="max-w-[720px] mx-auto rounded-[12px] bg-surface border border-rule p-6 sm:p-8 space-y-6">
+        <div className="surface-card max-w-[720px] mx-auto rounded-[12px] bg-surface border border-rule p-6 sm:p-8 space-y-6">
           <Skeleton className="h-6 w-32 rounded-[4px]" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Skeleton className="h-10 w-full rounded-[8px]" />
@@ -337,7 +337,7 @@ export default function ApplicationForm() {
         }
       />
 
-      <div className="max-w-[720px] mx-auto rounded-[12px] bg-surface border border-rule p-6 sm:p-8">
+      <div className="surface-card max-w-[720px] mx-auto rounded-[12px] bg-surface border border-rule p-6 sm:p-8">
         {serverAlert && (
           <div
             role="alert"
