@@ -23,7 +23,7 @@ This guide details the complete production deployment setup for Applied, includi
 | `PORT` | No | `5000` | Port server listens on (automatically assigned by platforms like Render/Railway). | Hosting provider default |
 | `MONGO_URI` | **Yes** | `mongodb+srv://<user>:<password>@cluster.mongodb.net/applied?retryWrites=true&w=majority` | Connection string for MongoDB Atlas cluster. | [MongoDB Atlas](https://cloud.mongodb.com) |
 | `SESSION_SECRET` | **Yes** | `<random-32-chars-hex>` | Secret key for signing session cookies. Must be $\ge 32$ characters in production. | Run `openssl rand -hex 32` |
-| `CLIENT_URL` | **Yes** | `https://your-app.vercel.app` | Comma-separated list of exact allowed origins for CORS. No wildcards allowed. | Vercel Project Domains |
+| `CLIENT_URL` | **Yes** | `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app` | Comma-separated list of exact allowed origins for CORS. No wildcards allowed. The two Applied production domains are also built-in defaults. | Vercel Project Domains |
 | `NODE_ENV` | **Yes** | `production` | Enables production security guards (secure cookies, hides error stacks, enforces secret lengths). | Hosting provider |
 | `COOKIE_SAMESITE` | No | `lax` | Cookie SameSite attribute: `lax` (recommended for Vercel rewrite) or `none` (for cross-site). | Deploy architecture |
 | `TRUST_PROXY` | No | `1` | Number of upstream proxy hops to trust (default `1` in production, `0` in development). | Render / Railway / Vercel proxy tier |
@@ -78,7 +78,7 @@ This guide details the complete production deployment setup for Applied, includi
    - `NODE_ENV`: `production`
    - `MONGO_URI`: *(your MongoDB Atlas URI)*
    - `SESSION_SECRET`: *(32+ character random string)*
-   - `CLIENT_URL`: `https://YOUR-APP.vercel.app` (or temporary placeholder; update after Vercel deploy)
+   - `CLIENT_URL`: `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app`
    - `COOKIE_SAMESITE`: `lax`
    - `TRUST_PROXY`: `1`
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
@@ -116,7 +116,7 @@ This guide details the complete production deployment setup for Applied, includi
 
 ### Step 4: Finalize CORS Configuration
 1. Return to your backend host dashboard (Render/Railway).
-2. Update `CLIENT_URL` to the exact production Vercel URL (e.g., `https://applied-tracker.vercel.app`). If custom domains are attached, include them comma-separated (e.g., `https://applied-tracker.vercel.app,https://applied.yourdomain.com`).
+2. Update `CLIENT_URL` to the exact production URLs, comma-separated: `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app`. The two Applied production domains are also built-in defaults, so a stale value cannot block the custom domain.
 3. Trigger a redeploy / restart of the backend service so the updated CORS allowlist takes effect.
 
 ---

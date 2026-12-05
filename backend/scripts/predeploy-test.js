@@ -174,6 +174,17 @@ async function pollResume(id, label) {
     cors.headers.get("access-control-allow-origin") || "no header"
   );
 
+  const customDomain = "https://applied.brijeshkumar.xyz";
+  const customCors = await request("/api/health", {
+    useCookie: false,
+    headers: { Origin: customDomain },
+  });
+  check(
+    "CORS allows the custom domain",
+    customCors.headers.get("access-control-allow-origin") === customDomain,
+    customCors.headers.get("access-control-allow-origin") || "no header"
+  );
+
   const unauth = await request("/api/applications", { useCookie: false });
   check("Protected route rejects an unauthenticated request", unauth.status === 401, `HTTP ${unauth.status}`);
 

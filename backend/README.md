@@ -69,7 +69,7 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 | `PORT` | No | `5000` | Port server listens on (default: `5000`) |
 | `MONGO_URI` | **Yes** | `mongodb+srv://<user>:<password>@cluster.mongodb.net/dbname` | MongoDB connection URI |
 | `SESSION_SECRET` | **Yes** | `your_secret_key_minimum_32_characters` | Secret key for signing session cookies. Must be **>= 32 characters** in production. |
-| `CLIENT_URL` | **Yes** | `http://localhost:5173,https://your-app.vercel.app` | Allowed CORS origins. Comma-separated list supported. |
+| `CLIENT_URL` | **Yes** | `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app` | Allowed CORS origins. Comma-separated list supported. The two Applied production domains are also built-in defaults. |
 | `NODE_ENV` | No | `development` | `development`, `production`, or `test` (default: `development`) |
 | `COOKIE_SAMESITE` | No | `lax` | Cookie SameSite policy: `lax`, `none`, or `strict` (default: `lax`). If set to `none`, `secure: true` is enforced for cross-site deployments. |
 | `TRUST_PROXY_HOPS` | No | `1` | Number of reverse proxy hops to trust (default: `1`). Set to `1` for Render/Vercel single proxy tier. |

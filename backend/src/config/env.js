@@ -199,9 +199,22 @@ if (notEnabledProviders.length > 0) {
   );
 }
 
-const baseClientUrls = parsed.data.CLIENT_URL.split(",")
-  .map((url) => url.trim())
-  .filter(Boolean);
+// Keep the production hostnames in the allowlist even if CLIENT_URL on the
+// host is stale. This covers both the original Vercel URL and the custom
+// domain attached in Vercel.
+const DEFAULT_PRODUCTION_CLIENT_URLS = [
+  "https://applied.brijeshkumar.xyz",
+  "https://applied-chi.vercel.app",
+];
+
+const baseClientUrls = [
+  ...new Set([
+    ...DEFAULT_PRODUCTION_CLIENT_URLS,
+    ...parsed.data.CLIENT_URL.split(",")
+      .map((url) => url.trim())
+      .filter(Boolean),
+  ]),
+];
 
 const isProduction = parsed.data.NODE_ENV === "production";
 
