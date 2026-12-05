@@ -36,7 +36,7 @@ Applied is a full-stack job and internship tracker for students. It replaces the
 
 ## Design and quality
 
-- `frontend/DESIGN.md` is the visual source of truth: violet-night tokens, Fraunces on the landing, Schibsted in the app, a fixed text-only sidebar with the Ask Applied and Add application actions plus profile, plain-text KPI/status language, one primary action per context, reduced-motion support.
+- `frontend/DESIGN.md` is the visual source of truth: violet-night tokens, Geist on the landing, Schibsted in the app, a fixed text-only sidebar with the Ask Applied and Add application actions plus profile, plain-text KPI/status language, one primary action per context, reduced-motion support.
 - Frontend lint is clean and the production build succeeds.
 - Backend has `npm test` (20 tests) and `npm run jobs:test`.
 - axe-core reports 0 WCAG 2.0/2.1 A/AA violations on landing (1440, 768, 375), dashboard, applications, detail, jobs and resumes.
@@ -44,7 +44,7 @@ Applied is a full-stack job and internship tracker for students. It replaces the
 
 ## Changes in v4
 
-> Theme v7 (current): violet night replaces the previous palettes. The dashboard uses a fixed text-only sidebar, plain-text KPI/status language and a CSS donut; the landing uses Fraunces and a cosmic violet stage. New product captures live in `frontend/public/landing/`.
+> Theme v7 (current): violet night replaces the previous palettes. The dashboard uses a fixed text-only sidebar, plain-text KPI/status language and a CSS donut; the landing uses Geist and a black violet/fuchsia stage. New product captures live in `frontend/public/landing/`.
 
 - Added the dashboard **Deadline Ruler** backed by `deadlines.next14`, with day selection, keyboard movement, agenda and mobile scrolling.
 - Fixed the stats overdue/due-soon split so a deadline due today is not counted as missed after its time passes.

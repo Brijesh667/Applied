@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/schibsted-grotesk";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/geist";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -8,7 +8,7 @@
 
 @theme {
   --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Geist Variable", "Geist", "Schibsted Grotesk Variable", system-ui, sans-serif;
 
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);
@@ -594,6 +594,8 @@ body {
    ========================================================================== */
 .landing-shell {
   color-scheme: dark;
+  --font-sans: "Geist Variable", "Geist", "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Geist Variable", "Geist", "Schibsted Grotesk Variable", system-ui, sans-serif;
   --color-paper: #050505;
   --color-surface: #111113;
   --color-sunken: #080808;
@@ -652,6 +654,7 @@ body {
 
   background-color: var(--color-paper);
   color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
 html:has(.landing-shell) {
@@ -669,10 +672,9 @@ html:has(.landing-shell) body {
   font-size: clamp(2.9rem, 6.6vw, 5.6rem);
   line-height: 0.94;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   color: var(--color-ink);
   text-wrap: balance;
-  font-variation-settings: "SOFT" 40, "WONK" 1;
 }
 
 .landing-title {
@@ -683,7 +685,6 @@ html:has(.landing-shell) body {
   letter-spacing: -0.03em;
   color: var(--color-ink);
   text-wrap: balance;
-  font-variation-settings: "SOFT" 40, "WONK" 1;
 }
 
 .landing-lede {

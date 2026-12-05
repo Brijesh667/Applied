@@ -12,7 +12,7 @@ Applied's signed-in **dark theme uses a true black page** with graphite surfaces
 - Fade-and-slide-up entrance on every section, hover lift/scale on panels (see owner-approved exceptions for application cards and buttons)
 - Inter/Roboto/system font stack for the landing display
 
-**Landing v9 exception:** the public landing is a fixed black stage. It may use Fraunces display type, a violet headline accent, a violet radial glow, the StashUI interactive grid, a translucent nav capsule, a tilted product screen and real product captures. The dashboard drops decorative icons and pill chips: numbers, text and colour rules carry the hierarchy.
+**Landing v9 exception:** the public landing is a fixed black stage. It uses Geist display type, a violet headline accent, a violet radial glow, the StashUI interactive grid, a translucent nav capsule, a tilted product screen and real product captures. The dashboard drops decorative icons and pill chips: numbers, text and colour rules carry the hierarchy.
 
 ## Color tokens
 Define as CSS variables, light values on `:root` and dark values on `[data-theme="dark"]`. Expose them to Tailwind through `@theme` (e.g. `bg-paper`, `bg-surface`, `text-ink`, `text-ink-soft`, `border-rule`, `bg-primary`, `bg-primary-soft`, `border-primary-tint`).
@@ -72,10 +72,10 @@ Define as CSS variables, light values on `:root` and dark values on `[data-theme
 - **Card effect:** `SpotlightCard-TS-TW` — a restrained violet spotlight on Dashboard KPI cards and landing feature bento cards only. Other cards use `bg-surface border-rule` with `surface-card` for a subtle dark-mode top edge.
 - **Primary CTAs:** `MovingBorderButton` — the StashUI moving-border button used for the landing “Start tracking” actions. Its beam runs violet → fuchsia. Secondary actions use the StashUI `Button`.
 - **Controls:** installed `Button`/`stash-button`, `Input`/`stash-input`, `Textarea`/`stash-textarea`, `sidebar`, `bottom-navigation`, `sheet`, `tooltip`, `Select` (native, token-styled), and `bento-grid` on the landing.
-- **Typography:** Schibsted Grotesk for the product, Fraunces for landing display. No new font family.
+- **Typography:** Schibsted Grotesk for the signed-in product, Geist (the StashUI typeface) for the public landing display and landing body. Auth headings use Geist over Schibsted body copy.
 
 ## Typography
-The app uses **Schibsted Grotesk** (variable, weights 400 to 800). The public landing headings use **Fraunces Variable** at weight 600 with a tight track; its body copy stays Schibsted. Use `font-variant-numeric: tabular-nums` on all numbers (stats, dates, pay, counters).
+The signed-in app uses **Schibsted Grotesk** (variable, weights 400 to 800). The public landing uses **Geist Variable** for both display and body, matching the StashUI type system. Auth headings use Geist over Schibsted body copy. Use `font-variant-numeric: tabular-nums` on all numbers (stats, dates, pay, counters).
 | Role | Size / line-height | Weight | Tracking |
 |---|---|---|---|
 | caption | 12 / 16 | 500 | 0 |
@@ -86,8 +86,8 @@ The app uses **Schibsted Grotesk** (variable, weights 400 to 800). The public la
 | h2 | 28 / 34 | 700 | -0.015em |
 | h1 | 36 / 42 | 800 | -0.02em |
 | stat (big numbers) | 48 / 52 | 800 | -0.02em |
-| landing display | clamp(2.9rem, 6.6vw, 5.6rem) / 0.94 | 600 Fraunces | -0.035em |
-| landing section | clamp(2.1rem, 4vw, 3.5rem) / 1 | 600 Fraunces | -0.03em |
+| landing display | clamp(2.9rem, 6.6vw, 5.6rem) / 0.94 | 600 Geist | -0.04em |
+| landing section | clamp(2.1rem, 4vw, 3.5rem) / 1 | 600 Geist | -0.03em |
 Sentence case everywhere (no uppercase text-transform). Prose line length max 65ch.
 
 ## Shape, spacing, elevation
@@ -236,7 +236,7 @@ Wordmark "Applied" in `ink`, bold, tight letter-spacing (`font-bold tracking-tig
 The public landing is a **fixed dark stage** that markets Applied. The signed-in app keeps its light orchid / violet night themes; the landing always renders the violet stage regardless of the stored theme. Tokens live on `.landing-shell`; the wrapper also carries `data-theme="dark"` so catalogue components using `dark:` utilities behave consistently.
 
 ### Direction
-- Deep violet (`#090612`) stage, one electric violet accent (`#9B6CFF`), Fraunces display headings over Schibsted body copy.
+- Black (`#050505`) stage, violet/fuchsia accents, Geist display headings over Geist body copy.
 - Oversized tight headlines (clamp 44–84px), 96–128px section padding, 1px rule borders, a soft radial glow and a fine 64px grid that fades out.
 - Real product captures, never invented screenshots. Assets live in `public/landing/*.webp` and are cropped from `docs/screenshots`: the hero uses the dark dashboard; the bento uses applications, ruler, replies and details in small browser frames.
 - **No decorative chips.** No eyebrow pills, badges, "Live preview" labels or small pill-shaped kickers anywhere. Section headings are plain H2s. Functional controls only (nav links, buttons, FAQ tabs, inputs).
@@ -292,7 +292,7 @@ The public landing is a **fixed dark stage** that markets Applied. The signed-in
 
 ## Authentication pages (`/login`, `/register`)
 - Full-height split layout. Left: form on the espresso-violet stage, with a visible **← Back** link at the top left and the mobile wordmark at the top right. Right: a rounded gradient panel (violet → magenta → amber, CSS only) with the wordmark, the product promise and three plain-text benefits.
-- Headings use Fraunces (`Welcome back` / `Create your account`) over Schibsted body copy.
+- Headings use Geist (`Welcome back` / `Create your account`) over Schibsted body copy.
 - Forms reuse the same `LoginForm` / `RegisterForm` validation as the dialog. Email/password placeholders are explicit; password has a text Show/Hide control; no fake social login, reset-password or remember-me controls are shown because those flows are not built.
 - The page always renders the dark violet stage (`data-theme="dark"`) regardless of the stored app theme. `/signin` and `/signup` redirect to the canonical pages.
 - After login/registration the user goes to `state.from.pathname` when present, otherwise `/dashboard`. Authenticated visits to `/login` or `/register` redirect to the dashboard.

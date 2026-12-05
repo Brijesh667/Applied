@@ -144,6 +144,13 @@ Glow policy:
 - No `useCardFx` tilt/glow; cards are flat except the KPI/landing spotlight.
 - No `CursorGlow` page effect.
 
+## Typography
+
+- Signed-in app: **Schibsted Grotesk Variable** (body, UI, headings).
+- Public landing: **Geist Variable** for display and body, matching the StashUI type system.
+- Auth page: Geist headings over Schibsted body copy.
+- Landing display tracking: `-0.04em`; landing section headings: `-0.03em`.
+
 ## Source files
 
 - Tokens: `src/styles/index.css`
