@@ -7,7 +7,7 @@ import { escapeRegex } from "../utils/escapeRegex.js";
 import { buildApplicationsCsv } from "../utils/applicationsCsv.js";
 
 export const createApplication = asyncHandler(async (req, res) => {
-  const userId = req.session.userId;
+  const userId = req.user._id;
   if (req.body.resumeId) {
     const resume = await Resume.findOne({ _id: req.body.resumeId, userId });
     if (!resume) {
@@ -34,7 +34,7 @@ export const getApplications = asyncHandler(async (req, res) => {
     page = 1,
     limit = LIMITS.pageSize,
   } = req.validatedQuery;
-  const userId = new mongoose.Types.ObjectId(req.session.userId);
+  const userId = new mongoose.Types.ObjectId(req.user._id);
   const now = new Date();
 
   const hasDeadlineFilter = Boolean(due || (dueFrom && dueTo));
@@ -219,7 +219,7 @@ export const getApplications = asyncHandler(async (req, res) => {
 });
 
 export const exportApplications = asyncHandler(async (req, res) => {
-  const applications = await Application.find({ userId: req.session.userId })
+  const applications = await Application.find({ userId: req.user._id })
     .sort({ appliedDate: -1, _id: -1 })
     .lean();
 
@@ -241,7 +241,7 @@ export const exportApplications = asyncHandler(async (req, res) => {
 
 export const getApplicationById = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
   const application = await Application.findOne({ _id: id, userId });
   if (!application) {
     return res.status(404).json({ message: "Application not found" });
@@ -251,7 +251,7 @@ export const getApplicationById = asyncHandler(async (req, res) => {
 
 export const updateApplication = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
   const application = await Application.findOne({ _id: id, userId });
   if (!application) {
     return res.status(404).json({ message: "Application not found" });
@@ -279,7 +279,7 @@ export const updateApplication = asyncHandler(async (req, res) => {
 
 export const deleteApplication = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
   const application = await Application.findOneAndDelete({ _id: id, userId });
   if (!application) {
     return res.status(404).json({ message: "Application not found" });

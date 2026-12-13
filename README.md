@@ -24,7 +24,7 @@ Applied replaces the spreadsheet, the notes app, and the half-dozen job boards y
 | **One-click tracking** | Apply on the source site, confirm "Did you apply?", and the listing becomes a tracked application with pay and link filled in. |
 | **Resumes** | PDF/DOCX upload, text extraction, AI-parsed skills and target roles, manual edits, default resume and signed downloads. |
 | **Dedicated auth pages** | Full sign-in and sign-up pages with a back route to the landing page, plus the legacy `?auth=login` dialog for session-expiry prompts. |
-| **Sessions, not tokens** | `HttpOnly` session cookies in MongoDB. No JWT in `localStorage`. |
+| **JWT sessions with Redis** | Short-lived access JWT + rotated refresh JWT in `HttpOnly` cookies, backed by Redis sessions. No token in `localStorage`. |
 
 ### Screens
 
@@ -50,7 +50,7 @@ Applied replaces the spreadsheet, the notes app, and the half-dozen job boards y
 
 **Frontend** — React 18, Vite 6, Tailwind CSS v4 with semantic token variables, TanStack Query v5, React Router v7, Motion, Lucide, Sonner, self-hosted Schibsted Grotesk and Geist Variable, with Geist on the landing display.
 
-**Backend** — Node.js (ES modules), Express 5, MongoDB + Mongoose, `express-session` + `connect-mongo`, Zod, bcrypt, Helmet, rate limiters, Multer, Cloudinary, `pdf-parse`, `mammoth`, Anthropic Claude / Google Gemini for resume parsing and ranking, OpenCode Go for the assistant, and six job APIs.
+**Backend** — Node.js (ES modules), Express 5, MongoDB + Mongoose, Redis with `jsonwebtoken`, `cookie-parser` and `rate-limit-redis`, Zod, bcrypt, Helmet, rate limiters, Multer, Cloudinary, `pdf-parse`, `mammoth`, Anthropic Claude / Google Gemini for resume parsing and ranking, OpenCode Go for the assistant, and six job APIs.
 
 **Design** — violet-night tokens, a fixed text-only dashboard sidebar, plain-text KPI/status labels, a CSS status donut, Geist display headings on the landing, reduced-motion support. The full system lives in [`frontend/DESIGN.md`](frontend/DESIGN.md).
 
@@ -60,9 +60,9 @@ Applied replaces the spreadsheet, the notes app, and the half-dozen job boards y
 
 ```mermaid
 flowchart LR
-    Browser["React 18 + Vite<br/>session cookie"]
+    Browser["React 18 + Vite<br/>JWT cookies"]
     Proxy["Vite proxy / Vercel rewrite<br/>(/api/*)"]
-    API["Express 5<br/>REST + sessions"]
+    API["Express 5<br/>REST + JWT sessions"]
     DB[("MongoDB Atlas")]
     Cloud["Cloudinary<br/>resume files"]
     AI["Claude / Gemini<br/>OpenCode Go"]
@@ -75,7 +75,7 @@ flowchart LR
     API --> Jobs
 ```
 
-- Session auth: `POST /api/auth/login` writes an `HttpOnly` `sid` cookie; every request resolves `req.session.userId`.
+- JWT auth: `POST /api/auth/login` sets `HttpOnly` `access_token` and `refresh_token` cookies. `POST /api/auth/refresh` rotates them, and Redis stores the session so logout revokes access immediately.
 - Validation: Zod schemas per route, MongoDB indexes for list and stats queries.
 - Stats: one `$facet` aggregation returns KPIs, status counts, reply types, platforms, pending deadlines and the ruler window.
 - Jobs: query builder → parallel provider fetch → normalize → dedupe → AI or local score → cache (TTL).
@@ -100,9 +100,13 @@ Minimum `.env`:
 PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://localhost:27017/applied
-SESSION_SECRET=<at-least-32-random-characters>
+REDIS_URL=redis://localhost:6379
+JWT_ACCESS_SECRET=<at-least-32-random-characters>
+JWT_REFRESH_SECRET=<a-different-32-plus-character-secret>
 CLIENT_URL=http://localhost:5173
 ```
+
+Redis is required. Start a local instance with `docker compose up -d redis` from the repository root.
 
 Seed a demo account with realistic applications and replies:
 
@@ -182,7 +186,7 @@ Applied/
 | **No reply-rate percentage** | A low percentage demoralises and is not actionable. Applied shows what needs preparing instead. |
 | **Flat surfaces, one accent** | Cards are paper with a 1px rule. Blue means primary action, focus, or time pressure — nothing else. |
 | **Text-only status chips** | Status never relies on colour alone; every chip carries a label. |
-| **Session cookies over JWTs** | `HttpOnly` cookies remove client-side token storage and refresh logic. |
+| **JWT + Redis sessions** | `HttpOnly` cookies keep tokens away from JavaScript; the Redis session gives immediate logout and refresh rotation, which plain stateless JWTs cannot do. |
 | **Sidebar owns the shell** | Add application, theme switch and the user profile live in the desktop rail, so they are available on every page. The main area stays focused on the current screen. |
 | **Dedicated auth pages with a dialog fallback** | `/login` and `/register` are full pages with a back route. The URL-driven dialog remains for session-expiry and legacy `?auth=login` links. |
 | **INR by default** | Indian student internships, `Intl.NumberFormat("en-IN")`, ₹ grouping. |
@@ -194,7 +198,7 @@ The public landing is composed from StashUI's `resizable-navbar`, `container-scr
 ## Deployment
 
 - Frontend: Vercel. `frontend/vercel.json` rewrites `/api/*` to the backend and all other paths to `index.html`.
-- Backend: a persistent Node host (Render, Railway, Fly.io, VPS). It cannot run as a Vercel serverless function because of sessions, in-memory search tracking and uploads.
+- Backend: a persistent Node host (Render, Railway, Fly.io, VPS). It cannot run as a Vercel serverless function because of Redis-backed auth, in-memory search tracking and uploads.
 - Set `COOKIE_SAMESITE=none` and `TRUST_PROXY=1` when frontend and backend are on different domains.
 
 See [`docs/DEPLOY.md`](docs/DEPLOY.md) for the environment checklist.

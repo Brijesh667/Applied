@@ -10,7 +10,13 @@ const envSchema = z
   .object({
     PORT: z.coerce.number().int().positive().default(5000),
     MONGO_URI: z.string().min(1, "MONGO_URI is required"),
-    SESSION_SECRET: z.string().min(1, "SESSION_SECRET is required"),
+    REDIS_URL: z.string().min(1, "REDIS_URL is required"),
+    JWT_ACCESS_SECRET: z.string().min(1, "JWT_ACCESS_SECRET is required"),
+    JWT_REFRESH_SECRET: z.string().min(1, "JWT_REFRESH_SECRET is required"),
+    JWT_ACCESS_TTL_MINUTES: z.coerce.number().int().positive().max(1440).default(15),
+    REFRESH_TOKEN_TTL_DAYS: z.coerce.number().positive().max(90).default(7),
+    JWT_ISSUER: z.string().min(1).default("applied-api"),
+    JWT_AUDIENCE: z.string().min(1).default("applied-web"),
     CLIENT_URL: z.string().min(1, "CLIENT_URL is required"),
     NODE_ENV: z
       .enum(["development", "production", "test"])
@@ -45,11 +51,25 @@ const envSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === "production") {
-      if (data.SESSION_SECRET.length < 32) {
+      if (data.JWT_ACCESS_SECRET.length < 32) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "SESSION_SECRET must be at least 32 characters in production",
-          path: ["SESSION_SECRET"],
+          message: "JWT_ACCESS_SECRET must be at least 32 characters in production",
+          path: ["JWT_ACCESS_SECRET"],
+        });
+      }
+      if (data.JWT_REFRESH_SECRET.length < 32) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "JWT_REFRESH_SECRET must be at least 32 characters in production",
+          path: ["JWT_REFRESH_SECRET"],
+        });
+      }
+      if (data.JWT_ACCESS_SECRET === data.JWT_REFRESH_SECRET) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different",
+          path: ["JWT_REFRESH_SECRET"],
         });
       }
       if (!data.CLIENT_URL || data.CLIENT_URL.trim().length === 0) {
@@ -243,7 +263,14 @@ const trustProxy =
 export const config = {
   port: parsed.data.PORT,
   mongoUri: parsed.data.MONGO_URI,
-  sessionSecret: parsed.data.SESSION_SECRET,
+  redisUrl: parsed.data.REDIS_URL,
+  jwtAccessSecret: parsed.data.JWT_ACCESS_SECRET,
+  jwtRefreshSecret: parsed.data.JWT_REFRESH_SECRET,
+  jwtAccessTtlMs: parsed.data.JWT_ACCESS_TTL_MINUTES * 60 * 1000,
+  refreshTokenTtlMs:
+    parsed.data.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
+  jwtIssuer: parsed.data.JWT_ISSUER,
+  jwtAudience: parsed.data.JWT_AUDIENCE,
   clientUrl: parsed.data.CLIENT_URL,
   clientUrls,
   nodeEnv: parsed.data.NODE_ENV,
@@ -299,7 +326,11 @@ export const config = {
   JOB_PROVIDERS: parsed.data.JOB_PROVIDERS,
   PORT: parsed.data.PORT,
   MONGO_URI: parsed.data.MONGO_URI,
-  SESSION_SECRET: parsed.data.SESSION_SECRET,
+  REDIS_URL: parsed.data.REDIS_URL,
+  JWT_ACCESS_SECRET: parsed.data.JWT_ACCESS_SECRET,
+  JWT_REFRESH_SECRET: parsed.data.JWT_REFRESH_SECRET,
+  JWT_ACCESS_TTL_MINUTES: parsed.data.JWT_ACCESS_TTL_MINUTES,
+  REFRESH_TOKEN_TTL_DAYS: parsed.data.REFRESH_TOKEN_TTL_DAYS,
   CLIENT_URL: parsed.data.CLIENT_URL,
   NODE_ENV: parsed.data.NODE_ENV,
   COOKIE_SAMESITE: parsed.data.COOKIE_SAMESITE,

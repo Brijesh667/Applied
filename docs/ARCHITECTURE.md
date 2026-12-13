@@ -1,21 +1,22 @@
 # Architecture
 
-Applied is a decoupled React client and Express API with MongoDB as the store.
+Applied is a decoupled React client and Express API with MongoDB as the store and Redis for auth sessions and counters.
 
 ```text
-Browser ── session cookie ──► Vite proxy (dev) / Vercel rewrite (prod) ──► Express ──► MongoDB
-                                                                          ├─► Cloudinary
-                                                                          ├─► Claude / Gemini
-                                                                          └─► six job boards
+Browser ── JWT cookies ──► Vite proxy (dev) / Vercel rewrite (prod) ──► Express ──► MongoDB
+                                                                         ├─► Redis (sessions, rate limits, assistant memory)
+                                                                         ├─► Cloudinary
+                                                                         ├─► Claude / Gemini
+                                                                         └─► six job boards
 ```
 
 ## Request lifecycle (backend)
 
-1. `helmet()` security headers, `morgan` logs, CORS limited to `CLIENT_URL`, JSON bodies capped at 10 kB.
-2. `express-session` resolves the `sid` cookie from the `sessions` collection and attaches `req.session.userId`.
-3. `GET /api/health` bypasses rate limiters; everything else runs through the general limiter (300 / 15 min).
-4. Route-specific limiters: auth 10 / 15 min, job search 10 / hour plus a 5-per-24-hour rolling user quota, resume upload/reparse limits.
-5. `isAuthenticated` loads the user, `validate` / `validateQuery` run Zod schemas, `validateObjectId` guards path ids.
+1. `helmet()` security headers, `morgan` logs, CORS limited to `CLIENT_URL`, JSON bodies capped at 64 kB, `cookie-parser` reads auth cookies.
+2. `isAuthenticated` verifies the `access_token` JWT (signature, issuer, audience, type, expiry), checks the `applied:auth:sess:<sid>` Redis session, loads the user, and attaches `req.user` / `req.auth`.
+3. `GET /api/health` bypasses rate limiters and pings Redis; everything else runs through the Redis-backed general limiter (300 / 15 min).
+4. Route-specific limiters: auth 10 / 15 min, refresh 60 / 15 min, job search 10 / hour plus a 5-per-24-hour rolling user quota, resume upload/reparse limits.
+5. `validate` / `validateQuery` run Zod schemas and `validateObjectId` guards path ids.
 6. Controllers return JSON; the central `errorHandler` normalises Zod, Mongoose and thrown errors and hides stack traces in production.
 
 ## Data model
@@ -28,7 +29,14 @@ Browser ── session cookie ──► Vite proxy (dev) / Vercel rewrite (prod)
 | `email` | unique, lowercased, regex validated |
 | `password` | bcrypt hash, `select: false` |
 
-Sessions live in their own collection, managed by `connect-mongo`.
+Auth sessions live in Redis, not MongoDB:
+
+| Key | Type | TTL | Contents |
+|---|---|---|---|
+| `applied:auth:sess:<sid>` | Hash | 7 days | `userId`, hashed refresh token, previous hash, rotation time, UA/IP |
+| `applied:auth:user:<userId>:sessions` | Set | 7 days | Active session ids for logout-all |
+| `applied:assistant:mem:<sid>` | String | 30 min | Compact assistant context |
+| `applied:rl:*` | String | Per limiter | Shared `express-rate-limit` counters |
 
 ### `Application`
 
@@ -141,7 +149,7 @@ One document per search with a TTL index; backs the rolling daily search limit.
 ## Frontend
 
 - `App.jsx` lazy-loads every page; the dev-only styleguide is tree-shaken from production.
-- `AuthContext` calls `/api/auth/me`, keeps the non-sensitive `session-hint` flag, and opens the auth dialog on a 401.
+- `AuthContext` calls `/api/auth/me`, keeps the non-sensitive `session-hint` flag, and opens the auth dialog on a 401. The API client silently calls `/api/auth/refresh` once and retries the original request; Web Locks plus a localStorage timestamp prevent concurrent tabs from racing the rotation.
 - `ThemeContext` stores `applied-theme`, follows the OS only when the user has not chosen, and writes `data-theme` on `<html>`.
 - TanStack Query keys are centralised in `api/queryKeys.js`; mutations invalidate the list, detail and stats keys.
 - `ApplicationCard` and the dashboard KPI/insight cards share `useCardFx` (tilt + cursor glow), enabled only for fine pointers and disabled under reduced motion.
@@ -150,7 +158,9 @@ One document per search with a TTL index; backs the rolling daily search limit.
 ## Security notes
 
 - Passwords: bcrypt, cost 12.
-- Sessions: regenerated on login, 7-day TTL, `HttpOnly`, `SameSite=Lax` (or `None` cross-site), `Secure` in production.
+- Auth: 15-minute access JWT and 7-day refresh JWT, both `HttpOnly`, `SameSite=Lax` (or `None` cross-site), `Secure` in production. Access is `Path=/`; refresh is scoped to `/api/auth`.
+- Sessions: a fresh Redis session id on every login; refresh tokens are hashed at rest, rotated on use, and replayed tokens revoke the session. Logout and logout-all delete Redis state, so revocation is immediate.
+- Redis failures fail auth closed; rate limiting fails open so the API stays available.
 - Uploads: Multer memory storage, 5 MB cap, PDF/DOCX only, Cloudinary raw storage with signed downloads.
 - Input: Zod on body and query, 24-hex ObjectId guard, 10 kB JSON cap.
 - Errors: production responses never include stack traces.

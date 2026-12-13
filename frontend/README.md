@@ -71,7 +71,7 @@ The source of truth is [`DESIGN.md`](DESIGN.md). Short version:
 
 ## Notes
 
-- Auth is a session cookie; `src/api/client.js` sends `credentials: "include"` and calls the global 401 handler.
+- Auth uses `HttpOnly` JWT cookies; `src/api/client.js` sends `credentials: "include"`, silently refreshes once on a 401, retries the request, then calls the global 401 handler.
 - The seeded `session-hint` flag prevents a landing-page flash while `/api/auth/me` resolves.
 - The dashboard ruler is fed by `stats.deadlines.next14`; see [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
 - The old WebGL landing effect (`ogl`) is no longer on any route, which cut the landing chunk roughly in half.

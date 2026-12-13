@@ -27,7 +27,7 @@ const PASSWORD = process.env.TEST_PASSWORD || "";
 const DAY = 24 * 60 * 60 * 1000;
 
 const results = [];
-let cookie = "";
+const cookieJar = new Map();
 const createdApplications = [];
 let createdResume = "";
 let failures = 0;
@@ -58,7 +58,10 @@ async function request(pathname, options = {}) {
     }
     payload = JSON.stringify(body);
   }
-  if (useCookie && cookie) finalHeaders.Cookie = cookie;
+  if (useCookie) {
+    const header = cookieHeader();
+    if (header) finalHeaders.Cookie = header;
+  }
 
   const res = await fetch(BASE + pathname, {
     method,
@@ -66,6 +69,7 @@ async function request(pathname, options = {}) {
     body: payload,
     signal: AbortSignal.timeout(timeout),
   });
+  storeCookies(res);
 
   const text = await res.text();
   let json = null;
@@ -77,15 +81,44 @@ async function request(pathname, options = {}) {
   return { status: res.status, ok: res.ok, headers: res.headers, json, text };
 }
 
-function readSid(res) {
+function storeCookies(res) {
   const all = res.headers.getSetCookie
     ? res.headers.getSetCookie()
     : [res.headers.get("set-cookie")].filter(Boolean);
+
   for (const raw of all) {
-    const first = raw.split(";")[0];
-    if (first.startsWith("sid=")) return first;
+    const parts = raw.split(";");
+    const pair = parts.shift() || "";
+    const equals = pair.indexOf("=");
+    if (equals < 0) continue;
+
+    const name = pair.slice(0, equals).trim();
+    const value = pair.slice(equals + 1).trim();
+    if (!name) continue;
+
+    const expired = parts.some((attr) => {
+      const [key, attrValue] = attr.trim().split("=");
+      const name = key.toLowerCase();
+      if (name === "max-age") return Number(attrValue) <= 0;
+      if (name === "expires") {
+        const when = new Date(attrValue);
+        return !Number.isNaN(when.getTime()) && when.getTime() <= Date.now();
+      }
+      return false;
+    });
+
+    if (!value || expired) {
+      cookieJar.delete(name);
+    } else {
+      cookieJar.set(name, value);
+    }
   }
-  return "";
+}
+
+function cookieHeader() {
+  return [...cookieJar.entries()]
+    .map(([name, value]) => `${name}=${value}`)
+    .join("; ");
 }
 
 async function login() {
@@ -95,7 +128,6 @@ async function login() {
     useCookie: false,
   });
   if (res.status === 200 && res.json?.user) {
-    cookie = readSid(res);
     return { ok: true, status: res.status };
   }
   return { ok: false, status: res.status, body: res.json };
@@ -108,14 +140,13 @@ async function register() {
     useCookie: false,
   });
   if ((res.status === 201 || res.status === 200) && res.json?.user) {
-    cookie = readSid(res);
     return { ok: true, status: res.status };
   }
   return { ok: false, status: res.status, body: res.json };
 }
 
 async function cleanup() {
-  if (!cookie) return;
+  if (cookieJar.size === 0) return;
   const apps = await request("/api/applications?limit=30").catch(() => null);
   for (const app of apps?.json?.applications || []) {
     await request(`/api/applications/${app._id}`, { method: "DELETE" }).catch(() => {});
@@ -192,8 +223,12 @@ async function pollResume(id, label) {
   check("Unknown route returns 404", unknown.status === 404, `HTTP ${unknown.status}`);
 
   // Deployment configuration
-  const sessionSecret = process.env.SESSION_SECRET || "";
-  check("SESSION_SECRET is at least 32 characters", sessionSecret.length >= 32, `length=${sessionSecret.length}`);
+  const jwtAccessSecret = process.env.JWT_ACCESS_SECRET || "";
+  const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET || "";
+  check("JWT_ACCESS_SECRET is at least 32 characters", jwtAccessSecret.length >= 32, `length=${jwtAccessSecret.length}`);
+  check("JWT_REFRESH_SECRET is at least 32 characters", jwtRefreshSecret.length >= 32, `length=${jwtRefreshSecret.length}`);
+  check("JWT secrets are different", Boolean(jwtAccessSecret) && jwtAccessSecret !== jwtRefreshSecret);
+  check("REDIS_URL is configured", Boolean((process.env.REDIS_URL || "").trim()));
   check("CLIENT_URL is configured", Boolean((process.env.CLIENT_URL || "").trim()));
 
   const provider = (process.env.AI_PROVIDER || "anthropic").toLowerCase();
@@ -244,8 +279,32 @@ async function pollResume(id, label) {
     process.exit(1);
   }
 
+  check(
+    "Login sets access and refresh cookies",
+    cookieJar.has("access_token") && cookieJar.has("refresh_token"),
+    [...cookieJar.keys()].join(", ") || "no cookies"
+  );
+
   const me = await request("/api/auth/me");
-  check("Session resolves the current user", me.status === 200 && me.json?.user?.email === EMAIL, `HTTP ${me.status}`);
+  check("Access token resolves the current user", me.status === 200 && me.json?.user?.email === EMAIL, `HTTP ${me.status}`);
+
+  const firstRefreshToken = cookieJar.get("refresh_token") || "";
+  const refreshed = await request("/api/auth/refresh", { method: "POST" });
+  check("Refresh issues a new access token", refreshed.status === 200, `HTTP ${refreshed.status}`);
+  check(
+    "Refresh rotates the refresh token",
+    Boolean(firstRefreshToken) && cookieJar.get("refresh_token") !== firstRefreshToken
+  );
+
+  // Simulate an expired access cookie: the refresh cookie should recover it.
+  cookieJar.delete("access_token");
+  const withoutAccess = await request("/api/auth/me");
+  check("Missing access token is rejected", withoutAccess.status === 401, `HTTP ${withoutAccess.status}`);
+
+  const recovered = await request("/api/auth/refresh", { method: "POST" });
+  check("Refresh restores the session", recovered.status === 200, `HTTP ${recovered.status}`);
+  const meAgain = await request("/api/auth/me");
+  check("Refreshed access token works", meAgain.status === 200, `HTTP ${meAgain.status}`);
 
   await cleanup();
 
@@ -492,8 +551,11 @@ async function pollResume(id, label) {
   // 8. Logout
   const logout = await request("/api/auth/logout", { method: "POST" });
   check("Logout succeeds", logout.status === 200, `HTTP ${logout.status}`);
+  check("Logout clears auth cookies", cookieJar.size === 0, [...cookieJar.keys()].join(", ") || "cleared");
   const afterLogout = await request("/api/auth/me");
   check("Logged-out session is rejected", afterLogout.status === 401, `HTTP ${afterLogout.status}`);
+  const afterLogoutRefresh = await request("/api/auth/refresh", { method: "POST" });
+  check("Logged-out refresh token is rejected", afterLogoutRefresh.status === 401, `HTTP ${afterLogoutRefresh.status}`);
 
   console.log(`\n${results.length - failures}/${results.length} checks passed.`);
   if (failures > 0) {

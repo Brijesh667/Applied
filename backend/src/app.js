@@ -2,9 +2,9 @@ import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
-import session from "express-session";
-import MongoStore from "connect-mongo";
+import cookieParser from "cookie-parser";
 import config from "./config/env.js";
+import { getRedis } from "./config/redis.js";
 import authRoutes from "./routes/auth.routes.js";
 import applicationRoutes from "./routes/application.routes.js";
 import resumeRoutes from "./routes/resume.routes.js";
@@ -32,32 +32,21 @@ app.use(
 // 64kb leaves room for a pasted job post without opening every route to
 // unbounded payloads; validators still cap individual fields.
 app.use(express.json({ limit: "64kb" }));
-
-// Session middleware
-app.use(
-  session({
-    name: "sid",
-    secret: config.sessionSecret,
-    resave: false,
-    saveUninitialized: false,
-    store: MongoStore.create({
-      mongoUrl: config.mongoUri,
-      collectionName: "sessions",
-      ttl: 7 * 24 * 60 * 60,
-    }),
-    cookie: {
-      httpOnly: true,
-      sameSite: config.cookieSameSite,
-      secure: config.cookieSecure,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    },
-  })
-);
+app.use(cookieParser());
 
 // Routes
 // Health check route (excluded from apiLimiter)
-app.get("/api/health", (req, res) => {
-  res.status(200).json({ status: "ok" });
+app.get("/api/health", async (_req, res) => {
+  const redis = getRedis();
+  if (!redis.isReady) {
+    return res.status(503).json({ status: "degraded", redis: "down" });
+  }
+  try {
+    await redis.ping();
+    return res.status(200).json({ status: "ok", redis: "up" });
+  } catch {
+    return res.status(503).json({ status: "degraded", redis: "down" });
+  }
 });
 
 // General API rate limiter for all other /api routes

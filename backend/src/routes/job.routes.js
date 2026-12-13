@@ -22,8 +22,8 @@ const router = express.Router();
 
 router.post(
   "/search",
-  jobSearchLimiter,
   isAuthenticated,
+  jobSearchLimiter,
   dailySearchLimit,
   validateJobSearch,
   searchJobs

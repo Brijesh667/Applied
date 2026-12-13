@@ -5,7 +5,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const addReply = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const application = await Application.findOne({ _id: id, userId });
   if (!application) {
@@ -28,7 +28,7 @@ export const addReply = asyncHandler(async (req, res) => {
 
 export const updateReply = asyncHandler(async (req, res) => {
   const { id, replyId } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const application = await Application.findOne({ _id: id, userId });
   if (!application) {
@@ -59,7 +59,7 @@ export const updateReply = asyncHandler(async (req, res) => {
 
 export const deleteReply = asyncHandler(async (req, res) => {
   const { id, replyId } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const application = await Application.findOne({ _id: id, userId });
   if (!application) {

@@ -71,26 +71,49 @@ test("assistant validator: rejects empty and oversized messages", () => {
   );
 });
 
-test("assistant memory: stores only the compact context and expires it", () => {
-  const session = {};
-  saveAssistantMemory(session, {
+function createFakeRedis() {
+  const store = new Map();
+  return {
+    store,
+    async get(key) {
+      return store.get(key) ?? null;
+    },
+    async set(key, value) {
+      store.set(key, value);
+      return "OK";
+    },
+    async del(key) {
+      return store.delete(key) ? 1 : 0;
+    },
+  };
+}
+
+test("assistant memory: stores only the compact context and expires it", async () => {
+  const redis = createFakeRedis();
+  const sessionId = "session-1";
+
+  await saveAssistantMemory(redis, sessionId, {
     draft: { companyName: "Digital Ipsum" },
     lastApplicationId: "abc",
     lastResults: [{ id: "1", companyName: "A", role: "B" }],
   });
 
-  const memory = readAssistantMemory(session);
+  const memory = await readAssistantMemory(redis, sessionId);
   assert.equal(memory.draft.companyName, "Digital Ipsum");
   assert.equal(memory.lastApplicationId, "abc");
   assert.equal(memory.lastResults.length, 1);
 
-  session.assistant.updatedAt = Date.now() - 31 * 60 * 1000;
-  const expired = readAssistantMemory(session);
+  const [key] = [...redis.store.keys()];
+  const stored = JSON.parse(redis.store.get(key));
+  stored.updatedAt = Date.now() - 31 * 60 * 1000;
+  redis.store.set(key, JSON.stringify(stored));
+
+  const expired = await readAssistantMemory(redis, sessionId);
   assert.equal(expired.draft, null);
   assert.equal(expired.lastApplicationId, null);
 
-  clearAssistantMemory(session);
-  assert.equal(session.assistant, undefined);
+  await clearAssistantMemory(redis, sessionId);
+  assert.equal(await redis.get(key), null);
 });
 
 test("assistant tools: all seven application tools are exposed", () => {

@@ -70,6 +70,7 @@ export function AuthProvider({ children }) {
       queryClient.setQueryData(queryKeys.me, null);
       try {
         localStorage.removeItem("session-hint");
+        localStorage.removeItem("auth-refreshed-at");
       } catch {}
       toast.error("Your session expired. Log in again.");
       navigate("/login", {
@@ -88,6 +89,7 @@ export function AuthProvider({ children }) {
     const res = await authApi.login(values);
     try {
       localStorage.setItem("session-hint", "1");
+      localStorage.removeItem("auth-refreshed-at");
     } catch {}
     queryClient.clear();
     queryClient.setQueryData(queryKeys.me, res.user);
@@ -98,6 +100,7 @@ export function AuthProvider({ children }) {
     const res = await authApi.register(values);
     try {
       localStorage.setItem("session-hint", "1");
+      localStorage.removeItem("auth-refreshed-at");
     } catch {}
     queryClient.clear();
     queryClient.setQueryData(queryKeys.me, res.user);
@@ -112,6 +115,7 @@ export function AuthProvider({ children }) {
     } finally {
       try {
         localStorage.removeItem("session-hint");
+        localStorage.removeItem("auth-refreshed-at");
       } catch {}
       queryClient.clear();
       queryClient.setQueryData(queryKeys.me, null);

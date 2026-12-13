@@ -41,7 +41,7 @@ const sanitizeResume = (doc) => {
 };
 
 export const createResume = asyncHandler(async (req, res) => {
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   // 1. Count user's resumes before uploading to Cloudinary
   const currentCount = await Resume.countDocuments({ userId });
@@ -127,7 +127,7 @@ export const createResume = asyncHandler(async (req, res) => {
 });
 
 export const getResumes = asyncHandler(async (req, res) => {
-  const userId = req.session.userId;
+  const userId = req.user._id;
   const resumes = await Resume.find({ userId }).sort({
     isDefault: -1,
     createdAt: -1,
@@ -141,7 +141,7 @@ export const getResumes = asyncHandler(async (req, res) => {
 
 export const getResumeById = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const resume = await Resume.findOne({ _id: id, userId });
   if (!resume) {
@@ -153,7 +153,7 @@ export const getResumeById = asyncHandler(async (req, res) => {
 
 export const getResumeDownloadUrl = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const resume = await Resume.findOne({ _id: id, userId }).select(
     "+storagePublicId"
@@ -171,7 +171,7 @@ export const getResumeDownloadUrl = asyncHandler(async (req, res) => {
 
 export const updateResume = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const resume = await Resume.findOne({ _id: id, userId });
   if (!resume) {
@@ -229,7 +229,7 @@ export const updateResume = asyncHandler(async (req, res) => {
 
 export const reparseResume = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const staleThreshold = new Date(Date.now() - RESUME_PARSE_STALE_MS);
   const updated = await Resume.findOneAndUpdate(
@@ -269,7 +269,7 @@ export const reparseResume = asyncHandler(async (req, res) => {
 
 export const deleteResume = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const userId = req.session.userId;
+  const userId = req.user._id;
 
   const resume = await Resume.findOne({ _id: id, userId }).select(
     "+storagePublicId"

@@ -1,4 +1,5 @@
 import config from "../config/env.js";
+import { getRedis } from "../config/redis.js";
 import {
   classifyAiError,
   isAssistantConfigured,
@@ -29,7 +30,9 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
   }
 
   const { message, context } = req.body;
-  const memory = readAssistantMemory(req.session);
+  const redis = getRedis();
+  const sessionId = req.auth.sessionId;
+  const memory = await readAssistantMemory(redis, sessionId);
   const scopeReply = getScopeRejection({ message, memory });
 
   if (scopeReply) {
@@ -38,15 +41,15 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
 
   try {
     const result = await runAssistant({
-      userId: req.session.userId,
+      userId: req.user._id,
       userName: req.user?.name || "the user",
       memory,
       message,
       clientContext: context,
-      sessionId: req.sessionID || String(req.session.userId),
+      sessionId,
     });
 
-    saveAssistantMemory(req.session, memory);
+    await saveAssistantMemory(redis, sessionId, memory);
 
     return res.status(200).json({
       reply: result.reply,
@@ -83,7 +86,7 @@ export const sendAssistantMessage = asyncHandler(async (req, res) => {
 });
 
 export const resetAssistant = asyncHandler(async (req, res) => {
-  clearAssistantMemory(req.session);
+  await clearAssistantMemory(getRedis(), req.auth.sessionId);
   return res.status(200).json({ ok: true });
 });
 

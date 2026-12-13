@@ -6,9 +6,9 @@ This guide details the complete production deployment setup for Applied, includi
 
 ## 1. Architecture Overview
 
-- **Frontend**: React 18 single-page application hosted on **Vercel**. Uses `vercel.json` to proxy API requests under `/api/*` to the backend host, allowing seamless same-origin session cookies (`COOKIE_SAMESITE=lax`) without third-party cookie restrictions.
+- **Frontend**: React 18 single-page application hosted on **Vercel**. Uses `vercel.json` to proxy API requests under `/api/*` to the backend host, allowing seamless same-origin JWT cookies (`COOKIE_SAMESITE=lax`) without third-party cookie restrictions.
 - **Backend**: Express 5 on Node.js hosted on a container or platform host (such as **Render**, **Railway**, or **Fly.io**). Configured with `trust proxy` enabled to correctly resolve client IPs behind the reverse proxy.
-- **Database & Sessions**: **MongoDB Atlas** for document persistence and session store (`connect-mongo`).
+- **Databases**: **MongoDB Atlas** for document persistence and **Redis** for JWT sessions, refresh-token hashes, assistant memory, and shared rate-limit counters.
 - **File Storage**: **Cloudinary** for private, authenticated resume asset storage with short-lived signed URLs.
 - **AI & Provider Integrations**: Switchable resume parsing (Google Gemini or Anthropic Claude) and multiple job search providers with graceful degradation when keys are omitted.
 
@@ -22,7 +22,11 @@ This guide details the complete production deployment setup for Applied, includi
 |---|:---:|---|---|---|
 | `PORT` | No | `5000` | Port server listens on (automatically assigned by platforms like Render/Railway). | Hosting provider default |
 | `MONGO_URI` | **Yes** | `mongodb+srv://<user>:<password>@cluster.mongodb.net/applied?retryWrites=true&w=majority` | Connection string for MongoDB Atlas cluster. | [MongoDB Atlas](https://cloud.mongodb.com) |
-| `SESSION_SECRET` | **Yes** | `<random-32-chars-hex>` | Secret key for signing session cookies. Must be $\ge 32$ characters in production. | Run `openssl rand -hex 32` |
+| `REDIS_URL` | **Yes** | `rediss://default:<password>@<host>:6379` | Redis connection string for auth sessions, refresh hashes, assistant memory, and rate limits. | Render Redis / Upstash / Redis Cloud |
+| `JWT_ACCESS_SECRET` | **Yes** | `<random-32-chars-hex>` | Signs 15-minute access tokens. Must be $\ge 32$ characters in production. | Run `openssl rand -hex 32` |
+| `JWT_REFRESH_SECRET` | **Yes** | `<different-random-32-chars-hex>` | Signs 7-day refresh tokens. Must be $\ge 32$ characters and different from the access secret. | Run `openssl rand -hex 32` |
+| `JWT_ACCESS_TTL_MINUTES` | No | `15` | Access-token lifetime in minutes. | Default `15` |
+| `REFRESH_TOKEN_TTL_DAYS` | No | `7` | Absolute session lifetime in days. | Default `7` |
 | `CLIENT_URL` | **Yes** | `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app` | Comma-separated list of exact allowed origins for CORS. No wildcards allowed. The two Applied production domains are also built-in defaults. | Vercel Project Domains |
 | `NODE_ENV` | **Yes** | `production` | Enables production security guards (secure cookies, hides error stacks, enforces secret lengths). | Hosting provider |
 | `COOKIE_SAMESITE` | No | `lax` | Cookie SameSite attribute: `lax` (recommended for Vercel rewrite) or `none` (for cross-site). | Deploy architecture |
@@ -66,6 +70,12 @@ This guide details the complete production deployment setup for Applied, includi
    - For static IP hosting, add the specific outbound IP addresses.
 4. Obtain your connection string under **Cluster > Connect > Drivers > Node.js**. Replace `<username>` and `<password>` with your credentials.
 
+### Step 1b: Redis Setup
+1. Create a Redis instance on **Render Redis**, **Upstash**, or **Redis Cloud**.
+2. Copy the connection URL into `REDIS_URL`. Use `rediss://` when the provider requires TLS.
+3. Enable persistence (AOF or snapshots) if you want sessions to survive a Redis restart. Without persistence, users simply log in again.
+4. For local development, run `docker compose up -d redis` from the repository root.
+
 ### Step 2: Deploy Backend (e.g. Render / Railway)
 1. Link your repository to **Render** or **Railway**.
 2. Configure service settings:
@@ -77,7 +87,9 @@ This guide details the complete production deployment setup for Applied, includi
 3. Configure Environment Variables in the provider dashboard:
    - `NODE_ENV`: `production`
    - `MONGO_URI`: *(your MongoDB Atlas URI)*
-   - `SESSION_SECRET`: *(32+ character random string)*
+   - `REDIS_URL`: *(your Redis connection string; use `rediss://` for TLS)*
+   - `JWT_ACCESS_SECRET`: *(32+ character random string)*
+   - `JWT_REFRESH_SECRET`: *(different 32+ character random string)*
    - `CLIENT_URL`: `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app`
    - `COOKIE_SAMESITE`: `lax`
    - `TRUST_PROXY`: `1`
@@ -85,7 +97,7 @@ This guide details the complete production deployment setup for Applied, includi
    - `OPENCODE_API_KEY` (required for the in-app assistant)
    - Optional AI & Job provider keys (`GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `ADZUNA_APP_ID`, etc.)
 4. Deploy the backend and copy its public domain (e.g., `https://applied-backend.onrender.com`).
-5. Verify health: visit `https://applied-backend.onrender.com/api/health` in your browser; it should return `{"status":"ok"}`.
+5. Verify health: visit `https://applied-backend.onrender.com/api/health` in your browser; it should return `{"status":"ok","redis":"up"}`.
 6. Verify database indexes: run `npm run check:indexes` inside `backend/` to verify that all indexes (unique constraints, TTLs, query compounds) are active on the database.
 
 ### Step 3: Deploy Frontend (Vercel)
@@ -125,10 +137,11 @@ This guide details the complete production deployment setup for Applied, includi
 
 Perform these manual checks after deploying to production:
 
-- [ ] **Authentication**: Register a new user and log in. Verify the session cookie `sid` in browser DevTools (under Application > Cookies):
-  - `HttpOnly`: checked
-  - `Secure`: checked
-  - `SameSite`: `Lax`
+- [ ] **Authentication**: Register a new user and log in. Verify both auth cookies in browser DevTools (under Application > Cookies):
+  - `access_token`: `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`
+  - `refresh_token`: `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/api/auth`
+  - Wait for the access token to expire (or delete `access_token`) and confirm the next request silently refreshes instead of logging out.
+  - Log out and confirm both cookies are cleared and `/api/auth/me` returns 401.
 - [ ] **CORS & Network**: Open Browser Console > Network tab. Verify zero CORS warnings or blocked pre-flight errors.
 - [ ] **Deep Linking & SPA Refresh**: Navigate to `/dashboard`, `/jobs`, `/resumes`, and an individual application `/applications/<id>`. Refresh the browser on each deep URL to ensure `vercel.json` serves `index.html` without 404 errors.
 - [ ] **Resume Upload & AI Parsing**: Upload a sample PDF or DOCX resume. Verify the upload completes, text extracts, and skills parse cleanly.

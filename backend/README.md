@@ -1,6 +1,6 @@
 # Applied - Backend API
 
-A RESTful backend service for tracking job applications, replies, interview deadlines, and job search metrics. Built with Node.js, Express, MongoDB (Mongoose), and secure session-based authentication.
+A RESTful backend service for tracking job applications, replies, interview deadlines, and job search metrics. Built with Node.js, Express, MongoDB (Mongoose), Redis, and JWT authentication with server-side session revocation.
 
 ---
 
@@ -8,7 +8,7 @@ A RESTful backend service for tracking job applications, replies, interview dead
 
 - **Runtime & Framework**: Node.js (ES Modules), Express.js (v5)
 - **Database**: MongoDB with Mongoose ODM
-- **Authentication**: Session-based auth via `express-session` & `connect-mongo`
+- **Authentication**: JWT access + refresh tokens in `HttpOnly` cookies, with Redis-backed sessions for immediate revocation and refresh-token rotation
 - **Password Hashing**: `bcrypt` (12 salt rounds)
 - **Validation**: `zod`
 - **Security & Protection**: `helmet`, `cors`, `express-rate-limit`
@@ -24,9 +24,11 @@ npm install
 ```
 
 ### 2. Configure Environment
-Copy `.env.example` to `.env` and fill in your values:
+Copy `.env.example` to `.env` and fill in your values. MongoDB and Redis are both required:
 ```bash
 cp .env.example .env
+# from the repository root, if you want a local Redis:
+docker compose up -d redis
 ```
 
 ### 3. Run Development Server
@@ -42,7 +44,7 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 *(Variables can also be set in `backend/.env` as `SEED_EMAIL` and `SEED_PASSWORD`)*
 
 ### 5. Running Tests
-- **Core unit tests** — 8 tests covering status derivation, deduplication and local ranking:
+- **Core unit tests** — 26 tests covering status derivation, deduplication, local ranking, assistant memory and JWT token handling:
   ```bash
   npm test
   ```
@@ -68,7 +70,11 @@ SEED_EMAIL="you@example.com" SEED_PASSWORD="<your-password>" npm run seed
 | :--- | :---: | :--- | :--- |
 | `PORT` | No | `5000` | Port server listens on (default: `5000`) |
 | `MONGO_URI` | **Yes** | `mongodb+srv://<user>:<password>@cluster.mongodb.net/dbname` | MongoDB connection URI |
-| `SESSION_SECRET` | **Yes** | `your_secret_key_minimum_32_characters` | Secret key for signing session cookies. Must be **>= 32 characters** in production. |
+| `REDIS_URL` | **Yes** | `redis://localhost:6379` | Redis connection URI (`rediss://` for TLS). Stores auth sessions, refresh hashes, assistant memory, and rate-limit counters. |
+| `JWT_ACCESS_SECRET` | **Yes** | `your_access_secret_minimum_32_characters` | Signs short-lived access tokens. Must be **>= 32 characters** in production. |
+| `JWT_REFRESH_SECRET` | **Yes** | `your_refresh_secret_minimum_32_characters` | Signs refresh tokens. Must be **>= 32 characters**, different from the access secret, in production. |
+| `JWT_ACCESS_TTL_MINUTES` | No | `15` | Access-token lifetime in minutes (default: `15`). |
+| `REFRESH_TOKEN_TTL_DAYS` | No | `7` | Absolute session/refresh lifetime in days (default: `7`). |
 | `CLIENT_URL` | **Yes** | `https://applied.brijeshkumar.xyz,https://applied-chi.vercel.app` | Allowed CORS origins. Comma-separated list supported. The two Applied production domains are also built-in defaults. |
 | `NODE_ENV` | No | `development` | `development`, `production`, or `test` (default: `development`) |
 | `COOKIE_SAMESITE` | No | `lax` | Cookie SameSite policy: `lax`, `none`, or `strict` (default: `lax`). If set to `none`, `secure: true` is enforced for cross-site deployments. |
@@ -165,7 +171,7 @@ Job search integrates with six providers across localized and remote roles:
 - Default: every keyed provider that has its key present + the two keyless providers (`himalayas`, `remoteok`).
 - Boot logs one warning listing any providers that are not enabled. Keys and IPs are never logged.
 - Search results are deduplicated and cached for 24 hours (`JOB_SEARCH_CACHE_TTL_SECONDS = 86400`) in MongoDB (`JobSearchCache`). Refresh requests younger than 1 hour (`JOB_SEARCH_REFRESH_MIN_AGE_SECONDS = 3600`) return cached results immediately without calling external APIs.
-- Per-user rate limiting is enforced at 10 requests per hour (`JOB_SEARCH_LIMIT_PER_HOUR = 10`) keyed by authenticated session user ID.
+- Per-user rate limiting is enforced at 10 requests per hour (`JOB_SEARCH_LIMIT_PER_HOUR = 10`) keyed by the authenticated JWT user ID.
 
 ---
 
@@ -174,14 +180,16 @@ Job search integrates with six providers across localized and remote roles:
 ### Health Check
 | Method | Path | Auth Required | Description |
 | :--- | :--- | :---: | :--- |
-| `GET` | `/api/health` | No | Basic health check returning `{ status: "ok" }` (bypasses rate limiters) |
+| `GET` | `/api/health` | No | Health check returning `{ status: "ok", redis: "up" }` (bypasses rate limiters) |
 
 ### Authentication (`/api/auth`)
 | Method | Path | Auth Required | Description |
 | :--- | :--- | :---: | :--- |
 | `POST` | `/api/auth/register` | No | Register a new user (`name`, `email`, `password`) |
-| `POST` | `/api/auth/login` | No | Authenticate with credentials and initialize session |
-| `POST` | `/api/auth/logout` | **Yes** | Terminate current user session and clear cookie |
+| `POST` | `/api/auth/login` | No | Authenticate with credentials, create a Redis session, and set both JWT cookies |
+| `POST` | `/api/auth/refresh` | No (refresh cookie) | Rotate the refresh token and issue a new access token |
+| `POST` | `/api/auth/logout` | No (cookies) | Revoke the current Redis session and clear cookies |
+| `POST` | `/api/auth/logout-all` | **Yes** | Revoke every active session for the user |
 | `GET` | `/api/auth/me` | **Yes** | Get current authenticated user profile |
 
 ### Applications (`/api/applications`)
@@ -471,8 +479,9 @@ Values defined in [`src/config/constants.js`](src/config/constants.js):
 
 ## Important Architectural Notes
 
-1. **Session Cookie**:
-   - Cookie name: `sid`.
+1. **Auth Cookies**:
+   - `access_token` (JWT, 15 minutes, `Path=/`) and `refresh_token` (JWT, 7 days, `Path=/api/auth`), both `HttpOnly`.
+   - Redis key `applied:auth:sess:<sid>` holds the session and hashed refresh token. Logout deletes it, so access is revoked immediately even if the access JWT has not expired.
    - Frontend requests must specify `credentials: "include"` (fetch) or `withCredentials: true` (axios).
 2. **Automatic Status Derivation**:
    - An application's `status` is automatically derived based on its replies:
@@ -498,4 +507,4 @@ Values defined in [`src/config/constants.js`](src/config/constants.js):
 4. **Rate Limiting**:
    - `/api/auth/login` and `/api/auth/register`: 10 requests per 15 minutes per IP.
    - All other `/api/*` endpoints: 300 requests per 15 minutes per IP (auth routes and `/api/health` are excluded).
-   - In-memory store: Designed for single-instance deployments (such as Render free/starter tiers). If scaling to multiple server instances or clusters, configure a shared external store (e.g. `rate-limit-redis`) to share rate limit state across instances.
+   - Redis store via `rate-limit-redis`: limits are shared across API instances. If Redis is temporarily unavailable, rate limiting fails open while authentication fails closed.

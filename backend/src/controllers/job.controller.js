@@ -158,7 +158,7 @@ function buildSearchResponse({
 export async function searchJobs(req, res, next) {
   try {
     const { resumeId, filters: rawFilters, refresh } = req.body;
-    const userId = req.session.userId;
+    const userId = req.user._id;
 
     // 1. Load the user's resume (profile fields only, multi-tenant isolation)
     const resume = await Resume.findOne({
@@ -436,7 +436,7 @@ export async function searchJobs(req, res, next) {
 export async function getSearchJobs(req, res, next) {
   try {
     const { searchId } = req.params;
-    const userId = req.session.userId;
+    const userId = req.user._id;
     const queryParams = req.validatedQuery;
 
     const searchDoc = await JobSearchCache.findOne({
@@ -514,7 +514,7 @@ export async function getSearchJobs(req, res, next) {
  */
 export async function getLatestSearch(req, res, next) {
   try {
-    const userId = req.session.userId;
+    const userId = req.user._id;
     const { resumeId } = req.query;
 
     const query = { userId };
@@ -578,7 +578,7 @@ export async function getLatestSearch(req, res, next) {
 export async function trackJob(req, res, next) {
   try {
     const { resumeId, jobId } = req.body;
-    const userId = req.session.userId;
+    const userId = req.user._id;
 
     // 1. Load user's resume (ownership validation)
     const resume = await Resume.findOne({

@@ -66,14 +66,6 @@ const EXPECTED = {
         idx.expireAfterSeconds > 0,
     },
   ],
-  sessions: [
-    {
-      description: "TTL index on expires",
-      matches: (idx) =>
-        (idx.key?.expires === 1 || idx.key?.["expires"] === 1) &&
-        typeof idx.expireAfterSeconds === "number",
-    },
-  ],
 };
 
 async function checkIndexes() {

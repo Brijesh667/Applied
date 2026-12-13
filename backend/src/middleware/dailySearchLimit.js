@@ -23,7 +23,7 @@ const inFlightSearches = new Map();
 
 export async function dailySearchLimit(req, res, next) {
   try {
-    const userId = req.session?.userId;
+    const userId = req.user?._id || req.auth?.userId;
     if (!userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }

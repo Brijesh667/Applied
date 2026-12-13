@@ -16,6 +16,69 @@ export function setUnauthorizedHandler(fn) {
 }
 
 const BASE_URL = (import.meta.env.VITE_API_URL ?? "") + "/api";
+const REFRESH_LOCK_NAME = "applied.auth.refresh";
+const REFRESH_HINT_KEY = "auth-refreshed-at";
+const REFRESH_COOLDOWN_MS = 10_000;
+const NO_REFRESH_PATHS = new Set([
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/logout",
+]);
+
+let refreshPromise = null;
+
+function recentlyRefreshed() {
+  try {
+    const last = Number(localStorage.getItem(REFRESH_HINT_KEY) || 0);
+    return Date.now() - last < REFRESH_COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
+
+function markRefreshed() {
+  try {
+    localStorage.setItem(REFRESH_HINT_KEY, String(Date.now()));
+  } catch {}
+}
+
+async function performRefresh() {
+  // Another tab may already have refreshed the shared cookies.
+  if (recentlyRefreshed()) return true;
+
+  const response = await fetch(`${BASE_URL}/auth/refresh`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    const err = new Error("Session refresh failed");
+    err.status = response.status;
+    throw err;
+  }
+
+  markRefreshed();
+  return true;
+}
+
+async function refreshAccessToken() {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    // Web Locks serialises refreshes across tabs where supported; the
+    // localStorage hint covers browsers without the API.
+    if (typeof navigator !== "undefined" && navigator.locks?.request) {
+      return navigator.locks.request(REFRESH_LOCK_NAME, performRefresh);
+    }
+    return performRefresh();
+  })().finally(() => {
+    refreshPromise = null;
+  });
+
+  return refreshPromise;
+}
 
 function buildQueryString(params) {
   if (!params) return "";
@@ -29,7 +92,7 @@ function buildQueryString(params) {
   return str ? `?${str}` : "";
 }
 
-async function request(path, options = {}) {
+async function request(path, options = {}, _retried = false) {
   const { method = "GET", params, body, headers = {} } = options;
   const queryString = buildQueryString(params);
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -63,6 +126,19 @@ async function request(path, options = {}) {
     );
   }
 
+  if (
+    response.status === 401 &&
+    !_retried &&
+    !NO_REFRESH_PATHS.has(normalizedPath)
+  ) {
+    try {
+      await refreshAccessToken();
+      return request(path, options, true);
+    } catch {
+      // Fall through to the normal 401 handling below.
+    }
+  }
+
   let data = null;
   const contentType = response.headers.get("content-type");
   if (contentType && contentType.includes("application/json")) {
@@ -85,11 +161,13 @@ async function request(path, options = {}) {
     const isExempt401Path =
       normalizedPath === "/auth/login" ||
       normalizedPath === "/auth/register" ||
+      normalizedPath === "/auth/logout" ||
       normalizedPath === "/auth/me";
 
     if (status === 401) {
       try {
         localStorage.removeItem("session-hint");
+        localStorage.removeItem(REFRESH_HINT_KEY);
       } catch {}
     }
 
@@ -107,13 +185,9 @@ async function request(path, options = {}) {
   return data;
 }
 
-async function downloadFile(path, { filename = "download" } = {}) {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${BASE_URL}${normalizedPath}`;
-
-  let response;
+async function fetchDownload(url) {
   try {
-    response = await fetch(url, {
+    return await fetch(url, {
       method: "GET",
       headers: { Accept: "text/csv, application/octet-stream" },
       credentials: "include",
@@ -123,6 +197,22 @@ async function downloadFile(path, { filename = "download" } = {}) {
       0,
       "Can't reach the server. Check your connection and try again."
     );
+  }
+}
+
+async function downloadFile(path, { filename = "download" } = {}) {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${BASE_URL}${normalizedPath}`;
+
+  let response = await fetchDownload(url);
+
+  if (response.status === 401) {
+    try {
+      await refreshAccessToken();
+      response = await fetchDownload(url);
+    } catch {
+      // Fall through to the normal 401 handling below.
+    }
   }
 
   if (response.status === 204) {
@@ -140,6 +230,7 @@ async function downloadFile(path, { filename = "download" } = {}) {
     if (response.status === 401) {
       try {
         localStorage.removeItem("session-hint");
+        localStorage.removeItem(REFRESH_HINT_KEY);
       } catch {}
 
       if (typeof unauthorizedHandler === "function") {
